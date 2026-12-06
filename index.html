@@ -1566,6 +1566,979 @@ const TUNING = {
 };
 
 // ============================================================================
+// MODULE 1: "URSUS FUNK POP" — STRICTLY SEPARATED MUSICAL SEQUENCE DATA
+// 8-Bar Seamless Loop (128 16th-note steps @ 118 BPM w/ 90s New Jack Swing)
+// Progression:
+//   Bars 1–4: G Dorian / Streetball Broadcast Groove (Gm9 -> C13 -> EbMaj9 -> D7#9)
+//   Bars 5–7: Climbing Funk Tension Riffs (Cm9 -> Dm9/EbMaj9 -> F9sus4/F#dim7)
+//   Bar 8:    90s Sports-Broadcast Unison Breaks + Gated Tom/Slap-Bass Turnaround Fill
+// ============================================================================
+const URSUS_FUNK_POP_SCORE = (() => {
+  const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const FREQ_TABLE = {};
+  for (let oct = 1; oct <= 7; oct++) {
+    for (let i = 0; i < 12; i++) {
+      const midi = (oct + 1) * 12 + i;
+      FREQ_TABLE[`${NOTE_NAMES[i]}${oct}`] = +(440 * Math.pow(2, (midi - 69) / 12)).toFixed(2);
+    }
+  }
+
+  // Chord Voicing Dictionary (Jazzy 7th, 9th, 13th & Altered 90s Hip-Hop/Funk Stabs)
+  const CHORDS = {
+    Gm9:    ['Bb3', 'D4', 'F4', 'A4'],
+    C13:    ['Bb3', 'D4', 'E4', 'A4'],
+    EbMaj9: ['G3', 'Bb3', 'D4', 'F4'],
+    D7s9:   ['F#3', 'C4', 'F4', 'A4'],
+    Cm9:    ['Eb3', 'G3', 'Bb3', 'D4'],
+    Dm9:    ['F3', 'A3', 'C4', 'E4'],
+    F9sus4: ['Eb4', 'G4', 'Bb4', 'C5'],
+    Fsdim7: ['F#3', 'C4', 'Eb4', 'A4']
+  };
+
+  // Helper to build 128-step sparse arrays cleanly by bar (0..7) and step (0..15)
+  function createTrack(barDefinitions) {
+    const steps = new Array(128).fill(null);
+    for (let b = 0; b < 8; b++) {
+      const barEvents = barDefinitions[b] || [];
+      for (const ev of barEvents) {
+        steps[b * 16 + ev.s] = ev;
+      }
+    }
+    return steps;
+  }
+
+  // CH1: Lead Synth (Saw/Pulse Brass & Funky Syncopated Hooks)
+  // { s: stepInBar(0..15), n: noteName, len: 16thSteps, slide: bool, vib: bool }
+  const lead = createTrack([
+    // Bar 1 (Gm9): Swaggering 90s Hornets/Raptors brass hook
+    [
+      { s: 0, n: 'G4', len: 2, slide: true },
+      { s: 3, n: 'Bb4', len: 2 },
+      { s: 6, n: 'D5', len: 3, slide: true, vib: true },
+      { s: 10, n: 'F5', len: 2 },
+      { s: 12, n: 'D5', len: 1 },
+      { s: 13, n: 'C5', len: 1 },
+      { s: 14, n: 'Bb4', len: 2 }
+    ],
+    // Bar 2 (C13): Dorian funk answer lick with E5 natural color tone
+    [
+      { s: 2, n: 'A4', len: 2 },
+      { s: 4, n: 'C5', len: 2 },
+      { s: 6, n: 'D5', len: 2 },
+      { s: 8, n: 'E5', len: 3, slide: true, vib: true },
+      { s: 12, n: 'G5', len: 2, slide: true },
+      { s: 14, n: 'F5', len: 1 },
+      { s: 15, n: 'D5', len: 1 }
+    ],
+    // Bar 3 (EbMaj9): DKC-inspired atmospheric syncopated echo hook
+    [
+      { s: 0, n: 'F5', len: 3, vib: true },
+      { s: 4, n: 'D5', len: 2 },
+      { s: 7, n: 'Bb4', len: 2 },
+      { s: 10, n: 'G5', len: 2, slide: true },
+      { s: 12, n: 'F5', len: 2 },
+      { s: 14, n: 'D5', len: 2 }
+    ],
+    // Bar 4 (D7#9): Streetball #9 attitude stabs resolving to G minor
+    [
+      { s: 0, n: 'F5', len: 2, slide: true },
+      { s: 3, n: 'F5', len: 2 },
+      { s: 6, n: 'D5', len: 2 },
+      { s: 8, n: 'C5', len: 2 },
+      { s: 10, n: 'Bb4', len: 2 },
+      { s: 12, n: 'A4', len: 3, vib: true }
+    ],
+    // Bar 5 (Cm9): Climbing tension riff Part 1
+    [
+      { s: 0, n: 'C5', len: 2, slide: true },
+      { s: 3, n: 'Eb5', len: 2 },
+      { s: 6, n: 'F5', len: 2 },
+      { s: 8, n: 'G5', len: 4, slide: true, vib: true },
+      { s: 13, n: 'F5', len: 1 },
+      { s: 14, n: 'G5', len: 2 }
+    ],
+    // Bar 6 (Dm9 -> EbMaj9): Climbing funk sequence Part 2
+    [
+      { s: 0, n: 'A5', len: 3, slide: true, vib: true },
+      { s: 4, n: 'F5', len: 2 },
+      { s: 6, n: 'D5', len: 2 },
+      { s: 8, n: 'Bb5', len: 3, slide: true, vib: true },
+      { s: 12, n: 'G5', len: 2 },
+      { s: 14, n: 'F5', len: 2 }
+    ],
+    // Bar 7 (F9sus4 -> F#dim7): Peak EA Sports broadcast fanfare climb
+    [
+      { s: 0, n: 'C5', len: 2 },
+      { s: 2, n: 'F5', len: 2 },
+      { s: 4, n: 'G5', len: 2 },
+      { s: 6, n: 'Bb5', len: 3, slide: true, vib: true },
+      { s: 10, n: 'A5', len: 2 },
+      { s: 12, n: 'C6', len: 4, slide: true, vib: true }
+    ],
+    // Bar 8: Unison broadcast stop-time hits + brass climb leaving Beat 4 open for "HII-YAH!" vocal shout
+    [
+      { s: 0, n: 'G5', len: 2, slide: true },
+      { s: 3, n: 'G5', len: 2, slide: true },
+      { s: 6, n: 'Bb5', len: 2 },
+      { s: 8, n: 'C6', len: 2 },
+      { s: 10, n: 'D6', len: 2, slide: true }
+    ]
+  ]);
+
+  // CH2: Slap-Bass Channel (Syncopated Thumb Slaps + Octave Pops + Staccato Ghosts)
+  // { s: stepInBar, n: noteName, len: 16thSteps, style: 'slap'|'pop'|'ghost' }
+  const bass = createTrack([
+    // Bar 1 (Gm9)
+    [
+      { s: 0, n: 'G2', len: 2, style: 'slap' },
+      { s: 2, n: 'G3', len: 1, style: 'pop' },
+      { s: 4, n: 'G2', len: 1, style: 'ghost' },
+      { s: 6, n: 'F2', len: 1, style: 'slap' },
+      { s: 7, n: 'G2', len: 2, style: 'slap' },
+      { s: 10, n: 'G3', len: 1, style: 'pop' },
+      { s: 12, n: 'Bb2', len: 2, style: 'slap' },
+      { s: 14, n: 'C3', len: 1, style: 'slap' },
+      { s: 15, n: 'D3', len: 1, style: 'pop' }
+    ],
+    // Bar 2 (C13)
+    [
+      { s: 0, n: 'C2', len: 2, style: 'slap' },
+      { s: 2, n: 'C3', len: 1, style: 'pop' },
+      { s: 5, n: 'Bb2', len: 1, style: 'slap' },
+      { s: 6, n: 'C3', len: 1, style: 'pop' },
+      { s: 8, n: 'C2', len: 2, style: 'slap' },
+      { s: 11, n: 'G2', len: 1, style: 'ghost' },
+      { s: 12, n: 'C3', len: 2, style: 'pop' },
+      { s: 14, n: 'D2', len: 1, style: 'slap' },
+      { s: 15, n: 'D#2', len: 1, style: 'slap' }
+    ].map((ev) => (ev.n === 'D#2' ? { ...ev, n: 'Eb2' } : ev)),
+    // Bar 3 (EbMaj9)
+    [
+      { s: 0, n: 'Eb2', len: 2, style: 'slap' },
+      { s: 2, n: 'Eb3', len: 1, style: 'pop' },
+      { s: 4, n: 'Eb2', len: 1, style: 'ghost' },
+      { s: 6, n: 'Bb2', len: 2, style: 'slap' },
+      { s: 8, n: 'Eb2', len: 2, style: 'slap' },
+      { s: 10, n: 'Eb3', len: 1, style: 'pop' },
+      { s: 12, n: 'F2', len: 2, style: 'slap' },
+      { s: 14, n: 'G2', len: 1, style: 'slap' },
+      { s: 15, n: 'G3', len: 1, style: 'pop' }
+    ],
+    // Bar 4 (D7#9)
+    [
+      { s: 0, n: 'D2', len: 2, style: 'slap' },
+      { s: 3, n: 'D3', len: 2, style: 'pop' },
+      { s: 6, n: 'C3', len: 2, style: 'slap' },
+      { s: 8, n: 'D2', len: 2, style: 'slap' },
+      { s: 10, n: 'F2', len: 2, style: 'slap' },
+      { s: 12, n: 'F#2', len: 2, style: 'slap' },
+      { s: 14, n: 'A2', len: 2, style: 'pop' }
+    ],
+    // Bar 5 (Cm9)
+    [
+      { s: 0, n: 'C2', len: 2, style: 'slap' },
+      { s: 2, n: 'C3', len: 1, style: 'pop' },
+      { s: 4, n: 'C2', len: 1, style: 'ghost' },
+      { s: 6, n: 'Bb2', len: 1, style: 'slap' },
+      { s: 7, n: 'C3', len: 2, style: 'pop' },
+      { s: 10, n: 'G2', len: 2, style: 'slap' },
+      { s: 12, n: 'C2', len: 2, style: 'slap' },
+      { s: 14, n: 'C#2', len: 2, style: 'slap' }
+    ],
+    // Bar 6 (Dm9 -> EbMaj9)
+    [
+      { s: 0, n: 'D2', len: 2, style: 'slap' },
+      { s: 2, n: 'D3', len: 1, style: 'pop' },
+      { s: 4, n: 'A2', len: 2, style: 'slap' },
+      { s: 6, n: 'D3', len: 2, style: 'pop' },
+      { s: 8, n: 'Eb2', len: 2, style: 'slap' },
+      { s: 10, n: 'Eb3', len: 1, style: 'pop' },
+      { s: 12, n: 'Bb2', len: 2, style: 'slap' },
+      { s: 14, n: 'Eb3', len: 2, style: 'pop' }
+    ],
+    // Bar 7 (F9sus4 -> F#dim7)
+    [
+      { s: 0, n: 'F2', len: 2, style: 'slap' },
+      { s: 2, n: 'F3', len: 1, style: 'pop' },
+      { s: 4, n: 'F2', len: 2, style: 'slap' },
+      { s: 6, n: 'F3', len: 1, style: 'pop' },
+      { s: 8, n: 'F2', len: 2, style: 'slap' },
+      { s: 10, n: 'C3', len: 2, style: 'slap' },
+      { s: 12, n: 'F#2', len: 2, style: 'slap' },
+      { s: 14, n: 'F#3', len: 2, style: 'pop' }
+    ],
+    // Bar 8: Stop-time punches + blistering 90s slap-bass turnaround fill into G2!
+    [
+      { s: 0, n: 'G2', len: 2, style: 'slap' },
+      { s: 3, n: 'G2', len: 2, style: 'slap' },
+      { s: 6, n: 'G3', len: 1, style: 'pop' },
+      { s: 7, n: 'F3', len: 1, style: 'slap' },
+      { s: 8, n: 'D3', len: 1, style: 'slap' },
+      { s: 9, n: 'C#3', len: 1, style: 'slap' },
+      { s: 10, n: 'C3', len: 2, style: 'slap' },
+      { s: 12, n: 'Bb2', len: 1, style: 'slap' },
+      { s: 13, n: 'A2', len: 1, style: 'slap' },
+      { s: 14, n: 'F2', len: 2, style: 'pop' }
+    ]
+  ]);
+
+  // CH3: Chord/Stab Channel (Off-Beat 9th/13th Jazzy Hip-Hop Funk Stabs)
+  // { s: stepInBar, chord: chordKey, len: 16thSteps }
+  const chords = createTrack([
+    // Bar 1 (Gm9)
+    [
+      { s: 2, chord: 'Gm9', len: 2 },
+      { s: 6, chord: 'Gm9', len: 1 },
+      { s: 11, chord: 'Gm9', len: 2 },
+      { s: 14, chord: 'Gm9', len: 1 }
+    ],
+    // Bar 2 (C13)
+    [
+      { s: 2, chord: 'C13', len: 2 },
+      { s: 6, chord: 'C13', len: 2 },
+      { s: 10, chord: 'C13', len: 1 },
+      { s: 13, chord: 'C13', len: 2 }
+    ],
+    // Bar 3 (EbMaj9)
+    [
+      { s: 2, chord: 'EbMaj9', len: 2 },
+      { s: 6, chord: 'EbMaj9', len: 1 },
+      { s: 11, chord: 'EbMaj9', len: 2 },
+      { s: 14, chord: 'EbMaj9', len: 1 }
+    ],
+    // Bar 4 (D7#9)
+    [
+      { s: 0, chord: 'D7s9', len: 2 },
+      { s: 3, chord: 'D7s9', len: 2 },
+      { s: 6, chord: 'D7s9', len: 1 },
+      { s: 10, chord: 'D7s9', len: 2 },
+      { s: 12, chord: 'D7s9', len: 3 }
+    ],
+    // Bar 5 (Cm9)
+    [
+      { s: 2, chord: 'Cm9', len: 2 },
+      { s: 6, chord: 'Cm9', len: 1 },
+      { s: 10, chord: 'Cm9', len: 2 },
+      { s: 14, chord: 'Cm9', len: 2 }
+    ],
+    // Bar 6 (Dm9 -> EbMaj9)
+    [
+      { s: 2, chord: 'Dm9', len: 2 },
+      { s: 6, chord: 'Dm9', len: 2 },
+      { s: 10, chord: 'EbMaj9', len: 2 },
+      { s: 14, chord: 'EbMaj9', len: 2 }
+    ],
+    // Bar 7 (F9sus4 -> F#dim7)
+    [
+      { s: 0, chord: 'F9sus4', len: 2 },
+      { s: 3, chord: 'F9sus4', len: 2 },
+      { s: 6, chord: 'F9sus4', len: 2 },
+      { s: 10, chord: 'F9sus4', len: 2 },
+      { s: 12, chord: 'Fsdim7', len: 2 },
+      { s: 14, chord: 'Fsdim7', len: 2 }
+    ],
+    // Bar 8 (Unison Gm9 Broadcast Stabs + Fill Space)
+    [
+      { s: 0, chord: 'Gm9', len: 2 },
+      { s: 3, chord: 'Gm9', len: 2 },
+      { s: 14, chord: 'D7s9', len: 2 }
+    ]
+  ]);
+
+  // CH4: Percussion Channel (New Jack Swing Kick, 90s Gated Snare, Tight Hats & Broadcast Toms)
+  // Standard Funk Groove Template for Bars 1–7, plus Special Broadcast Fill for Bar 8
+  const stdGrooveA = [
+    { s: 0, hits: ['K', 'H'] },
+    { s: 2, hits: ['H'] },
+    { s: 3, hits: ['K'] },
+    { s: 4, hits: ['S', 'H'] },
+    { s: 6, hits: ['H'] },
+    { s: 7, hits: ['K'] },
+    { s: 8, hits: ['H'] },
+    { s: 9, hits: ['S_GHOST'] },
+    { s: 10, hits: ['K', 'O'] },
+    { s: 12, hits: ['S', 'H'] },
+    { s: 14, hits: ['H'] },
+    { s: 15, hits: ['K', 'H'] }
+  ];
+  const stdGrooveB = [
+    { s: 0, hits: ['K', 'H'] },
+    { s: 2, hits: ['H'] },
+    { s: 4, hits: ['S', 'H'] },
+    { s: 6, hits: ['O'] },
+    { s: 7, hits: ['K'] },
+    { s: 8, hits: ['K', 'H'] },
+    { s: 10, hits: ['H'] },
+    { s: 11, hits: ['K'] },
+    { s: 12, hits: ['S', 'H'] },
+    { s: 14, hits: ['O'] },
+    { s: 15, hits: ['S_GHOST'] }
+  ];
+  const bar8BroadcastFill = [
+    { s: 0, hits: ['K', 'S', 'O'] },
+    { s: 3, hits: ['K', 'S', 'O'] },
+    { s: 6, hits: ['S'] },
+    { s: 7, hits: ['T1'] },
+    { s: 8, hits: ['T1'] },
+    { s: 9, hits: ['T2'] },
+    { s: 10, hits: ['K', 'T2'] },
+    { s: 11, hits: ['S'] },
+    { s: 12, hits: ['T3'] },
+    { s: 13, hits: ['T3'] },
+    { s: 14, hits: ['K', 'S'] },
+    { s: 15, hits: ['S'] }
+  ];
+
+  const drums = createTrack([
+    stdGrooveA,
+    stdGrooveB,
+    stdGrooveA,
+    stdGrooveB,
+    stdGrooveA,
+    stdGrooveB,
+    stdGrooveA,
+    bar8BroadcastFill
+  ]);
+
+  // CH5: 16-Bit Funky's Flights Style Vocal Shout ("HII-YAH!" / "HUH!") on Bar 8 Turnaround
+  const vocals = createTrack([
+    [], [], [], [], [], [], [],
+    // Bar 8 Beat 4 (Steps 12..15): Iconic "Hii-YAH!" funk shout launching back into Bar 1!
+    [
+      { s: 12, shout: 'HIIYAH', len: 4 }
+    ]
+  ]);
+
+  return {
+    TITLE: 'Ursus Funk Pop',
+    BPM: 118,
+    SWING_RATIO: 0.17, // Authentic 90s New Jack Swing shuffle on 16th notes
+    TOTAL_STEPS: 128,
+    FREQ_TABLE,
+    CHORDS,
+    channels: { lead, bass, chords, drums, vocals }
+  };
+})();
+
+// ============================================================================
+// MODULE 2: "URSUS FUNK ENGINE" — BUILT-IN ZERO-DEPENDENCY 16-BIT SYNTHESIZER
+// Voices: Lead Saw/Pulse + Vibrato, FM/Overdrive Slap-Bass, Detuned 9th Stabs,
+// Gated-Reverb 90s Percussion, and Formant-Filtered "Hii-YAH!" Funk Vocal Shout
+// ============================================================================
+const UrsusFunkEngine = (() => {
+  const VOLUME_LEVELS = {
+    FULL: 0.26,       // Balanced Menu / Load-In volume (between previous 0.44 and on-field 0.14)
+    BACKGROUND: 0.14  // Lowered On-Field Gameplay & Split-Screen Cutscene backing volume
+  };
+
+  let ctx = null;
+  let musicBus = null;
+  let dryBus = null;
+  let delayNode = null;
+  let delayFeedback = null;
+  let slapDriveCurve = null;
+  let pinkNoiseBuf = null;
+
+  let isPlaying = false;
+  let isMuted = false;
+  let currentVolMode = 'FULL';
+  let currentStep = 0;
+  let nextStepTime = 0;
+  let schedulerTimer = null;
+
+  function makeOverdriveCurve(amount = 24) {
+    const n = 512;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+    }
+    return curve;
+  }
+
+  function makePinkWhiteNoise(aCtx) {
+    const len = aCtx.sampleRate * 1.5;
+    const buf = aCtx.createBuffer(1, len, aCtx.sampleRate);
+    const out = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + white * 0.0990460;
+      b1 = 0.96300 * b1 + white * 0.2965164;
+      b2 = 0.57000 * b2 + white * 1.0526913;
+      const pink = (b0 + b1 + b2 + white * 0.1848) * 0.18;
+      out[i] = white * 0.55 + pink * 0.45;
+    }
+    return buf;
+  }
+
+  function attachOrCreateContext(sharedCtx) {
+    if (ctx) {
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = sharedCtx || new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+
+    slapDriveCurve = makeOverdriveCurve(28);
+    pinkNoiseBuf = makePinkWhiteNoise(ctx);
+
+    musicBus = ctx.createGain();
+    musicBus.gain.value = isMuted ? 0 : VOLUME_LEVELS[currentVolMode];
+    musicBus.connect(ctx.destination);
+
+    dryBus = ctx.createGain();
+    dryBus.gain.value = 0.92;
+    dryBus.connect(musicBus);
+
+    // DKC-inspired atmospheric 3/16th slapback echo bus for Lead & Chord stabs
+    const base16th = 60 / URSUS_FUNK_POP_SCORE.BPM / 4;
+    delayNode = ctx.createDelay(1.0);
+    delayNode.delayTime.value = base16th * 3;
+    delayFeedback = ctx.createGain();
+    delayFeedback.gain.value = 0.26;
+    const delayFilter = ctx.createBiquadFilter();
+    delayFilter.type = 'lowpass';
+    delayFilter.frequency.value = 2100;
+    const delayWet = ctx.createGain();
+    delayWet.gain.value = 0.22;
+
+    delayNode.connect(delayFilter);
+    delayFilter.connect(delayFeedback);
+    delayFeedback.connect(delayNode);
+    delayFilter.connect(delayWet);
+    delayWet.connect(musicBus);
+
+    return ctx;
+  }
+
+  // VOICE 1: 16-Bit Lead Synth (Sawtooth + Square Detuned Brass/Lead + Pitch Scoop + LFO Vibrato)
+  function triggerLead(ev, t0, stepDur) {
+    const freq = URSUS_FUNK_POP_SCORE.FREQ_TABLE[ev.n];
+    if (!freq || !ctx) return;
+    const dur = Math.max(0.06, ev.len * stepDur * 0.88);
+
+    const oscSaw = ctx.createOscillator();
+    const oscPulse = ctx.createOscillator();
+    oscSaw.type = 'sawtooth';
+    oscPulse.type = 'square';
+    oscPulse.detune.value = 7;
+
+    if (ev.slide) {
+      oscSaw.frequency.setValueAtTime(freq * 0.965, t0);
+      oscSaw.frequency.exponentialRampToValueAtTime(freq, t0 + 0.032);
+      oscPulse.frequency.setValueAtTime(freq * 0.965, t0);
+      oscPulse.frequency.exponentialRampToValueAtTime(freq, t0 + 0.032);
+    } else {
+      oscSaw.frequency.setValueAtTime(freq, t0);
+      oscPulse.frequency.setValueAtTime(freq, t0);
+    }
+
+    let lfo = null;
+    if (ev.vib && dur > 0.14) {
+      lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.setValueAtTime(6.0, t0);
+      lfoGain.gain.setValueAtTime(0.001, t0);
+      lfoGain.gain.linearRampToValueAtTime(freq * 0.011, t0 + 0.11);
+      lfo.connect(lfoGain);
+      lfoGain.connect(oscSaw.frequency);
+      lfoGain.connect(oscPulse.frequency);
+      lfo.start(t0);
+      lfo.stop(t0 + dur + 0.03);
+    }
+
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.Q.value = 2.8;
+    flt.frequency.setValueAtTime(3600, t0);
+    flt.frequency.exponentialRampToValueAtTime(1150, t0 + dur);
+
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(0.001, t0);
+    amp.gain.linearRampToValueAtTime(0.24, t0 + 0.012);
+    amp.gain.exponentialRampToValueAtTime(0.14, t0 + dur * 0.55);
+    amp.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+    const pulseMix = ctx.createGain();
+    pulseMix.gain.value = 0.55;
+
+    oscSaw.connect(flt);
+    oscPulse.connect(pulseMix);
+    pulseMix.connect(flt);
+    flt.connect(amp);
+    amp.connect(dryBus);
+    amp.connect(delayNode);
+
+    oscSaw.start(t0);
+    oscPulse.start(t0);
+    oscSaw.stop(t0 + dur + 0.03);
+    oscPulse.stop(t0 + dur + 0.03);
+  }
+
+  // VOICE 2: Slap-Bass Channel (Triangle + 2:1 FM Slap Bite + Overdrive + Rapid Pitch Pop Envelope)
+  function triggerSlapBass(ev, t0, stepDur) {
+    const freq = URSUS_FUNK_POP_SCORE.FREQ_TABLE[ev.n];
+    if (!freq || !ctx) return;
+    const isPop = ev.style === 'pop';
+    const isGhost = ev.style === 'ghost';
+    const gateMul = isGhost ? 0.42 : (isPop ? 0.68 : 0.78);
+    const dur = Math.max(0.045, ev.len * stepDur * gateMul);
+
+    const carrier = ctx.createOscillator();
+    carrier.type = 'triangle';
+
+    // Rapid octave/fifth slap pitch transient
+    const startMult = isPop ? 1.5 : 1.18;
+    carrier.frequency.setValueAtTime(freq * startMult, t0);
+    carrier.frequency.exponentialRampToValueAtTime(freq, t0 + 0.018);
+
+    // FM Modulator for metallic thumb/pop slap harmonics
+    const fmMod = ctx.createOscillator();
+    const fmGain = ctx.createGain();
+    fmMod.type = 'sine';
+    fmMod.frequency.setValueAtTime(freq * (isPop ? 3.0 : 2.0), t0);
+    fmGain.gain.setValueAtTime(freq * (isPop ? 2.6 : 1.5), t0);
+    fmGain.gain.exponentialRampToValueAtTime(1.0, t0 + 0.048);
+    fmMod.connect(fmGain);
+    fmGain.connect(carrier.frequency);
+
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = slapDriveCurve;
+
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.Q.value = isPop ? 3.4 : 1.8;
+    flt.frequency.setValueAtTime(isPop ? 2800 : 1650, t0);
+    flt.frequency.exponentialRampToValueAtTime(340, t0 + dur);
+
+    const amp = ctx.createGain();
+    const peak = isGhost ? 0.22 : (isPop ? 0.42 : 0.46);
+    amp.gain.setValueAtTime(0.001, t0);
+    amp.gain.linearRampToValueAtTime(peak, t0 + 0.006);
+    amp.gain.exponentialRampToValueAtTime(peak * 0.55, t0 + dur * 0.65);
+    amp.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+    carrier.connect(shaper);
+    shaper.connect(flt);
+    flt.connect(amp);
+    amp.connect(dryBus);
+
+    carrier.start(t0);
+    fmMod.start(t0);
+    carrier.stop(t0 + dur + 0.02);
+    fmMod.stop(t0 + dur + 0.02);
+  }
+
+  // VOICE 3: Chord/Stab Channel (Detuned Dual-Oscillator 7th/9th/13th Jazzy Funk Stabs)
+  function triggerChordStab(ev, t0, stepDur) {
+    const notes = URSUS_FUNK_POP_SCORE.CHORDS[ev.chord];
+    if (!notes || !ctx) return;
+    const dur = Math.max(0.07, ev.len * stepDur * 0.76);
+
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.Q.value = 2.2;
+    flt.frequency.setValueAtTime(2900, t0);
+    flt.frequency.exponentialRampToValueAtTime(680, t0 + dur);
+
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(0.001, t0);
+    amp.gain.linearRampToValueAtTime(0.11, t0 + 0.010);
+    amp.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+    flt.connect(amp);
+    amp.connect(dryBus);
+    amp.connect(delayNode);
+
+    for (const noteName of notes) {
+      const f = URSUS_FUNK_POP_SCORE.FREQ_TABLE[noteName];
+      if (!f) continue;
+      const o1 = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      o1.type = 'sawtooth';
+      o2.type = 'triangle';
+      o1.frequency.setValueAtTime(f, t0);
+      o2.frequency.setValueAtTime(f, t0);
+      o1.detune.value = -9;
+      o2.detune.value = 9;
+
+      o1.connect(flt);
+      o2.connect(flt);
+      o1.start(t0);
+      o2.start(t0);
+      o1.stop(t0 + dur + 0.02);
+      o2.stop(t0 + dur + 0.02);
+    }
+  }
+
+  // VOICE 4: Percussion Channel (Punchy Sine-Drop Kick, 90s Gated-Reverb Snare, Hats & Toms)
+  function triggerDrumHit(code, t0) {
+    if (!ctx || !pinkNoiseBuf) return;
+
+    if (code === 'K') {
+      const osc = ctx.createOscillator();
+      const click = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(158, t0);
+      osc.frequency.exponentialRampToValueAtTime(42, t0 + 0.085);
+
+      click.type = 'triangle';
+      click.frequency.setValueAtTime(420, t0);
+      click.frequency.exponentialRampToValueAtTime(60, t0 + 0.022);
+      const clickG = ctx.createGain();
+      clickG.gain.setValueAtTime(0.22, t0);
+      clickG.gain.exponentialRampToValueAtTime(0.001, t0 + 0.025);
+
+      g.gain.setValueAtTime(0.62, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.15);
+
+      osc.connect(g);
+      click.connect(clickG);
+      clickG.connect(g);
+      g.connect(dryBus);
+
+      osc.start(t0);
+      click.start(t0);
+      osc.stop(t0 + 0.16);
+      click.stop(t0 + 0.03);
+      return;
+    }
+
+    if (code === 'S' || code === 'S_GHOST') {
+      const isGhost = code === 'S_GHOST';
+      // 90s New Jack Swing / Sports Broadcast Gated-Reverb Snare
+      const bodyOsc = ctx.createOscillator();
+      bodyOsc.type = 'triangle';
+      bodyOsc.frequency.setValueAtTime(225, t0);
+      bodyOsc.frequency.exponentialRampToValueAtTime(112, t0 + 0.07);
+      const bodyG = ctx.createGain();
+      bodyG.gain.setValueAtTime(isGhost ? 0.10 : 0.28, t0);
+      bodyG.gain.exponentialRampToValueAtTime(0.001, t0 + 0.085);
+      bodyOsc.connect(bodyG);
+      bodyG.connect(dryBus);
+      bodyOsc.start(t0);
+      bodyOsc.stop(t0 + 0.095);
+
+      const nSrc = ctx.createBufferSource();
+      nSrc.buffer = pinkNoiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1850;
+      bp.Q.value = 0.85;
+
+      const ng = ctx.createGain();
+      const nVol = isGhost ? 0.09 : 0.34;
+      const gateHold = isGhost ? 0.045 : 0.115;
+      ng.gain.setValueAtTime(nVol, t0);
+      ng.gain.setValueAtTime(nVol * 0.82, t0 + gateHold);
+      ng.gain.exponentialRampToValueAtTime(0.001, t0 + gateHold + 0.032);
+
+      nSrc.connect(bp);
+      bp.connect(ng);
+      ng.connect(dryBus);
+      nSrc.start(t0);
+      nSrc.stop(t0 + gateHold + 0.045);
+      return;
+    }
+
+    if (code === 'H' || code === 'O') {
+      const isOpen = code === 'O';
+      const dur = isOpen ? 0.155 : 0.036;
+      const nSrc = ctx.createBufferSource();
+      nSrc.buffer = pinkNoiseBuf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 6800;
+      const hg = ctx.createGain();
+      hg.gain.setValueAtTime(isOpen ? 0.16 : 0.12, t0);
+      hg.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      nSrc.connect(hp);
+      hp.connect(hg);
+      hg.connect(dryBus);
+      nSrc.start(t0);
+      nSrc.stop(t0 + dur + 0.015);
+      return;
+    }
+
+    if (code === 'T1' || code === 'T2' || code === 'T3') {
+      const startF = code === 'T1' ? 235 : (code === 'T2' ? 180 : 138);
+      const endF = code === 'T1' ? 105 : (code === 'T2' ? 82 : 60);
+      const tomOsc = ctx.createOscillator();
+      tomOsc.type = 'triangle';
+      tomOsc.frequency.setValueAtTime(startF, t0);
+      tomOsc.frequency.exponentialRampToValueAtTime(endF, t0 + 0.11);
+      const tg = ctx.createGain();
+      tg.gain.setValueAtTime(0.38, t0);
+      tg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.125);
+      tomOsc.connect(tg);
+      tg.connect(dryBus);
+      tomOsc.start(t0);
+      tomOsc.stop(t0 + 0.135);
+    }
+  }
+
+  // VOICE 5: Formant-Synthesized 90s Funk Vocal Shout ("HII-YAH!" / "HUH!" a la Funky's Flights)
+  function triggerVocalShout(ev, t0, stepDur) {
+    if (!ctx || !pinkNoiseBuf) return;
+
+    if (ev.shout === 'HUH') {
+      const dur = Math.max(0.14, stepDur * 1.4);
+      const breath = ctx.createBufferSource();
+      breath.buffer = pinkNoiseBuf;
+      const bFlt = ctx.createBiquadFilter();
+      bFlt.type = 'bandpass';
+      bFlt.frequency.value = 2400;
+      bFlt.Q.value = 2.0;
+      const bGain = ctx.createGain();
+      bGain.gain.setValueAtTime(0.28, t0);
+      bGain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.04);
+      breath.connect(bFlt);
+      bFlt.connect(bGain);
+      bGain.connect(dryBus);
+      breath.start(t0);
+      breath.stop(t0 + 0.05);
+
+      const glottal = ctx.createOscillator();
+      glottal.type = 'sawtooth';
+      glottal.frequency.setValueAtTime(415, t0);
+      glottal.frequency.exponentialRampToValueAtTime(245, t0 + dur);
+      const f1 = ctx.createBiquadFilter();
+      f1.type = 'bandpass';
+      f1.frequency.value = 660;
+      f1.Q.value = 5.5;
+      const f2 = ctx.createBiquadFilter();
+      f2.type = 'bandpass';
+      f2.frequency.value = 1220;
+      f2.Q.value = 6.5;
+      const vGain = ctx.createGain();
+      vGain.gain.setValueAtTime(0.001, t0);
+      vGain.gain.linearRampToValueAtTime(0.55, t0 + 0.015);
+      vGain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      glottal.connect(f1);
+      glottal.connect(f2);
+      f1.connect(vGain);
+      f2.connect(vGain);
+      vGain.connect(dryBus);
+      vGain.connect(delayNode);
+      glottal.start(t0);
+      glottal.stop(t0 + dur + 0.02);
+      return;
+    }
+
+    // Two-syllable Funky's Flights "HII-YAH!" vowel-morphing formant shout across Bar 8 Beat 4
+    const totalDur = Math.max(0.36, ev.len * stepDur * 0.94);
+    const sylSplit = t0 + totalDur * 0.34; // "Hii-" -> "-YAH!" inflection point
+
+    // 1.Sharp aspirate "H-" breath burst at the start of "Hii-" and subtle "Y-" attack
+    const breathSrc = ctx.createBufferSource();
+    breathSrc.buffer = pinkNoiseBuf;
+    const breathBp = ctx.createBiquadFilter();
+    breathBp.type = 'bandpass';
+    breathBp.frequency.setValueAtTime(2950, t0);
+    breathBp.Q.value = 2.2;
+    const breathAmp = ctx.createGain();
+    breathAmp.gain.setValueAtTime(0.32, t0);
+    breathAmp.gain.exponentialRampToValueAtTime(0.02, t0 + 0.042);
+    breathAmp.gain.setValueAtTime(0.16, sylSplit);
+    breathAmp.gain.exponentialRampToValueAtTime(0.001, sylSplit + 0.045);
+    breathSrc.connect(breathBp);
+    breathBp.connect(breathAmp);
+    breathAmp.connect(dryBus);
+    breathSrc.start(t0);
+    breathSrc.stop(sylSplit + 0.06);
+
+    // 2. Glottal Dual-Oscillator Vocal Cord Source (High Funk Falsetto Scoop + Falloff)
+    const cordSaw = ctx.createOscillator();
+    const cordSq = ctx.createOscillator();
+    cordSaw.type = 'sawtooth';
+    cordSq.type = 'square';
+    cordSq.detune.value = 6;
+
+    // Pitch contour: "Hii-" scoops G4 (392Hz) -> D5 (587Hz); "-YAH!" punches F5 (698Hz) -> G5 (784Hz) -> D5 (575Hz)
+    for (const osc of [cordSaw, cordSq]) {
+      osc.frequency.setValueAtTime(392.0, t0);
+      osc.frequency.exponentialRampToValueAtTime(587.33, t0 + 0.045);
+      osc.frequency.setValueAtTime(587.33, sylSplit - 0.01);
+      osc.frequency.linearRampToValueAtTime(740.0, sylSplit + 0.028);
+      osc.frequency.exponentialRampToValueAtTime(523.25, t0 + totalDur);
+    }
+
+    // Fast energetic vocal vibrato on the "-YAH!" sustain
+    const vibLfo = ctx.createOscillator();
+    const vibGain = ctx.createGain();
+    vibLfo.frequency.setValueAtTime(7.2, t0);
+    vibGain.gain.setValueAtTime(0.001, t0);
+    vibGain.gain.setValueAtTime(14.0, sylSplit + 0.04);
+    vibLfo.connect(vibGain);
+    vibGain.connect(cordSaw.frequency);
+    vibGain.connect(cordSq.frequency);
+
+    const cordMix = ctx.createGain();
+    cordMix.gain.value = 0.72;
+    const sqAtten = ctx.createGain();
+    sqAtten.gain.value = 0.38;
+    cordSaw.connect(cordMix);
+    cordSq.connect(sqAtten);
+    sqAtten.connect(cordMix);
+
+    // 3. 3-Band Parallel Formant Filter Bank morphing /i/ ("ee") -> /ɑ/ ("yah")
+    const f1 = ctx.createBiquadFilter();
+    const f2 = ctx.createBiquadFilter();
+    const f3 = ctx.createBiquadFilter();
+    f1.type = 'bandpass';
+    f2.type = 'bandpass';
+    f3.type = 'bandpass';
+    f1.Q.value = 6.5;
+    f2.Q.value = 8.0;
+    f3.Q.value = 7.5;
+
+    // F1: 310 Hz ("ee") -> 800 Hz ("ah")
+    f1.frequency.setValueAtTime(310, t0);
+    f1.frequency.setValueAtTime(320, sylSplit);
+    f1.frequency.exponentialRampToValueAtTime(800, sylSplit + 0.055);
+    f1.frequency.exponentialRampToValueAtTime(680, t0 + totalDur);
+
+    // F2: 2350 Hz ("ee") -> 1220 Hz ("ah")
+    f2.frequency.setValueAtTime(2350, t0);
+    f2.frequency.setValueAtTime(2280, sylSplit);
+    f2.frequency.exponentialRampToValueAtTime(1220, sylSplit + 0.06);
+
+    // F3: 3050 Hz ("ee" presence) -> 2650 Hz ("ah" bite)
+    f3.frequency.setValueAtTime(3050, t0);
+    f3.frequency.linearRampToValueAtTime(2650, sylSplit + 0.06);
+
+    const formantSum = ctx.createGain();
+    formantSum.gain.value = 1.15;
+    cordMix.connect(f1);
+    cordMix.connect(f2);
+    cordMix.connect(f3);
+    f1.connect(formantSum);
+    f2.connect(formantSum);
+    f3.connect(formantSum);
+
+    // Warm 16-bit sampler grit + syllable amplitude envelope ("Hii" dip into accented "-YAH!")
+    const grit = ctx.createWaveShaper();
+    grit.curve = slapDriveCurve;
+
+    const voxAmp = ctx.createGain();
+    voxAmp.gain.setValueAtTime(0.001, t0);
+    voxAmp.gain.linearRampToValueAtTime(0.46, t0 + 0.016);
+    voxAmp.gain.exponentialRampToValueAtTime(0.18, sylSplit - 0.012);
+    voxAmp.gain.linearRampToValueAtTime(0.64, sylSplit + 0.022);
+    voxAmp.gain.exponentialRampToValueAtTime(0.32, t0 + totalDur * 0.78);
+    voxAmp.gain.exponentialRampToValueAtTime(0.001, t0 + totalDur);
+
+    formantSum.connect(grit);
+    grit.connect(voxAmp);
+    voxAmp.connect(dryBus);
+    voxAmp.connect(delayNode);
+
+    cordSaw.start(t0);
+    cordSq.start(t0);
+    vibLfo.start(t0);
+    cordSaw.stop(t0 + totalDur + 0.03);
+    cordSq.stop(t0 + totalDur + 0.03);
+    vibLfo.stop(t0 + totalDur + 0.03);
+  }
+
+  function getSwungStepDuration(stepIndex) {
+    const base16th = 60 / URSUS_FUNK_POP_SCORE.BPM / 4;
+    const sw = URSUS_FUNK_POP_SCORE.SWING_RATIO;
+    return (stepIndex % 2 === 0) ? base16th * (1 + sw) : base16th * (1 - sw);
+  }
+
+  function scheduleSingleStep(stepIdx, t0) {
+    const stepDur = getSwungStepDuration(stepIdx);
+    const ch = URSUS_FUNK_POP_SCORE.channels;
+    const leadEv = ch.lead[stepIdx];
+    const bassEv = ch.bass[stepIdx];
+    const chordEv = ch.chords[stepIdx];
+    const drumEv = ch.drums[stepIdx];
+    const vocalEv = ch.vocals[stepIdx];
+
+    if (leadEv) triggerLead(leadEv, t0, stepDur);
+    if (bassEv) triggerSlapBass(bassEv, t0, stepDur);
+    if (chordEv) triggerChordStab(chordEv, t0, stepDur);
+    if (drumEv) {
+      for (const h of drumEv.hits) triggerDrumHit(h, t0);
+    }
+    if (vocalEv) triggerVocalShout(vocalEv, t0, stepDur);
+  }
+
+  function schedulerTick() {
+    if (!isPlaying || !ctx) return;
+    const lookAhead = 0.11;
+    while (nextStepTime < ctx.currentTime + lookAhead) {
+      scheduleSingleStep(currentStep, nextStepTime);
+      nextStepTime += getSwungStepDuration(currentStep);
+      currentStep = (currentStep + 1) % URSUS_FUNK_POP_SCORE.TOTAL_STEPS;
+    }
+  }
+
+  function applyGainSmooth() {
+    if (!musicBus || !ctx) return;
+    const target = isMuted ? 0 : VOLUME_LEVELS[currentVolMode];
+    musicBus.gain.setTargetAtTime(target, ctx.currentTime, 0.035);
+  }
+
+  function startTrack(volMode = 'FULL', resetToStart = false, sharedCtx = null) {
+    attachOrCreateContext(sharedCtx);
+    if (!ctx) return;
+    currentVolMode = VOLUME_LEVELS[volMode] !== undefined ? volMode : 'FULL';
+    applyGainSmooth();
+
+    if (resetToStart || !isPlaying) {
+      currentStep = 0;
+      nextStepTime = ctx.currentTime + 0.03;
+    }
+    if (!isPlaying) {
+      isPlaying = true;
+      if (schedulerTimer) clearInterval(schedulerTimer);
+      schedulerTimer = setInterval(schedulerTick, 25);
+    }
+  }
+
+  function restartTrack(volMode = 'FULL', sharedCtx = null) {
+    stopTrack();
+    startTrack(volMode, true, sharedCtx);
+  }
+
+  function stopTrack() {
+    isPlaying = false;
+    if (schedulerTimer) {
+      clearInterval(schedulerTimer);
+      schedulerTimer = null;
+    }
+    currentStep = 0;
+  }
+
+  function setVolumeMode(volMode) {
+    if (VOLUME_LEVELS[volMode] === undefined) return;
+    currentVolMode = volMode;
+    applyGainSmooth();
+  }
+
+  function setMuted(muteBool) {
+    isMuted = !!muteBool;
+    applyGainSmooth();
+  }
+
+  return {
+    unlockAudio: (sharedCtx) => attachOrCreateContext(sharedCtx),
+    startTrack,
+    restartTrack,
+    stopTrack,
+    setVolumeMode,
+    setMuted,
+    isPlaying: () => isPlaying
+  };
+})();
+
+// ============================================================================
 // PROCEDURAL STADIUM CROWD, WHISTLE, NATIONAL ANTHEM & PADS CRUNCH AUDIO ENGINE
 // ============================================================================
 const StadiumAudio = (() => {
@@ -1574,13 +2547,26 @@ const StadiumAudio = (() => {
   let initialized = false;
   let masterGain = null;
   let crowdGain = null;
+  let crowdCheerGain = null;
+  let crowdMode = 'MENU'; // 'MENU' (subtle) vs 'BROADCAST_GAME' (roaring live stadium cheering)
+  let crowdChantTimer = null;
   let noiseBuf = null;
 
+  const CROWD_LEVELS = {
+    MENU:           { roar: 0.038, cheer: 0.015 },
+    BROADCAST_GAME: { roar: 0.165, cheer: 0.105 }
+  };
+
   function createNoise(aCtx) {
-    const len = aCtx.sampleRate * 2;
+    const len = aCtx.sampleRate * 3;
     const buf = aCtx.createBuffer(1, len, aCtx.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.65;
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = (Math.random() * 2 - 1) * 0.72;
+      last = last * 0.62 + w * 0.38;
+      data[i] = w * 0.55 + last * 0.45;
+    }
     return buf;
   }
 
@@ -1596,30 +2582,87 @@ const StadiumAudio = (() => {
     noiseBuf = createNoise(audioCtx);
 
     masterGain = audioCtx.createGain();
-    masterGain.gain.value = muted ? 0 : 0.42;
+    masterGain.gain.value = muted ? 0 : 0.52;
     masterGain.connect(audioCtx.destination);
 
-    const src = audioCtx.createBufferSource();
-    src.buffer = noiseBuf;
-    src.loop = true;
-    const flt = audioCtx.createBiquadFilter();
-    flt.type = 'bandpass';
-    flt.frequency.value = 620;
-    flt.Q.value = 1.8;
+    // Layer 1: Warm Low-Mid Stadium Bowl Roar (520 Hz)
+    const roarSrc = audioCtx.createBufferSource();
+    roarSrc.buffer = noiseBuf;
+    roarSrc.loop = true;
+    const roarFlt = audioCtx.createBiquadFilter();
+    roarFlt.type = 'bandpass';
+    roarFlt.frequency.value = 520;
+    roarFlt.Q.value = 1.25;
     crowdGain = audioCtx.createGain();
-    crowdGain.gain.value = 0.055;
-    src.connect(flt);
-    flt.connect(crowdGain);
+    crowdGain.gain.value = CROWD_LEVELS[crowdMode].roar;
+
+    // Subtle organic wave LFO so the stadium crowd breathes and swells naturally
+    const swellLfo = audioCtx.createOscillator();
+    const swellDepth = audioCtx.createGain();
+    swellLfo.frequency.value = 0.28;
+    swellDepth.gain.value = 0.028;
+    swellLfo.connect(swellDepth);
+    swellDepth.connect(crowdGain.gain);
+    swellLfo.start();
+
+    roarSrc.connect(roarFlt);
+    roarFlt.connect(crowdGain);
     crowdGain.connect(masterGain);
-    src.start();
+    roarSrc.start();
+
+    // Layer 2: Upper-Mid Stadium Cheering, Clapping & Excitement Shimmer (1480 Hz)
+    const cheerSrc = audioCtx.createBufferSource();
+    cheerSrc.buffer = noiseBuf;
+    cheerSrc.loop = true;
+    cheerSrc.playbackRate.value = 1.17;
+    const cheerFlt = audioCtx.createBiquadFilter();
+    cheerFlt.type = 'bandpass';
+    cheerFlt.frequency.value = 1480;
+    cheerFlt.Q.value = 1.55;
+    crowdCheerGain = audioCtx.createGain();
+    crowdCheerGain.gain.value = CROWD_LEVELS[crowdMode].cheer;
+    cheerSrc.connect(cheerFlt);
+    cheerFlt.connect(crowdCheerGain);
+    crowdCheerGain.connect(masterGain);
+    cheerSrc.start();
+
+    // Periodic live stadium crowd swells & distant fan whistles during Broadcast & Gameplay
+    crowdChantTimer = setInterval(() => {
+      if (!initialized || !audioCtx || muted || crowdMode !== 'BROADCAST_GAME') return;
+      const now = audioCtx.currentTime;
+      crowdCheerGain.gain.cancelScheduledValues(now);
+      crowdCheerGain.gain.setTargetAtTime(0.165, now, 0.35);
+      crowdCheerGain.gain.setTargetAtTime(CROWD_LEVELS.BROADCAST_GAME.cheer, now + 1.1, 0.65);
+      // Occasional distant stadium fan whistle in the stands
+      if (Math.random() < 0.42) {
+        const wf = 2150 + Math.random() * 520;
+        playTone('sine', wf, wf * 0.92, 0.22, 0.028, 0.15);
+      }
+    }, 3200);
+
+    // Share AudioContext with UrsusFunkEngine so single tap unlocks both engines
+    UrsusFunkEngine.unlockAudio(audioCtx);
+    UrsusFunkEngine.setMuted(muted);
+  }
+
+  function setCrowdMode(mode) {
+    crowdMode = CROWD_LEVELS[mode] ? mode : 'MENU';
+    if (!initialized || !audioCtx || !crowdGain || !crowdCheerGain) return;
+    const now = audioCtx.currentTime;
+    const target = CROWD_LEVELS[crowdMode];
+    crowdGain.gain.cancelScheduledValues(now);
+    crowdCheerGain.gain.cancelScheduledValues(now);
+    crowdGain.gain.setTargetAtTime(target.roar, now, 0.25);
+    crowdCheerGain.gain.setTargetAtTime(target.cheer, now, 0.25);
   }
 
   function toggleMute() {
     ensureStarted();
     muted = !muted;
     if (masterGain && audioCtx) {
-      masterGain.gain.setTargetAtTime(muted ? 0 : 0.42, audioCtx.currentTime, 0.03);
+      masterGain.gain.setTargetAtTime(muted ? 0 : 0.52, audioCtx.currentTime, 0.03);
     }
+    UrsusFunkEngine.setMuted(muted);
     document.getElementById('btnAudio').textContent = muted ? 'SFX:OFF' : 'SFX:ON';
     const sfxMenuTxt = document.getElementById('txtToggleSfx');
     if (sfxMenuTxt) sfxMenuTxt.textContent = muted ? 'MUTED' : 'STEREO ON';
@@ -1627,6 +2670,10 @@ const StadiumAudio = (() => {
 
   function isMuted() {
     return muted;
+  }
+
+  function getAudioContext() {
+    return audioCtx;
   }
 
   function playTone(type, f1, f2, dur, vol = 0.18, delay = 0) {
@@ -1681,6 +2728,33 @@ const StadiumAudio = (() => {
     }
   }
 
+  // 16-Bit Orchestra Triple-Note Jab, Triple-Note Jab Sports Broadcast Sounder
+  function playBroadcastOrchestraHitSounder() {
+    ensureStarted();
+    if (!audioCtx || muted) return;
+
+    const triggerOrchJab = (rootFreq, delaySec, durSec, accent = false) => {
+      const vol = accent ? 0.17 : 0.13;
+      // Layered SNES Fairlight-style Orchestra Hit (Root + 5th + Octave Saw/Square Brass & Strings)
+      playTone('sawtooth', rootFreq * 1.02, rootFreq, durSec, vol, delaySec);
+      playTone('sawtooth', rootFreq * 1.498, rootFreq * 1.498, durSec, vol * 0.82, delaySec);
+      playTone('square', rootFreq * 2.0, rootFreq * 2.0, durSec * 0.85, vol * 0.58, delaySec);
+      playTone('triangle', rootFreq * 0.5, rootFreq * 0.48, durSec, vol * 1.15, delaySec);
+      // Crisp orchestral timpani/snare transient punch
+      playNoise(1650, 1.3, Math.min(0.14, durSec), accent ? 0.24 : 0.16, delaySec);
+    };
+
+    // Triple-Note Jab 1: D4 - D4 - G4!
+    triggerOrchJab(293.66, 0.00, 0.11, false);
+    triggerOrchJab(293.66, 0.14, 0.11, false);
+    triggerOrchJab(392.00, 0.28, 0.28, true);
+
+    // Triple-Note Jab 2: F4 - F4 - Bb4! (Initiating Grizz Hacksaw's Broadcast)
+    triggerOrchJab(349.23, 0.74, 0.11, false);
+    triggerOrchJab(349.23, 0.88, 0.11, false);
+    triggerOrchJab(466.16, 1.02, 0.44, true);
+  }
+
   function playNationalAnthem() {
     ensureStarted();
     // Stately 16-bit Baritone + Brass "O Canada"-inspired anthem phrase (~5.4s)
@@ -1713,7 +2787,9 @@ const StadiumAudio = (() => {
     ensureStarted,
     toggleMute,
     isMuted,
+    getAudioContext,
     playBroadcastJingle,
+    playBroadcastOrchestraHitSounder,
     playNationalAnthem,
     playTypewriterTick,
     playTapBlip: (step) => {
@@ -1744,14 +2820,20 @@ const StadiumAudio = (() => {
     },
     playCrowdCheerFanfare: () => {
       ensureStarted();
-      if (crowdGain && audioCtx) {
+      if (crowdGain && crowdCheerGain && audioCtx) {
         const now = audioCtx.currentTime;
-        crowdGain.gain.setTargetAtTime(0.24, now, 0.08);
-        crowdGain.gain.setTargetAtTime(0.055, now + 1.8, 0.5);
+        const base = CROWD_LEVELS[crowdMode];
+        crowdGain.gain.cancelScheduledValues(now);
+        crowdCheerGain.gain.cancelScheduledValues(now);
+        crowdGain.gain.setTargetAtTime(0.36, now, 0.07);
+        crowdCheerGain.gain.setTargetAtTime(0.28, now, 0.07);
+        crowdGain.gain.setTargetAtTime(base.roar, now + 2.2, 0.65);
+        crowdCheerGain.gain.setTargetAtTime(base.cheer, now + 2.2, 0.65);
       }
       const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach((n, i) => playTone('square', n, n, 0.16, 0.16, i * 0.09));
     },
+    setCrowdMode,
     playStartChime: () => {
       ensureStarted();
       const notes = [392.00, 523.25, 659.25, 783.99, 1046.50];
@@ -2776,6 +3858,13 @@ let introLastTypeChars = 0;
 const ANTHEM_SING_DURATION_SEC = 5.95;
 const MAESTRO_EXIT_DURATION_SEC = 2.60;
 
+// Shared Title Track Starter/Restarter (Used on initial GDFFL Splash tap & when returning to Team Menu)
+function startTitleThemeFromBeginning() {
+  StadiumAudio.ensureStarted();
+  StadiumAudio.setCrowdMode('MENU');
+  UrsusFunkEngine.restartTrack('FULL', StadiumAudio.getAudioContext());
+}
+
 function wrapTeamIdx(idx) {
   const n = GDFFL_TEAMS.length;
   return ((idx % n) + n) % n;
@@ -2872,6 +3961,11 @@ function adjustSnesMenuRow(rowIdx, dir) {
 
 function startBroadcastIntroCutscene() {
   StadiumAudio.ensureStarted();
+  // Stop "Ursus Funk Pop" on Kickoff, swell live stadium crowd cheering, & fire Orchestra Triple-Note Jab x2 Sounder!
+  UrsusFunkEngine.stopTrack();
+  StadiumAudio.setCrowdMode('BROADCAST_GAME');
+  StadiumAudio.playBroadcastOrchestraHitSounder();
+
   teamAIdx = offTeamIdx;
   teamBIdx = defTeamIdx;
   scores = { off: 0, def: 0 };
@@ -2893,7 +3987,7 @@ function startBroadcastIntroCutscene() {
   introStage = 0;
   introStageElapsed = 0;
   introAnthemPlayed = false;
-  introJinglePlayed = false;
+  introJinglePlayed = true;
   introWhistlePlayed = false;
   introLastTypeChars = 0;
 
@@ -2933,6 +4027,8 @@ function advanceIntroCutsceneByInput() {
     introStage = 7;
     introStageElapsed = 0;
     introLastTypeChars = 0;
+    // Return "Ursus Funk Pop" at lower background volume during close-up split-screen cutscene!
+    UrsusFunkEngine.restartTrack('BACKGROUND', StadiumAudio.getAudioContext());
   } else if (introStage === 7) {
     StadiumAudio.playTapBlip(2);
     finishBroadcastIntroCutscene();
@@ -2945,7 +4041,14 @@ function finishBroadcastIntroCutscene() {
   curtain.classList.remove('fade-solid');
   document.getElementById('btnSkipIntro').classList.remove('visible');
   document.getElementById('topHudWrapper').classList.remove('hud-hidden');
+  StadiumAudio.setCrowdMode('BROADCAST_GAME');
   StadiumAudio.playWhistle();
+  // Ensure "Ursus Funk Pop" continues seamlessly (or starts if intro was skipped early) at background volume
+  if (UrsusFunkEngine.isPlaying()) {
+    UrsusFunkEngine.setVolumeMode('BACKGROUND');
+  } else {
+    UrsusFunkEngine.restartTrack('BACKGROUND', StadiumAudio.getAudioContext());
+  }
   setupNewDown();
 }
 
@@ -3110,6 +4213,8 @@ function dismissSplashToMenu() {
   if (gamePhase !== 'SPLASH') return;
   StadiumAudio.ensureStarted();
   StadiumAudio.playStartChime();
+  // Start "Ursus Funk Pop" Main Title Theme immediately as player taps from GDFFL load-in logo
+  startTitleThemeFromBeginning();
   gamePhase = 'SETUP';
   menuCursorIdx = 0;
   syncSnesMatchupMenuUI();
@@ -3880,6 +4985,8 @@ function declarePlayResult(headline, detail) {
   const btnPlayAgain = document.getElementById('btnPlayAgain');
   if (currentQuarter >= MAX_QUARTERS) {
     matchComplete = true;
+    // Stop background music cleanly at the end of the 4-possession game
+    UrsusFunkEngine.stopTrack();
     const offName = GDFFL_TEAMS[offTeamIdx].name;
     const defName = GDFFL_TEAMS[defTeamIdx].name;
     let finalSummary = '';
@@ -3919,6 +5026,8 @@ function advanceAfterPlay() {
     document.getElementById('setupModal').classList.add('open');
     gamePhase = 'SETUP';
     updateScorebugUI();
+    // Restart "Ursus Funk Pop" from Bar 1 using the exact same title-track starter as initial load-in
+    startTitleThemeFromBeginning();
     return;
   }
 
@@ -5361,6 +6470,7 @@ document.getElementById('btnMatchup').addEventListener('click', () => {
   StadiumAudio.playTapBlip(0);
   syncSnesMatchupMenuUI();
   document.getElementById('setupModal').classList.add('open');
+  startTitleThemeFromBeginning();
 });
 
 document.getElementById('btnSwapPoss').addEventListener('click', () => {
