@@ -42,6 +42,7 @@
     max-height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
+    touch-action: none;
     background: var(--bg-void);
     color: var(--text-main);
     font-family: "Courier New", Courier, monospace;
@@ -54,12 +55,14 @@
     height: 100%;
     max-height: 100dvh;
     overflow: hidden;
+    touch-action: none;
   }
 
   canvas#gameCanvas {
     display: block;
     width: 100%;
     height: 100%;
+    touch-action: none;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
@@ -182,6 +185,7 @@
     font-weight: bold;
     padding: 0 6px;
     min-height: 26px;
+    touch-action: manipulation;
     transition: border-color 0.12s ease, transform 0.06s ease;
   }
 
@@ -317,6 +321,7 @@
     border: 2px solid #7be8ff;
     padding: 3px;
     cursor: pointer;
+    touch-action: manipulation;
   }
 
   .meter-track {
@@ -402,6 +407,7 @@
     padding: 0 12px;
     text-transform: uppercase;
     box-shadow: 0 2px 0 #050911;
+    touch-action: manipulation;
   }
 
   .tap-action-btn:active {
@@ -437,6 +443,7 @@
     cursor: pointer;
     box-shadow: 0 3px 0 #000000;
     display: none;
+    touch-action: manipulation;
   }
 
   .skip-intro-btn.visible {
@@ -450,13 +457,16 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
     background: rgba(5, 9, 18, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 40;
     pointer-events: auto;
-    padding: calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left));
+    padding: calc(6px + var(--safe-top)) calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(8px + var(--safe-left));
   }
 
   .modal-backdrop.open {
@@ -467,15 +477,18 @@
   .splash-backdrop {
     position: fixed;
     inset: 0;
+    height: 100dvh;
+    max-height: 100dvh;
     background: #000000;
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: calc(12px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+    padding: calc(10px + var(--safe-top)) 14px calc(10px + var(--safe-bottom));
     z-index: 65;
     cursor: pointer;
     overflow: hidden;
+    touch-action: manipulation;
   }
 
   .splash-backdrop.open {
@@ -488,7 +501,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: min(64vw, 38vh, 290px);
+    width: min(60vw, 35vh, 270px);
     aspect-ratio: 384 / 368;
     z-index: 67;
   }
@@ -504,7 +517,7 @@
 
   .splash-prod-logo-wrap {
     margin-top: 6px;
-    width: min(36vw, 22vh, 148px);
+    width: min(34vw, 20vh, 140px);
     aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
@@ -533,12 +546,12 @@
   }
 
   .splash-prompt-wrap {
-    margin-top: 18px;
-    min-height: 40px;
+    margin-top: 12px;
+    min-height: 36px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     z-index: 67;
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -559,6 +572,7 @@
     text-shadow: 0 0 10px rgba(224, 104, 36, 0.85), 2px 2px 0 #7a2808;
     cursor: pointer;
     padding: 8px 16px;
+    touch-action: manipulation;
     animation: snesBlink 1.05s steps(2, start) infinite;
   }
 
@@ -577,15 +591,15 @@
 
   /* Center VS Pillar Logo in Team Selection Screen */
   .carousel-center-crest {
-    width: 56px;
-    height: 54px;
+    width: 52px;
+    height: 50px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     filter: drop-shadow(0 3px 0 #050811);
   }
 
   /* =========================================================================
-     16-BIT SNES / EA SPORTS MATCHUP CAROUSEL & TEXT TOGGLE SCREEN
+     16-BIT SNES / EA SPORTS MATCHUP CAROUSEL & TEXT TOGGLE SCREEN (ZERO SCROLL)
      ========================================================================= */
   .grizden-modal {
     background: #175c24;
@@ -593,8 +607,8 @@
     box-shadow: 0 8px 0 #06180a, inset 0 0 0 3px #0c2612;
     padding: 14px 16px;
     max-width: 640px;
-    max-height: 92dvh;
-    overflow-y: auto;
+    max-height: calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom));
+    overflow: hidden;
     width: 100%;
     text-align: center;
   }
@@ -603,16 +617,18 @@
     position: relative;
     width: 100%;
     max-width: 780px;
-    max-height: 94dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    max-height: calc(100dvh - 12px - var(--safe-top) - var(--safe-bottom));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background: linear-gradient(180deg, #0b1326 0%, #070c18 55%, #04070f 100%);
     border: 3px solid #bcc8d8;
     box-shadow:
       inset 0 0 0 2px #2d3b52,
       inset 0 0 0 5px #060a14,
       0 14px 36px rgba(0, 0, 0, 0.92);
-    padding: 8px 10px 10px;
+    padding: 7px 9px 8px;
     color: #f4f8fc;
     font-family: 'Press Start 2P', "Courier New", monospace;
     text-align: center;
@@ -638,49 +654,55 @@
     z-index: 3;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    justify-content: space-between;
+    gap: 6px;
+    height: 100%;
+    min-height: 0;
   }
 
   .snes-top-marquee {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(180deg, #26354d 0%, #131d30 52%, #0a101d 100%);
     border: 2px solid #7d92b0;
-    box-shadow: inset 0 2px 0 #d5e1f2, 0 3px 0 #04070e;
-    padding: 6px 10px;
+    box-shadow: inset 0 2px 0 #d5e1f2, 0 2px 0 #04070e;
+    padding: 5px 8px;
+    flex-shrink: 0;
   }
 
   .snes-marquee-titles {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
+    gap: 2px;
     text-align: left;
+    min-width: 0;
   }
 
   .snes-ea-tag {
     font-size: 7px;
     color: #ff922b;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
     text-shadow: 1px 1px 0 #000000;
   }
 
   .snes-screen-title {
-    font-size: clamp(10px, 2.6vw, 14px);
+    font-size: clamp(9px, 2.5vw, 13px);
     color: #ffffff;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
     text-shadow: 2px 2px 0 #000000, 0 0 8px rgba(123, 232, 255, 0.35);
+    white-space: nowrap;
   }
 
   .snes-qtr-pill {
     background: #060a14;
     border: 2px solid #ffd166;
     color: #ffd166;
-    font-size: 7px;
-    padding: 4px 6px;
-    line-height: 1.35;
+    font-size: 6.5px;
+    padding: 3px 5px;
+    line-height: 1.3;
     text-shadow: 1px 1px 0 #000;
     flex-shrink: 0;
   }
@@ -690,7 +712,8 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: stretch;
-    gap: 6px;
+    gap: 5px;
+    min-height: 0;
   }
 
   .snes-vs-pillar {
@@ -698,50 +721,64 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     padding: 0 2px;
   }
 
   .snes-vs-badge {
     background: linear-gradient(180deg, #e8590c 0%, #9c2b06 100%);
     border: 2px solid #ffd166;
-    box-shadow: 0 3px 0 #000;
+    box-shadow: 0 2px 0 #000;
     color: #ffffff;
-    font-size: 9px;
-    padding: 5px 6px;
+    font-size: 8px;
+    padding: 4px 5px;
     text-shadow: 2px 2px 0 #000;
   }
 
   .snes-carousel-wing {
     background: linear-gradient(180deg, #121d33 0%, #0a1120 100%);
     border: 2px solid #51688a;
-    box-shadow: inset 0 0 0 2px #050912, 0 4px 0 #03060c;
-    padding: 6px;
+    box-shadow: inset 0 0 0 2px #050912, 0 3px 0 #03060c;
+    padding: 5px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
     transition: border-color 0.12s ease, box-shadow 0.12s ease;
   }
 
   .snes-carousel-wing.focused-wing {
     border-color: #ffd166;
-    box-shadow: inset 0 0 0 2px #050912, 0 0 12px rgba(255, 209, 102, 0.28), 0 4px 0 #03060c;
+    box-shadow: inset 0 0 0 2px #050912, 0 0 12px rgba(255, 209, 102, 0.28), 0 3px 0 #03060c;
   }
 
   .snes-wing-role {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 7px;
-    padding: 3px 5px;
+    font-size: 6.5px;
+    padding: 2px 4px;
     background: #070c17;
     border-bottom: 2px solid #364966;
+    gap: 3px;
   }
 
-  .snes-wing-role .role-off { color: #7be8ff; }
-  .snes-wing-role .role-def { color: #ff7b7b; }
-  .snes-wing-role .seed-idx { color: #98b2cc; }
+  .snes-wing-role .role-off {
+    color: #7be8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .snes-wing-role .role-def {
+    color: #ff7b7b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .snes-wing-role .seed-idx {
+    color: #98b2cc;
+    flex-shrink: 0;
+  }
 
   /* 3-Shield Carousel Strip with Left/Right Arcade Arrows */
   .snes-shield-carousel {
@@ -751,7 +788,7 @@
     gap: 2px;
     background: #060b16;
     border: 2px solid #283a57;
-    padding: 3px;
+    padding: 2px;
   }
 
   .snes-arrow-btn {
@@ -759,14 +796,15 @@
     border: none;
     color: #ffd166;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1;
-    min-width: 32px;
-    min-height: 34px;
+    min-width: 28px;
+    min-height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    touch-action: manipulation;
     text-shadow: 2px 2px 0 #000000;
     transition: transform 0.08s ease, color 0.1s ease;
   }
@@ -784,18 +822,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     flex: 1;
+    min-width: 0;
   }
 
   .carousel-Crest-Ghost {
-    width: 20px;
-    height: 23px;
+    width: 18px;
+    height: 21px;
     opacity: 0.42;
     filter: saturate(0.75);
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     cursor: pointer;
+    touch-action: manipulation;
     transition: opacity 0.12s ease, transform 0.12s ease;
   }
 
@@ -805,29 +845,29 @@
   }
 
   .carousel-Crest-Main {
-    width: 34px;
-    height: 39px;
+    width: 30px;
+    height: 35px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     filter: drop-shadow(0 2px 0 #000);
   }
 
   .snes-team-banner {
-    padding: 5px;
+    padding: 4px 5px;
     border: 2px solid #d0dcef;
     box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), 0 2px 0 #000;
-    font-size: 8px;
+    font-size: 7.5px;
     color: #ffffff;
     text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
   }
 
   .team-card-preview {
     width: 100%;
-    height: 88px;
+    height: 76px;
     background: #08111f;
     border: 2px solid #354c6e;
     image-rendering: pixelated;
@@ -839,22 +879,30 @@
     background: #060a14;
     border: 2px solid #4d658a;
     box-shadow: inset 0 0 0 2px #020409;
-    padding: 5px 7px;
+    padding: 5px 6px;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .snes-toggles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
 
   .snes-menu-row {
     display: grid;
-    grid-template-columns: 18px 112px 1fr;
+    grid-template-columns: 16px 104px 1fr;
     align-items: center;
-    min-height: 32px;
-    padding: 4px 6px;
+    min-height: 29px;
+    padding: 3px 5px;
     cursor: pointer;
+    touch-action: manipulation;
     border: 1px solid transparent;
     text-align: left;
-    font-size: 8px;
+    font-size: 7.5px;
     color: #8fa6c4;
     transition: color 0.08s ease, background 0.08s ease;
   }
@@ -871,7 +919,7 @@
 
   .snes-cursor-icon {
     color: #ffd166;
-    font-size: 9px;
+    font-size: 8px;
     opacity: 0;
     text-shadow: 1px 1px 0 #000;
   }
@@ -883,7 +931,8 @@
 
   .snes-row-label {
     color: #98b2cc;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
   }
 
   .snes-menu-row.active-row .snes-row-label {
@@ -894,7 +943,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 4px;
     color: #f8fafc;
     text-align: right;
     min-width: 0;
@@ -902,8 +951,9 @@
 
   .snes-toggle-arrow {
     color: #ff922b;
-    font-size: 11px;
-    padding: 3px 5px;
+    font-size: 10px;
+    padding: 2px 4px;
+    flex-shrink: 0;
   }
 
   .snes-menu-row.active-row .snes-toggle-arrow {
@@ -911,8 +961,8 @@
   }
 
   .snes-toggle-val {
-    min-width: 135px;
-    max-width: 190px;
+    min-width: 110px;
+    max-width: 185px;
     text-align: center;
     color: #ffffff;
     text-shadow: 1px 1px 0 #000;
@@ -922,9 +972,9 @@
   }
 
   .snes-kickoff-row {
-    margin-top: 3px;
-    min-height: 40px;
-    padding: 9px;
+    margin-top: 2px;
+    min-height: 38px;
+    padding: 8px;
     background: linear-gradient(180deg, #1c3d27 0%, #0f2417 100%);
     border: 2px solid #5ce6b8;
     display: flex;
@@ -932,10 +982,12 @@
     justify-content: center;
     gap: 8px;
     cursor: pointer;
+    touch-action: manipulation;
     color: #5ce6b8;
     font-size: clamp(9px, 2.5vw, 11px);
     text-shadow: 2px 2px 0 #000;
     letter-spacing: 0.8px;
+    flex-shrink: 0;
   }
 
   .snes-kickoff-row.active-row,
@@ -972,6 +1024,7 @@
     min-height: 40px;
     padding: 8px 16px;
     cursor: pointer;
+    touch-action: manipulation;
     text-transform: uppercase;
   }
 
@@ -1061,6 +1114,60 @@
     padding: 0 12px 10px;
   }
 
+  /* Official Commish Scoring Ruling Pop-Up Card (Appears before GDtv Update on Scoring Plays) */
+  .commish-call-overlay {
+    position: fixed;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92vw, 440px);
+    background: rgba(8, 22, 16, 0.97);
+    border: 3px solid #5ce6b8;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94), inset 0 0 0 2px #1b4332;
+    padding: 0;
+    z-index: 28;
+    text-align: left;
+    display: none;
+    pointer-events: auto;
+    overflow: hidden;
+  }
+
+  .commish-call-overlay.show {
+    display: block;
+  }
+
+  .commish-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #1b4332 0%, #0d1f17 70%, #07120d 100%);
+    border-bottom: 2px solid #5ce6b8;
+    padding: 5px 10px;
+  }
+
+  .commish-card-badge {
+    font-family: 'Press Start 2P', "Courier New", monospace;
+    font-size: 8px;
+    color: #ffd166;
+    letter-spacing: 0.6px;
+    text-shadow: 1px 1px 0 #000000;
+  }
+
+  .commish-call-signal {
+    font-family: 'Press Start 2P', "Courier New", monospace;
+    font-size: clamp(11px, 3.2vw, 14px);
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 0 #000000;
+  }
+
+  .commish-call-sub {
+    font-size: 11px;
+    color: #b7e4c7;
+    line-height: 1.3;
+  }
+
   /* =========================================================================
      90S TEAL & PURPLE SOUND / TRACK CONTROL DECK UI
      ========================================================================= */
@@ -1111,6 +1218,7 @@
     font-size: 8px;
     padding: 5px 8px;
     cursor: pointer;
+    touch-action: manipulation;
   }
 
   .sound-lcd-panel {
@@ -1171,6 +1279,7 @@
     padding: 9px 10px;
     text-align: left;
     cursor: pointer;
+    touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1203,6 +1312,7 @@
     min-height: 34px;
     padding: 6px 4px;
     cursor: pointer;
+    touch-action: manipulation;
     text-align: center;
   }
 
@@ -1224,7 +1334,7 @@
   .marquee-right-cluster {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
@@ -1233,10 +1343,11 @@
     border: 2px solid #00e5cc;
     color: #00e5cc;
     font-family: inherit;
-    font-size: 7px;
-    padding: 5px 7px;
-    line-height: 1.3;
+    font-size: 6.5px;
+    padding: 4px 6px;
+    line-height: 1.25;
     cursor: pointer;
+    touch-action: manipulation;
     text-shadow: 1px 1px 0 #000;
   }
 
@@ -1245,8 +1356,8 @@
     color: #ffd166;
   }
 
-  /* Portrait & Compact Mobile Website Builder Header Adaptations */
-  @media (max-width: 720px) {
+  /* Portrait & Compact Mobile Website Builder Header Adaptations (Zero Scroll) */
+  @media (max-width: 720px), (max-height: 760px) {
     .top-bar-row {
       flex-direction: column;
       align-items: stretch;
@@ -1307,31 +1418,140 @@
       font-size: 10px;
       padding: 0 8px;
     }
+
+    /* Zero-Scroll Compact 16-Bit SNES Team Matchup Modal on Mobile */
+    .snes-ea-modal {
+      padding: 5px 6px 6px;
+      max-height: calc(100dvh - 8px - var(--safe-top) - var(--safe-bottom));
+      overflow: hidden;
+    }
+    .snes-ea-inner {
+      gap: 4px;
+    }
+    .snes-top-marquee {
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .snes-ea-tag {
+      font-size: 6px;
+    }
+    .snes-screen-title {
+      font-size: 8.5px;
+    }
+    .snes-jukebox-pill {
+      font-size: 6px;
+      padding: 3px 5px;
+    }
+    .snes-qtr-pill {
+      font-size: 6px;
+      padding: 2px 4px;
+      line-height: 1.2;
+    }
+    /* Keep Offense & Defense Carousels Side-by-Side in a Compact 3-Column Grid */
     .snes-matchup-stage {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 4px;
     }
     .snes-vs-pillar {
-      flex-direction: row;
+      flex-direction: column;
       justify-content: center;
-      padding: 1px 0;
+      gap: 3px;
+      padding: 0 1px;
     }
     .carousel-center-crest {
-      width: 42px;
-      height: 40px;
+      width: 34px;
+      height: 33px;
     }
-    .team-card-preview {
-      height: 76px;
-    }
-    .snes-menu-row {
-      grid-template-columns: 16px 84px 1fr;
+    .snes-vs-badge {
       font-size: 7px;
       padding: 3px 4px;
-      min-height: 28px;
+    }
+    .snes-carousel-wing {
+      padding: 4px;
+      gap: 3px;
+    }
+    .snes-wing-role {
+      font-size: 5.5px;
+      padding: 2px 3px;
+    }
+    .snes-shield-carousel {
+      padding: 1px;
+    }
+    .snes-arrow-btn {
+      min-width: 24px;
+      min-height: 26px;
+      font-size: 12px;
+    }
+    .carousel-Crest-Ghost {
+      width: 14px;
+      height: 16px;
+    }
+    .carousel-Crest-Main {
+      width: 24px;
+      height: 28px;
+    }
+    .snes-team-banner {
+      padding: 3px 4px;
+      font-size: 6.5px;
+    }
+    .team-card-preview {
+      height: 52px;
+    }
+    /* Compact 2x2 Grid for SNES Toggle Rows above Prominent KICKOFF Button */
+    .snes-text-menu {
+      padding: 4px;
+      gap: 4px;
+    }
+    .snes-toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .snes-menu-row {
+      grid-template-columns: 11px auto 1fr;
+      font-size: 6px;
+      padding: 3px 4px;
+      min-height: 26px;
+    }
+    .snes-cursor-icon {
+      font-size: 6.5px;
+    }
+    .snes-row-label {
+      font-size: 6px;
+    }
+    .snes-row-toggle {
+      gap: 2px;
+    }
+    .snes-toggle-arrow {
+      font-size: 8px;
+      padding: 1px 2px;
     }
     .snes-toggle-val {
-      min-width: 94px;
-      max-width: 145px;
-      font-size: 7px;
+      min-width: 0;
+      max-width: 78px;
+      font-size: 6px;
+    }
+    .snes-kickoff-row {
+      margin-top: 1px;
+      min-height: 36px;
+      padding: 7px 6px;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  /* Extra-short mobile screens (e.g., inside website builder headers or landscape) */
+  @media (max-height: 560px) {
+    .team-card-preview {
+      height: 44px;
+    }
+    .snes-menu-row {
+      min-height: 22px;
+      padding: 2px 3px;
+    }
+    .snes-kickoff-row {
+      min-height: 32px;
+      padding: 5px;
     }
   }
 </style>
@@ -1422,11 +1642,11 @@
     </div>
   </div>
 
-  <!-- GDtv Grizz Hacksaw Play-by-Play Outcome Broadcast Card (Appears once ball & players settle) -->
+  <!-- GDtv Grizz Hacksaw Play Outcome Broadcast Card -->
   <div id="resultOverlay" class="result-banner-overlay">
     <div class="gdtv-card-header">
       <span class="gdtv-card-badge">GDtv • <span>GRIZZ HACKSAW</span></span>
-      <span style="font-size:8px;color:#7be8ff;font-weight:bold;">PLAY-BY-PLAY</span>
+      <span style="font-size:8px;color:#7be8ff;font-weight:bold;">LIVE DESK</span>
     </div>
     <div class="gdtv-card-body">
       <canvas id="resultGrizzCanvas" class="gdtv-grizz-portrait" width="48" height="48"></canvas>
@@ -1437,6 +1657,24 @@
     </div>
     <div class="gdtv-card-footer">
       <button id="btnPlayAgain" class="primary-modal-btn" type="button" style="font-size:11px;padding:8px 14px;width:100%;">NEXT POSSESSION (SWAP) [TAP]</button>
+    </div>
+  </div>
+
+  <!-- Official Commish Scoring Ruling Pop-Up Card (Appears before GDtv Update on Scoring Plays) -->
+  <div id="commishScoreOverlay" class="commish-call-overlay">
+    <div class="commish-card-header">
+      <span class="commish-card-badge">COMMISH • OFFICIAL RULING</span>
+      <span style="font-size:8px;color:#5ce6b8;font-weight:bold;">ON FIELD</span>
+    </div>
+    <div class="gdtv-card-body">
+      <canvas id="commishScoreCanvas" class="gdtv-grizz-portrait" style="border-color:#5ce6b8;background:#0d281c;" width="48" height="48"></canvas>
+      <div class="gdtv-copy-col">
+        <div id="commishSignalText" class="commish-call-signal">TOUCHDOWN, +7 POINTS</div>
+        <div id="commishTeamText" class="commish-call-sub">SIGNAL GOOD!</div>
+      </div>
+    </div>
+    <div class="gdtv-card-footer">
+      <button id="btnCommishAck" class="primary-modal-btn" type="button" style="font-size:11px;padding:8px 14px;width:100%;">CONTINUE TO GDtv UPDATE [TAP]</button>
     </div>
   </div>
 
@@ -1496,8 +1734,8 @@
           <!-- OFFENSE CAROUSEL WING -->
           <div id="wingOffense" class="snes-carousel-wing">
             <div class="snes-wing-role">
-              <span class="role-off" id="offControlTag">HOME • OFFENSE →</span>
-              <span class="seed-idx" id="offCarouselCount">01 / 10</span>
+              <span class="role-off" id="offControlTag">HOME • OFF →</span>
+              <span class="seed-idx" id="offCarouselCount">01/10</span>
             </div>
             <div class="snes-shield-carousel">
               <button id="btnOffPrev" class="snes-arrow-btn" type="button" aria-label="Previous Offense Team">◄</button>
@@ -1521,8 +1759,8 @@
           <!-- DEFENSE CAROUSEL WING -->
           <div id="wingDefense" class="snes-carousel-wing">
             <div class="snes-wing-role">
-              <span class="role-def" id="defControlTag">← AWAY • DEFENSE</span>
-              <span class="seed-idx" id="defCarouselCount">02 / 10</span>
+              <span class="role-def" id="defControlTag">← AWAY • DEF</span>
+              <span class="seed-idx" id="defCarouselCount">02/10</span>
             </div>
             <div class="snes-shield-carousel">
               <button id="btnDefPrev" class="snes-arrow-btn" type="button" aria-label="Previous Defense Team">◄</button>
@@ -1538,45 +1776,47 @@
           </div>
         </div>
 
-        <!-- SNES D-Pad & Clickable Text Menu Toggles -->
+        <!-- SNES D-Pad & Clickable Text Menu Toggles (2x2 Grid on Mobile + Prominent KICKOFF) -->
         <div class="snes-text-menu" role="menu" aria-label="Matchup Options">
-          <div class="snes-menu-row active-row" data-row="0">
-            <span class="snes-cursor-icon">►</span>
-            <span class="snes-row-label">GAME MODE</span>
-            <div class="snes-row-toggle">
-              <span class="snes-toggle-arrow" data-dir="-1">◄</span>
-              <span id="txtToggleMode" class="snes-toggle-val">1P VS CPU</span>
-              <span class="snes-toggle-arrow" data-dir="1">►</span>
+          <div class="snes-toggles-grid">
+            <div class="snes-menu-row active-row" data-row="0">
+              <span class="snes-cursor-icon">►</span>
+              <span class="snes-row-label">MODE</span>
+              <div class="snes-row-toggle">
+                <span class="snes-toggle-arrow" data-dir="-1">◄</span>
+                <span id="txtToggleMode" class="snes-toggle-val">1P VS CPU</span>
+                <span class="snes-toggle-arrow" data-dir="1">►</span>
+              </div>
             </div>
-          </div>
 
-          <div class="snes-menu-row" data-row="1">
-            <span class="snes-cursor-icon">►</span>
-            <span class="snes-row-label">OFFENSE</span>
-            <div class="snes-row-toggle">
-              <span class="snes-toggle-arrow" data-dir="-1">◄</span>
-              <span id="txtToggleOff" class="snes-toggle-val">TIME TO COOK</span>
-              <span class="snes-toggle-arrow" data-dir="1">►</span>
+            <div class="snes-menu-row" data-row="3">
+              <span class="snes-cursor-icon">►</span>
+              <span class="snes-row-label">SFX</span>
+              <div class="snes-row-toggle">
+                <span class="snes-toggle-arrow" data-dir="-1">◄</span>
+                <span id="txtToggleSfx" class="snes-toggle-val">STEREO ON</span>
+                <span class="snes-toggle-arrow" data-dir="1">►</span>
+              </div>
             </div>
-          </div>
 
-          <div class="snes-menu-row" data-row="2">
-            <span class="snes-cursor-icon">►</span>
-            <span class="snes-row-label">DEFENSE</span>
-            <div class="snes-row-toggle">
-              <span class="snes-toggle-arrow" data-dir="-1">◄</span>
-              <span id="txtToggleDef" class="snes-toggle-val">STRAIGHT GRIZZLY</span>
-              <span class="snes-toggle-arrow" data-dir="1">►</span>
+            <div class="snes-menu-row" data-row="1">
+              <span class="snes-cursor-icon">►</span>
+              <span class="snes-row-label">OFFENSE</span>
+              <div class="snes-row-toggle">
+                <span class="snes-toggle-arrow" data-dir="-1">◄</span>
+                <span id="txtToggleOff" class="snes-toggle-val">TIME TO COOK</span>
+                <span class="snes-toggle-arrow" data-dir="1">►</span>
+              </div>
             </div>
-          </div>
 
-          <div class="snes-menu-row" data-row="3">
-            <span class="snes-cursor-icon">►</span>
-            <span class="snes-row-label">STADIUM SFX</span>
-            <div class="snes-row-toggle">
-              <span class="snes-toggle-arrow" data-dir="-1">◄</span>
-              <span id="txtToggleSfx" class="snes-toggle-val">STEREO ON</span>
-              <span class="snes-toggle-arrow" data-dir="1">►</span>
+            <div class="snes-menu-row" data-row="2">
+              <span class="snes-cursor-icon">►</span>
+              <span class="snes-row-label">DEFENSE</span>
+              <div class="snes-row-toggle">
+                <span class="snes-toggle-arrow" data-dir="-1">◄</span>
+                <span id="txtToggleDef" class="snes-toggle-val">STRAIGHT GRIZZLY</span>
+                <span class="snes-toggle-arrow" data-dir="1">►</span>
+              </div>
             </div>
           </div>
 
@@ -1602,7 +1842,7 @@
     </div>
   </div>
 
-  <!-- 90s Teal & Purple Chiptune Track Control Modal -->
+  <!-- 90s Teal & Purple Track Control Modal -->
   <div id="soundDeckModal" class="modal-backdrop">
     <div class="sound-deck-modal" role="dialog" aria-label="GDFFL Soundtrack Control">
       <div class="sound-deck-header">
@@ -1646,6 +1886,24 @@
 </div>
 
 <script>
+// Prevent browser pinch-zoom and double-tap vertical zoom on mobile devices
+document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', (e) => {
+  if (e.touches && e.touches.length > 1) {
+    e.preventDefault();
+  }
+}, { passive: false });
+let lastGlobalTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastGlobalTouchEnd <= 280) {
+    e.preventDefault();
+  }
+  lastGlobalTouchEnd = now;
+}, { passive: false });
+
 (function bootWithMatter(startFn) {
   if (typeof window.Matter !== 'undefined') {
     if (document.readyState === 'loading') {
@@ -1802,13 +2060,12 @@ const TUNING = {
   SLOW_33_YARDS: 16.0,
   SLOW_15_YARDS: 7.5,
   SLOW_025_YARDS: 2.6,
-  POST_MOMENT_HOLD_33_SEC: 1.6,
-  COMMISH_SCORE_SIGNAL_SEC: 2.0,
-  COMMISH_NONSCORE_CALL_SEC: 2.1
+  POST_MOMENT_HOLD_33_SEC: 2.0
 };
 
 // ============================================================================
 // MODULE 1: "URSUS FUNK POP" — STRICTLY SEPARATED MUSICAL SEQUENCE DATA
+// 8-Bar Seamless Loop (128 16th-note steps @ 118 BPM w/ 90s New Jack Swing)
 // ============================================================================
 const URSUS_FUNK_POP_SCORE = (() => {
   const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -5079,6 +5336,7 @@ function drawPreviewCardMascot(g, cx, groundY, team) {
   }
 }
 
+// Clean Uniform & Mascot Showcase Card
 function renderTeamPreviewCard(canvasId, teamIdx) {
   const c = document.getElementById(canvasId);
   if (!c) return;
@@ -5138,7 +5396,7 @@ function renderTeamPreviewCard(canvasId, teamIdx) {
 }
 
 // ============================================================================
-// GAME STATE, 2 POSSESSIONS EACH (4 QUARTERS), IN-GAME COMMISH & CUTSCENES
+// GAME STATE, 2 POSSESSIONS EACH (4 QUARTERS) & 90S BROADCAST INTRO CUTSCENE
 // ============================================================================
 const engine = Engine.create();
 engine.gravity.y = TUNING.GRAVITY_Y;
@@ -5157,7 +5415,6 @@ const MAX_QUARTERS = 4;
 let matchComplete = false;
 let menuCursorIdx = 0;
 
-// 90s Broadcast Intro Cutscene State
 let introStage = 0;
 let introStageElapsed = 0;
 let introAnthemPlayed = false;
@@ -5166,19 +5423,6 @@ let introWhistlePlayed = false;
 let introLastTypeChars = 0;
 const ANTHEM_SING_DURATION_SEC = 5.95;
 const MAESTRO_EXIT_DURATION_SEC = 2.60;
-
-// End-of-Game Cutscene State (Act 1: Midfield Champion & Mascot -> Act 2: GDtv Press Box Final Score)
-let endGameStage = 0;
-let endGameStageElapsed = 0;
-let endGameLastTypeChars = 0;
-let endGameWinnerInfo = null;
-
-// Post-Play Automatic Commish Callout & Endzone Follow-Through State
-// Modes: 'NONE' | 'SCORING_SIGNAL' | 'RUN_TO_BACK' | 'NON_SCORING_SETTLED'
-let postPlayMode = 'NONE';
-let postPlayTimer = 0;
-let commishFieldCallText = '';
-let pendingGdtvUpdate = null;
 
 function startTitleThemeFromBeginning() {
   StadiumAudio.ensureStarted();
@@ -5213,7 +5457,7 @@ function syncSnesMatchupMenuUI() {
   stampCrestCanvas('offMainCrest', offTeamIdx, 48, 54);
   stampCrestCanvas('offNextCrest', offTeamIdx + 1, 32, 36);
   document.getElementById('offCarouselCount').textContent =
-    `${String(offTeamIdx + 1).padStart(2, '0')} / ${GDFFL_TEAMS.length}`;
+    `${String(offTeamIdx + 1).padStart(2, '0')}/${GDFFL_TEAMS.length}`;
   const offBanner = document.getElementById('offTeamBanner');
   offBanner.textContent = offT.name.toUpperCase();
   offBanner.style.background = `linear-gradient(90deg, ${offT.shieldBg}, ${offT.secondary})`;
@@ -5223,18 +5467,18 @@ function syncSnesMatchupMenuUI() {
   stampCrestCanvas('defMainCrest', defTeamIdx, 48, 54);
   stampCrestCanvas('defNextCrest', defTeamIdx + 1, 32, 36);
   document.getElementById('defCarouselCount').textContent =
-    `${String(defTeamIdx + 1).padStart(2, '0')} / ${GDFFL_TEAMS.length}`;
+    `${String(defTeamIdx + 1).padStart(2, '0')}/${GDFFL_TEAMS.length}`;
   const defBanner = document.getElementById('defTeamBanner');
   defBanner.textContent = defT.name.toUpperCase();
   defBanner.style.background = `linear-gradient(90deg, ${defT.shieldBg}, ${defT.secondary})`;
   renderTeamPreviewCard('previewDefCard', defTeamIdx);
 
-  document.getElementById('offControlTag').textContent = 'HOME • OFFENSE →';
+  document.getElementById('offControlTag').textContent = 'HOME • OFF →';
   document.getElementById('defControlTag').textContent =
-    singlePlayerMode ? '← AWAY • CPU DEF' : '← AWAY • P2 DEF';
+    singlePlayerMode ? '← AWAY • CPU' : '← AWAY • P2';
 
   document.getElementById('txtToggleMode').textContent =
-    singlePlayerMode ? '1P VS CPU' : '2P HEAD-TO-HEAD';
+    singlePlayerMode ? '1P VS CPU' : '2P 1V1';
   document.getElementById('txtToggleOff').textContent = offT.name.toUpperCase();
   document.getElementById('txtToggleDef').textContent = defT.name.toUpperCase();
   document.getElementById('txtToggleSfx').textContent =
@@ -5575,6 +5819,7 @@ let postMomentHoldTimer = 0;
 let playSettleTimer = 0;
 let playScored = false;
 let impactFlashFrames = 0;
+let pendingGdtvUpdate = null;
 
 let offRig = null;
 let defRig = null;
@@ -5585,126 +5830,100 @@ let stadiumSigns = [];
 let stadiumStars = [];
 let shakeAmount = 0;
 
-// Smooth Camera State — Always Follows the Football During Live Action & Post-Collision
+// Smooth Camera State — Locked Vertical Baseline & Zoom on Mobile (Horizontal Tracking Only)
 const activeCam = {
   x: 1280,
   y: TUNING.GROUND_Y - 95,
-  zoom: 0.72
+  zoom: 0.84
 };
-
-const UPRIGHT_SHARED_GROUP = Body.nextGroup(true);
 
 function getFullFieldWideCam(viewW, viewH) {
   const isPortrait = viewH > viewW;
+  const isMobile = viewW <= 768 || isPortrait;
   const leftBound = TUNING.LEFT_ENDZONE_X - 30;
   const rightBound = TUNING.RIGHT_ENDZONE_END_X + 30;
   const spanX = rightBound - leftBound;
-  const minMobileZoom = isPortrait ? Math.max(0.52, viewW / 1080) : 0.44;
-  const zoom = Math.min(Math.max(viewW / spanX, minMobileZoom), 0.96);
+
+  // Constant mobile-optimized zoom & vertical anchor so there is zero vertical zooming at any point
+  const zoom = isMobile
+    ? (isPortrait ? Math.min(1.05, Math.max(0.76, viewW / 540)) : Math.min(0.92, Math.max(0.64, viewW / 980)))
+    : Math.min(Math.max(viewW / spanX, 0.56), 0.96);
+
+  const yOffsetFactor = isMobile ? (isPortrait ? 0.14 : 0.16) : 0.21;
   return {
-    x: isPortrait ? TUNING.OFF_GOAL_LINE_X + 240 : (leftBound + rightBound) * 0.5,
-    y: TUNING.GROUND_Y - (viewH * (isPortrait ? 0.16 : 0.22)) / zoom,
+    x: isPortrait ? TUNING.OFF_GOAL_LINE_X + 120 : (leftBound + rightBound) * 0.5,
+    y: TUNING.GROUND_Y - (viewH * yOffsetFactor) / zoom,
     zoom
   };
 }
 
 function updateDynamicCamera(viewW, viewH, dt) {
   const isPortrait = viewH > viewW;
-  const wideCam = getFullFieldWideCam(viewW, viewH);
-  let targetX = wideCam.x;
-  let targetY = wideCam.y;
-  let targetZoom = wideCam.zoom;
+  const isMobile = viewW <= 768 || isPortrait;
+  const baseCam = getFullFieldWideCam(viewW, viewH);
+
+  // Lock vertical position (targetY) and zoom (targetZoom) across ALL phases on mobile so the field & power bar never vertically zoom or shift
+  let targetX = baseCam.x;
+  const targetY = baseCam.y;
+  const targetZoom = baseCam.zoom;
 
   if (gamePhase === 'INTRO_CUTSCENE') {
     if (introStage <= 2) {
-      targetZoom = isPortrait ? Math.max(0.46, viewW / 1380) : Math.max(0.50, viewW / 1950);
       targetX = 1280 + Math.sin(introStageElapsed * 0.35) * 90;
-      targetY = TUNING.GROUND_Y - (viewH * 0.30) / targetZoom;
     } else if (introStage >= 3 && introStage <= 6) {
-      targetZoom = isPortrait ? Math.min(1.18, Math.max(0.84, viewW / 440)) : Math.min(1.26, Math.max(0.92, viewW / 860));
       targetX = 1280;
-      targetY = TUNING.GROUND_Y - (viewH * 0.21) / targetZoom;
     } else {
-      targetZoom = wideCam.zoom;
       targetX = 1280;
-      targetY = TUNING.GROUND_Y - (viewH * 0.18) / targetZoom;
-    }
-  } else if (gamePhase === 'END_GAME_CUTSCENE') {
-    if (endGameStage === 1) {
-      // Midfield Champion & Mascot Celebration zoom
-      targetZoom = isPortrait ? Math.min(1.26, Math.max(0.90, viewW / 410)) : Math.min(1.36, Math.max(0.98, viewW / 820));
-      targetX = 1280;
-      targetY = TUNING.GROUND_Y - (viewH * 0.21) / targetZoom;
-    } else {
-      // Press Box Final Score Desk backdrop
-      targetZoom = isPortrait ? Math.max(0.46, viewW / 1380) : Math.max(0.50, viewW / 1950);
-      targetX = 1280 + Math.sin(endGameStageElapsed * 0.35) * 80;
-      targetY = TUNING.GROUND_Y - (viewH * 0.30) / targetZoom;
     }
   } else if ((gamePhase === 'OFF_INPUT' || gamePhase === 'DEF_INPUT') && offRig && defRig) {
     const focusRig = gamePhase === 'OFF_INPUT' ? offRig : defRig;
-    if (isPortrait) {
-      targetZoom = Math.min(1.28, Math.max(0.82, viewW / 490));
-      targetX = focusRig.torso.position.x + (gamePhase === 'OFF_INPUT' ? 88 : -88);
-      targetY = TUNING.GROUND_Y - (viewH * 0.15) / targetZoom;
+    if (isMobile) {
+      targetX = focusRig.torso.position.x + (gamePhase === 'OFF_INPUT' ? 95 : -95);
     } else {
-      targetY = TUNING.GROUND_Y - (viewH * 0.20) / targetZoom;
+      targetX = baseCam.x;
     }
-  } else if ((gamePhase === 'PRE_SNAP' || gamePhase === 'LIVE_PLAY' || gamePhase === 'PLAY_OVER') && offRig && defRig) {
+  } else if ((gamePhase === 'PRE_SNAP' || gamePhase === 'LIVE_PLAY' || gamePhase === 'PLAY_OVER' || gamePhase === 'COMMISH_CALL') && offRig && defRig) {
     const offX = offRig.torso.position.x;
     const defX = defRig.torso.position.x;
     const ballX = football && football.body ? football.body.position.x : offX;
-    const ballY = football && football.body ? football.body.position.y : TUNING.GROUND_Y - 30;
 
     if (gamePhase === 'PRE_SNAP') {
-      targetX = isPortrait ? offX + 105 : (offX * 0.65 + defX * 0.35);
-      targetZoom = isPortrait
-        ? Math.min(1.32, Math.max(0.84, viewW / 490))
-        : Math.min(1.18, Math.max(wideCam.zoom * 1.18, viewW / 1450));
-      targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.17 : 0.22)) / targetZoom;
+      targetX = isMobile ? offX + 100 : (offX * 0.65 + defX * 0.35);
     } else if (gamePhase === 'LIVE_PLAY') {
       if (!encounterResolved) {
-        // Pre-collision: follow the ball carrier while smoothly bringing the incoming defender into frame
-        const gap = Math.max(40, Math.abs(defX - ballX));
-        const midX = (ballX + defX) * 0.5;
-        if (isPortrait) {
+        const gap = Math.max(40, Math.abs(defX - offX));
+        const midX = (offX + defX) * 0.5;
+        if (isMobile) {
           const closeBlend = Math.max(0, Math.min(1, 1 - (gap - 60) / 860));
-          targetX = ballX * (1 - closeBlend * 0.45) + midX * (closeBlend * 0.45) + (1 - closeBlend) * 75;
-          targetZoom = Math.min(1.55, Math.max(0.86, viewW / (510 - closeBlend * 145)));
+          targetX = offX * (1 - closeBlend * 0.5) + midX * (closeBlend * 0.5) + (1 - closeBlend) * 90;
         } else {
-          const desiredSpan = Math.max(540, Math.min(1720, gap + 440));
-          targetZoom = Math.min(1.65, Math.max(wideCam.zoom * 1.14, viewW / desiredSpan));
-          targetX = ballX * 0.62 + midX * 0.38;
+          targetX = midX;
         }
-        targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.18 : 0.22)) / targetZoom;
       } else {
-        // Post-collision: strictly locked on the football regardless of outcome (touchdown run, forward fumble, or backward fumble)
-        targetX = ballX;
-        const airborneLift = Math.max(0, (TUNING.GROUND_Y - 25) - ballY) * 0.38;
-        targetZoom = isPortrait
-          ? Math.min(1.46, Math.max(0.92, viewW / 430))
-          : Math.min(1.52, Math.max(wideCam.zoom * 1.24, viewW / 920));
-        targetY = (TUNING.GROUND_Y - airborneLift) - (viewH * (isPortrait ? 0.19 : 0.23)) / targetZoom;
+        targetX = football.fumbled ? (ballX * 0.78 + offX * 0.22) : offX;
       }
-    } else if (gamePhase === 'PLAY_OVER') {
-      // Stay centered on the settled football while Grizz Hacksaw gives his play-by-play update
-      targetX = ballX;
-      targetZoom = isPortrait
-        ? Math.min(1.30, Math.max(0.88, viewW / 470))
-        : Math.min(1.36, Math.max(wideCam.zoom * 1.16, viewW / 1100));
-      targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.19 : 0.23)) / targetZoom;
+    } else {
+      targetX = football.fumbled ? ballX : offX;
     }
   }
 
-  const blend = Math.min(1, dt * 7.5);
+  const blend = Math.min(1, dt * 7.2);
   activeCam.x += (targetX - activeCam.x) * blend;
-  activeCam.y += (targetY - activeCam.y) * blend;
-  activeCam.zoom += (targetZoom - activeCam.zoom) * blend;
+  // Snap vertical Y & zoom cleanly on mobile so zero vertical zoom/bounce occurs across transitions
+  if (isMobile) {
+    activeCam.y = targetY;
+    activeCam.zoom = targetZoom;
+  } else {
+    activeCam.y += (targetY - activeCam.y) * blend;
+    activeCam.zoom += (targetZoom - activeCam.zoom) * blend;
+  }
 }
 
 // ============================================================================
 // ARTICULATED FOOTBALL PLAYER RAGDOLL + REMOVABLE HELMET + FOOTBALL
 // ============================================================================
+const UPRIGHT_SHARED_GROUP = Body.nextGroup(true);
+
 function createFootballPlayerRagdoll(x, groundY, facingDir, team, roleLabel) {
   const limbOpts = {
     collisionFilter: { group: UPRIGHT_SHARED_GROUP },
@@ -5874,39 +6093,27 @@ function poseUprightAthlete(rig, targetX, groundY, crouchFrac = 0, runSpeedPxSec
   const armScale = runSpeedPxSec < 130 ? 0.55 : 1.0;
   const armPumpL = stride * 10.5 * armScale;
   const armPumpR = -stride * 10.5 * armScale;
+  Body.setPosition(rig.armL, {
+    x: tx + armPumpL + rig.facing * 2,
+    y: ty - 1 - Math.abs(stride) * 2.5 * armScale
+  });
+  Body.setAngle(rig.armL, -stride * 0.95 * armScale + lean);
+  Body.setVelocity(rig.armL, { x: 0, y: 0 });
 
-  if (customArmSwing === 'CELEBRATE') {
-    // Both arms raised straight overhead in victory
-    Body.setPosition(rig.armL, { x: tx - 9, y: ty - 16 });
-    Body.setAngle(rig.armL, Math.PI - 0.12);
-    Body.setVelocity(rig.armL, { x: 0, y: 0 });
-
-    Body.setPosition(rig.armR, { x: tx + 9, y: ty - 16 });
-    Body.setAngle(rig.armR, Math.PI + 0.12);
+  if (customArmSwing !== null) {
+    Body.setPosition(rig.armR, {
+      x: tx + rig.facing * 12,
+      y: ty - 3
+    });
+    Body.setAngle(rig.armR, -rig.facing * 1.15);
     Body.setVelocity(rig.armR, { x: 0, y: 0 });
   } else {
-    Body.setPosition(rig.armL, {
-      x: tx + armPumpL + rig.facing * 2,
+    Body.setPosition(rig.armR, {
+      x: tx + armPumpR + rig.facing * 2,
       y: ty - 1 - Math.abs(stride) * 2.5 * armScale
     });
-    Body.setAngle(rig.armL, -stride * 0.95 * armScale + lean);
-    Body.setVelocity(rig.armL, { x: 0, y: 0 });
-
-    if (customArmSwing !== null) {
-      Body.setPosition(rig.armR, {
-        x: tx + rig.facing * 12,
-        y: ty - 3
-      });
-      Body.setAngle(rig.armR, -rig.facing * 1.15);
-      Body.setVelocity(rig.armR, { x: 0, y: 0 });
-    } else {
-      Body.setPosition(rig.armR, {
-        x: tx + armPumpR + rig.facing * 2,
-        y: ty - 1 - Math.abs(stride) * 2.5 * armScale
-      });
-      Body.setAngle(rig.armR, stride * 0.95 * armScale + lean);
-      Body.setVelocity(rig.armR, { x: 0, y: 0 });
-    }
+    Body.setAngle(rig.armR, stride * 0.95 * armScale + lean);
+    Body.setVelocity(rig.armR, { x: 0, y: 0 });
   }
 
   const legScale = runSpeedPxSec < 130 ? 0.55 : 1.0;
@@ -5947,13 +6154,10 @@ function setupNewDown() {
   simTimeScale = 1.0;
   engine.timing.timeScale = 1.0;
 
-  postPlayMode = 'NONE';
-  postPlayTimer = 0;
-  commishFieldCallText = '';
-  pendingGdtvUpdate = null;
-
   document.getElementById('subHudBar').classList.remove('pip-active');
   document.getElementById('resultOverlay').classList.remove('show');
+  document.getElementById('commishScoreOverlay').classList.remove('show');
+  pendingGdtvUpdate = null;
   document.getElementById('hudSimSpeed').textContent = '100%';
   document.getElementById('hudQuarter').textContent = `${currentQuarter} / ${MAX_QUARTERS}`;
 
@@ -6153,8 +6357,8 @@ function updateMeterVisuals() {
 function handlePrimaryTap() {
   StadiumAudio.ensureStarted();
 
-  if (gamePhase === 'END_GAME_CUTSCENE') {
-    advanceEndGameCutsceneByInput();
+  if (gamePhase === 'COMMISH_CALL') {
+    acknowledgeCommishScoringCall();
     return;
   }
 
@@ -6345,46 +6549,8 @@ function spawnTurfSpray(x, y, count) {
   }
 }
 
-// ============================================================================
-// POST-PLAY SEQUENCING:
-//  - Scoring Play: 15% Slow-Mo w/ Commish TD Arm Signal & Text-Only Banner ->
-//                  75% Speed to Back of Endzone -> Settle -> Grizz Hacksaw GDtv
-//  - Non-Scoring:  Lock on Ball Until Rest -> Commish *blows whistle* Text-Only ->
-//                  Settle -> Grizz Hacksaw GDtv
-// ============================================================================
-function startScoringSequence(signalBannerText, headline, detail) {
-  if (playScored || postPlayMode !== 'NONE') return;
-  playScored = true;
-  postPlayMode = 'SCORING_SIGNAL';
-  postPlayTimer = TUNING.COMMISH_SCORE_SIGNAL_SEC;
-  commishFieldCallText = signalBannerText;
-  pendingGdtvUpdate = { headline, detail };
-  simTimeScale = 0.15;
-  engine.timing.timeScale = 0.15;
-  document.getElementById('hudPhase').textContent = 'SCORE!';
-  document.getElementById('subHudBar').classList.remove('pip-active');
-  StadiumAudio.playCrowdCheerFanfare();
-  updateScorebugUI();
-}
-
-function startNonScoringWhistleSequence(headline, detail) {
-  if (playScored || postPlayMode !== 'NONE') return;
-  postPlayMode = 'NON_SCORING_SETTLED';
-  postPlayTimer = TUNING.COMMISH_NONSCORE_CALL_SEC;
-  const nextDefTeamName = GDFFL_TEAMS[defTeamIdx].name;
-  commishFieldCallText =
-    currentQuarter >= MAX_QUARTERS
-      ? '*blows whistle* "End of Game"'
-      : `*blows whistle* "End of Quarter, ${nextDefTeamName} gets the ball"`;
-  pendingGdtvUpdate = { headline, detail };
-  document.getElementById('hudPhase').textContent = 'WHISTLE';
-  document.getElementById('subHudBar').classList.remove('pip-active');
-  StadiumAudio.playWhistle();
-}
-
 function showGdtvPostPlayCard(headline, detail) {
   gamePhase = 'PLAY_OVER';
-  postPlayMode = 'NONE';
   simTimeScale = 1.0;
   engine.timing.timeScale = 1.0;
 
@@ -6399,6 +6565,7 @@ function showGdtvPostPlayCard(headline, detail) {
   const btnPlayAgain = document.getElementById('btnPlayAgain');
   if (currentQuarter >= MAX_QUARTERS) {
     matchComplete = true;
+    UrsusAudioEngine.fadeOut(1.2);
     const offName = GDFFL_TEAMS[offTeamIdx].name;
     const defName = GDFFL_TEAMS[defTeamIdx].name;
     let finalSummary = '';
@@ -6412,7 +6579,7 @@ function showGdtvPostPlayCard(headline, detail) {
     document.getElementById('hudPhase').textContent = 'FINAL';
     document.getElementById('resultHeadline').textContent = `${headline} • ${finalSummary}`;
     document.getElementById('resultDetail').textContent = `Grizz Hacksaw: "${detail}"`;
-    btnPlayAgain.textContent = 'POST-GAME PRESENTATION [TAP]';
+    btnPlayAgain.textContent = 'NEW MATCH [TAP]';
   } else {
     matchComplete = false;
     document.getElementById('hudPhase').textContent = `END POSS ${currentQuarter}`;
@@ -6425,10 +6592,60 @@ function showGdtvPostPlayCard(headline, detail) {
   updateScorebugUI();
 }
 
+function acknowledgeCommishScoringCall() {
+  if (gamePhase !== 'COMMISH_CALL') return;
+  StadiumAudio.playTapBlip(1);
+  document.getElementById('commishScoreOverlay').classList.remove('show');
+  if (pendingGdtvUpdate) {
+    const { headline, detail } = pendingGdtvUpdate;
+    pendingGdtvUpdate = null;
+    showGdtvPostPlayCard(headline, detail);
+  }
+}
+
+function declarePlayResult(headline, detail, scoringCall = null) {
+  if (gamePhase === 'PLAY_OVER' || gamePhase === 'COMMISH_CALL') return;
+  simTimeScale = 1.0;
+  engine.timing.timeScale = 1.0;
+  StadiumAudio.playWhistle();
+  updateScorebugUI();
+
+  if (scoringCall) {
+    gamePhase = 'COMMISH_CALL';
+    pendingGdtvUpdate = { headline, detail };
+    document.getElementById('hudPhase').textContent = 'OFFICIAL CALL';
+
+    const commishCanvas = document.getElementById('commishScoreCanvas');
+    if (commishCanvas) {
+      const cc = commishCanvas.getContext('2d');
+      cc.imageSmoothingEnabled = false;
+      cc.clearRect(0, 0, commishCanvas.width, commishCanvas.height);
+      drawCommentatorPortrait(cc, 0, 0, commishCanvas.width, 'COMMISH', performance.now() * 0.001);
+    }
+
+    document.getElementById('commishSignalText').textContent = scoringCall.signal;
+    document.getElementById('commishTeamText').textContent = scoringCall.teamLine;
+    document.getElementById('commishScoreOverlay').classList.add('show');
+    return;
+  }
+
+  showGdtvPostPlayCard(headline, detail);
+}
+
 function advanceAfterPlay() {
   if (matchComplete || currentQuarter >= MAX_QUARTERS) {
+    currentQuarter = 1;
+    matchComplete = false;
+    scores = { off: 0, def: 0 };
+    offTeamIdx = teamAIdx;
+    defTeamIdx = teamBIdx;
+    humanSide = 'OFF';
+    syncSnesMatchupMenuUI();
     document.getElementById('resultOverlay').classList.remove('show');
-    startEndGameCutscene();
+    document.getElementById('setupModal').classList.add('open');
+    gamePhase = 'SETUP';
+    updateScorebugUI();
+    startTitleThemeFromBeginning();
     return;
   }
 
@@ -6441,149 +6658,6 @@ function advanceAfterPlay() {
   }
   swapOffenseAndDefenseTeams();
   setupNewDown();
-}
-
-// ============================================================================
-// END-OF-GAME TWO-ACT CUTSCENE:
-//   Act 1: Winning Team Player & Mascot Celebrating at Midfield
-//   Act 2: Cut Back to GDtv Press Box Desk with Grizz Hacksaw Final Score Update
-// ============================================================================
-function startEndGameCutscene() {
-  gamePhase = 'END_GAME_CUTSCENE';
-  endGameStage = 1;
-  endGameStageElapsed = 0;
-  endGameLastTypeChars = 0;
-
-  document.getElementById('bottomMeterDock').classList.add('hidden');
-  document.getElementById('subHudBar').classList.remove('pip-active');
-  document.getElementById('topHudWrapper').classList.add('hud-hidden');
-
-  const offT = GDFFL_TEAMS[offTeamIdx];
-  const defT = GDFFL_TEAMS[defTeamIdx];
-  const isTie = scores.off === scores.def;
-  const offWon = scores.off > scores.def;
-
-  endGameWinnerInfo = {
-    isTie,
-    winSide: isTie ? 'TIE' : (offWon ? 'OFF' : 'DEF'),
-    winTeam: isTie ? offT : (offWon ? offT : defT),
-    loseTeam: isTie ? defT : (offWon ? defT : offT),
-    winScore: isTie ? scores.off : (offWon ? scores.off : scores.def),
-    loseScore: isTie ? scores.def : (offWon ? scores.def : scores.off),
-    offT,
-    defT,
-    offScore: scores.off,
-    defScore: scores.def
-  };
-
-  // Position winning player (or both players if tied) upright and celebrating at midfield (x = 1280)
-  if (offRig && defRig) {
-    offRig.ragdolled = false;
-    defRig.ragdolled = false;
-    if (isTie) {
-      poseUprightAthlete(offRig, 1280 - 24, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
-      poseUprightAthlete(defRig, 1280 + 24, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
-    } else if (offWon) {
-      poseUprightAthlete(offRig, 1280 - 18, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
-      poseUprightAthlete(defRig, TUNING.RIGHT_ENDZONE_END_X + 120, TUNING.GROUND_Y, 0, 0, 0.016);
-    } else {
-      poseUprightAthlete(defRig, 1280 + 18, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
-      poseUprightAthlete(offRig, TUNING.LEFT_ENDZONE_X - 120, TUNING.GROUND_Y, 0, 0, 0.016);
-    }
-  }
-
-  // Spawn celebratory confetti burst over midfield
-  for (let i = 0; i < 48; i++) {
-    particles.push({
-      x: 1280 + (Math.random() - 0.5) * 140,
-      y: TUNING.GROUND_Y - 70 - Math.random() * 60,
-      vx: (Math.random() - 0.5) * 5.2,
-      vy: -2.0 - Math.random() * 4.5,
-      sz: 3 + (i % 3),
-      col: i % 3 === 0 ? '#ffd166' : (i % 3 === 1 ? '#7be8ff' : '#ff6b6b'),
-      life: 90 + Math.random() * 60
-    });
-  }
-
-  StadiumAudio.playCrowdCheerFanfare();
-  if (!UrsusAudioEngine.isPlaying()) {
-    UrsusAudioEngine.playTrack('stadiumAnthem', {
-      volMode: 'BACKGROUND',
-      sharedCtx: StadiumAudio.getAudioContext()
-    });
-  }
-}
-
-function advanceEndGameCutsceneByInput() {
-  if (gamePhase !== 'END_GAME_CUTSCENE') return;
-  StadiumAudio.ensureStarted();
-
-  if (endGameStage === 1) {
-    StadiumAudio.playTapBlip(1);
-    StadiumAudio.playBroadcastOrchestraHitSounder();
-    endGameStage = 2;
-    endGameStageElapsed = 0;
-    endGameLastTypeChars = 0;
-  } else if (endGameStage === 2) {
-    StadiumAudio.playTapBlip(2);
-    finishEndGameCutsceneToMenu();
-  }
-}
-
-function finishEndGameCutsceneToMenu() {
-  currentQuarter = 1;
-  matchComplete = false;
-  scores = { off: 0, def: 0 };
-  offTeamIdx = teamAIdx;
-  defTeamIdx = teamBIdx;
-  humanSide = 'OFF';
-  syncSnesMatchupMenuUI();
-  updateScorebugUI();
-
-  document.getElementById('topHudWrapper').classList.remove('hud-hidden');
-  document.getElementById('resultOverlay').classList.remove('show');
-  document.getElementById('setupModal').classList.add('open');
-  gamePhase = 'SETUP';
-  startTitleThemeFromBeginning();
-}
-
-function updateEndGameCutscene(dt, nowSec) {
-  endGameStageElapsed += dt;
-
-  if (endGameStage === 1 && endGameWinnerInfo) {
-    // Keep winning player & mascot celebrating at midfield with continuous confetti
-    const hop = Math.abs(Math.sin(nowSec * 7.5)) * 6;
-    if (endGameWinnerInfo.isTie) {
-      poseUprightAthlete(offRig, 1280 - 24, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
-      poseUprightAthlete(defRig, 1280 + 24, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
-    } else if (endGameWinnerInfo.winSide === 'OFF') {
-      poseUprightAthlete(offRig, 1280 - 18, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
-    } else {
-      poseUprightAthlete(defRig, 1280 + 18, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
-    }
-
-    if (Math.random() < 0.35) {
-      const wt = endGameWinnerInfo.winTeam;
-      particles.push({
-        x: 1280 + (Math.random() - 0.5) * 180,
-        y: TUNING.GROUND_Y - 110,
-        vx: (Math.random() - 0.5) * 2.6,
-        vy: -1.2 - Math.random() * 2.2,
-        sz: 3,
-        col: Math.random() < 0.5 ? wt.primary : (wt.secondary || '#ffd166'),
-        life: 65
-      });
-    }
-  }
-
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const pt = particles[i];
-    pt.x += pt.vx;
-    pt.y += pt.vy;
-    pt.vy += 0.14;
-    pt.life -= 1;
-    if (pt.life <= 0) particles.splice(i, 1);
-  }
 }
 
 // ============================================================================
@@ -6736,8 +6810,7 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
   }
 }
 
-// 16-Bit "Commish" (Supports normal stance, walking, talking, and classic raised-arms TD/FG signal)
-function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking, armSignalMode = 'NORMAL') {
+function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking) {
   const s = Math.max(1, 1.32 * z);
   const stride = isWalking ? Math.sin(nowSec * 8.0) : 0;
   const bob = isWalking ? Math.abs(Math.cos(nowSec * 8.0)) * 2 * s : 0;
@@ -6756,26 +6829,9 @@ function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking, 
     px(g, refX + sx * s, ry - 31 * s, 2 * s, 17 * s, '#090d16');
   }
 
-  // Arms: Classic Touchdown / Field Goal both-arms raised straight overhead signal
-  if (armSignalMode === 'TD_SIGNAL') {
-    const pulseLift = Math.sin(nowSec * 12) * 1.2 * s;
-    // Left arm straight up
-    px(g, refX - 14 * s, ry - 48 * s + pulseLift, 4 * s, 18 * s, '#090d16');
-    px(g, refX - 13 * s, ry - 47 * s + pulseLift, 3 * s, 16 * s, '#ffffff');
-    px(g, refX - 13 * s, ry - 44 * s + pulseLift, 3 * s, 2 * s, '#090d16');
-    px(g, refX - 13 * s, ry - 38 * s + pulseLift, 3 * s, 2 * s, '#090d16');
-    px(g, refX - 13 * s, ry - 51 * s + pulseLift, 3 * s, 4 * s, '#e0ac69');
-    // Right arm straight up
-    px(g, refX + 10 * s, ry - 48 * s + pulseLift, 4 * s, 18 * s, '#090d16');
-    px(g, refX + 10 * s, ry - 47 * s + pulseLift, 3 * s, 16 * s, '#ffffff');
-    px(g, refX + 10 * s, ry - 44 * s + pulseLift, 3 * s, 2 * s, '#090d16');
-    px(g, refX + 10 * s, ry - 38 * s + pulseLift, 3 * s, 2 * s, '#090d16');
-    px(g, refX + 10 * s, ry - 51 * s + pulseLift, 3 * s, 4 * s, '#e0ac69');
-  } else {
-    const gesture = isTalking ? Math.sin(nowSec * 8) * 3 * s : 0;
-    px(g, refX - 13 * s, ry - 29 * s - gesture, 3 * s, 11 * s, '#ffffff');
-    px(g, refX + 10 * s, ry - 29 * s + gesture, 3 * s, 11 * s, '#ffffff');
-  }
+  const gesture = isTalking ? Math.sin(nowSec * 8) * 3 * s : 0;
+  px(g, refX - 13 * s, ry - 29 * s - gesture, 3 * s, 11 * s, '#ffffff');
+  px(g, refX + 10 * s, ry - 29 * s + gesture, 3 * s, 11 * s, '#ffffff');
 
   const hy = ry - 41 * s;
   px(g, refX - 7 * s, hy - 6 * s, 14 * s, 13 * s, '#090d16');
@@ -7086,145 +7142,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
 }
 
 // ============================================================================
-// END-OF-GAME CUTSCENE OVERLAYS (MIDFIELD CHAMPION BANNER & PRESS BOX FINAL)
-// ============================================================================
-function drawEndGameCutsceneOverlay(g, w, h, nowSec) {
-  if (!endGameWinnerInfo) return;
-
-  px(g, 10, 10, 134, 22, '#090d16');
-  px(g, 11, 11, 132, 20, '#14213d');
-  px(g, 11, 11, 44, 20, '#c92a2a');
-  g.fillStyle = '#ffffff';
-  g.font = 'bold 9px "Courier New", monospace';
-  g.textAlign = 'left';
-  g.fillText('GDtv', 18, 24);
-  g.fillStyle = '#ffd166';
-  g.fillText('FINAL WRAP', 60, 24);
-
-  if (endGameStage === 1) {
-    // Act 1: Midfield Champion & Mascot Celebration Banner
-    const winT = endGameWinnerInfo.winTeam;
-    const bannerW = Math.min(w - 20, 480);
-    const bannerH = 56;
-    const bannerX = Math.floor((w - bannerW) * 0.5);
-    const bannerY = h - bannerH - 14;
-
-    px(g, bannerX - 2, bannerY - 2, bannerW + 4, bannerH + 4, '#090d16');
-    px(g, bannerX, bannerY, bannerW, bannerH, 'rgba(10, 17, 30, 0.94)');
-    px(g, bannerX, bannerY, bannerW, 3, '#ffd166');
-    px(g, bannerX, bannerY + bannerH - 2, bannerW, 2, winT.secondary || '#7be8ff');
-
-    g.textAlign = 'center';
-    g.fillStyle = '#ffd166';
-    g.font = 'bold 12px "Courier New", monospace';
-    const titleStr = endGameWinnerInfo.isTie
-      ? `GDFFL CO-CHAMPIONS • TIE GAME ${endGameWinnerInfo.offScore}-${endGameWinnerInfo.defScore}!`
-      : `GDFFL CHAMPIONS: ${winT.name.toUpperCase()}!`;
-    g.fillText(titleStr, w * 0.5, bannerY + 22);
-
-    g.fillStyle = '#ffffff';
-    g.font = 'bold 10px "Courier New", monospace';
-    const subStr = endGameWinnerInfo.isTie
-      ? `${endGameWinnerInfo.offT.name} & ${endGameWinnerInfo.defT.name} celebrate at midfield!`
-      : `Final Score: ${winT.name} ${endGameWinnerInfo.winScore} - ${endGameWinnerInfo.loseTeam.name} ${endGameWinnerInfo.loseScore}`;
-    g.fillText(subStr, w * 0.5, bannerY + 38);
-
-    if (Math.sin(nowSec * 6.5) > -0.35) {
-      g.fillStyle = '#5ce6b8';
-      g.font = 'bold 8px "Courier New", monospace';
-      g.fillText('*Tap for GDtv Press Box Final Score', w * 0.5, bannerY + 51);
-    }
-    return;
-  }
-
-  if (endGameStage === 2) {
-    // Act 2: Back in the GDtv Press Box with Grizz Hacksaw's Final Score Update
-    const info = endGameWinnerInfo;
-    const fullQuote = info.isTie
-      ? `What a battle at GrizDen Stadium! ${info.offT.name} and ${info.defT.name} finish deadlocked at ${info.offScore}-${info.defScore}! Thanks for watching GDFFL on GDtv!`
-      : `That's the final horn! ${info.winTeam.name} takes the victory over ${info.loseTeam.name} by a final score of ${info.winScore} to ${info.loseScore}! What a show on GDtv!`;
-
-    const charsToShow = Math.min(fullQuote.length, Math.floor(endGameStageElapsed * 44) + 10);
-    if (charsToShow > endGameLastTypeChars && (charsToShow % 3 === 0)) {
-      StadiumAudio.playTypewriterTick();
-    }
-    endGameLastTypeChars = charsToShow;
-    const visibleQuote = fullQuote.slice(0, charsToShow);
-
-    const boxW = Math.min(w - 16, 540);
-    const boxH = 78;
-    const boxX = Math.floor((w - boxW) * 0.5);
-    const boxY = h - boxH - 10;
-
-    px(g, boxX - 2, boxY - 2, boxW + 4, boxH + 4, '#090d16');
-    px(g, boxX, boxY, boxW, boxH, 'rgba(10, 17, 30, 0.96)');
-    px(g, boxX, boxY, boxW, 3, '#ffd166');
-    px(g, boxX, boxY + boxH - 2, boxW, 2, '#7be8ff');
-
-    const portSz = 58;
-    drawCommentatorPortrait(g, boxX + 7, boxY + 9, portSz, 'GRIZZ', nowSec);
-    const textStartX = boxX + portSz + 15;
-    const nameBarW = boxW - (textStartX - boxX) - 8;
-
-    px(g, textStartX, boxY + 7, nameBarW, 14, '#9b1c1c');
-    g.fillStyle = '#ffd166';
-    g.font = 'bold 9px "Courier New", monospace';
-    g.textAlign = 'left';
-    g.fillText('GRIZZ HACKSAW • FINAL SCORE UPDATE', textStartX + 5, boxY + 17);
-
-    g.fillStyle = '#ffffff';
-    g.font = 'bold 10px "Courier New", monospace';
-    drawWrappedBroadcastText(g, visibleQuote, textStartX + 2, boxY + 31, nameBarW - 4, 12);
-
-    if (Math.sin(nowSec * 6.5) > -0.35) {
-      g.fillStyle = '#ffd166';
-      g.font = 'bold 8px "Courier New", monospace';
-      g.textAlign = 'right';
-      g.fillText('*Tap to return to Team Select', boxX + boxW - 10, boxY + boxH - 6);
-    }
-  }
-}
-
-// ============================================================================
-// TEXT-ONLY IN-GAME COMMISH SIGNAL / WHISTLE CALLOUT OVERLAY
-// ============================================================================
-function drawInGameCommishTextBanner(g, w, h, nowSec) {
-  if (postPlayMode !== 'SCORING_SIGNAL' && postPlayMode !== 'NON_SCORING_SETTLED') return;
-  if (!commishFieldCallText) return;
-
-  const isScore = postPlayMode === 'SCORING_SIGNAL';
-  const pulse = Math.sin(nowSec * 14) > 0;
-  const topY = Math.min(115, Math.floor(h * 0.22));
-
-  g.save();
-  g.textAlign = 'center';
-  const fontSize = isScore ? Math.max(15, Math.min(24, Math.floor(w * 0.042))) : Math.max(12, Math.min(18, Math.floor(w * 0.032)));
-  g.font = `bold ${fontSize}px "Press Start 2P", "Courier New", monospace`;
-
-  const lines = commishFieldCallText.length > 34
-    ? (() => {
-        const words = commishFieldCallText.split(' ');
-        const mid = Math.ceil(words.length / 2);
-        return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
-      })()
-    : [commishFieldCallText];
-
-  lines.forEach((ln, idx) => {
-    const ly = topY + idx * (fontSize + 8);
-    // Crisp 16-bit pixel drop-outline for pure text-only readability over the field
-    g.fillStyle = '#050912';
-    for (let ox = -2; ox <= 2; ox++) {
-      for (let oy = -2; oy <= 2; oy++) {
-        g.fillText(ln, w * 0.5 + ox, ly + oy);
-      }
-    }
-    g.fillStyle = isScore ? (pulse ? '#ffd166' : '#ffffff') : '#7be8ff';
-    g.fillText(ln, w * 0.5, ly);
-  });
-  g.restore();
-}
-
-// ============================================================================
 // SIMULATION UPDATE LOOP
 // ============================================================================
 function updateSimulation(dt) {
@@ -7235,11 +7152,6 @@ function updateSimulation(dt) {
 
   if (gamePhase === 'INTRO_CUTSCENE') {
     updateIntroCutscene(dt);
-    return;
-  }
-
-  if (gamePhase === 'END_GAME_CUTSCENE') {
-    updateEndGameCutscene(dt, performance.now() * 0.001);
     return;
   }
 
@@ -7318,28 +7230,7 @@ function updateSimulation(dt) {
 
     let targetScale = 1.0;
 
-    if (postPlayMode === 'SCORING_SIGNAL') {
-      // Slow to 15% while automatic-timed text-only "Scoring type, +Points" & Commish TD arm signal appear
-      targetScale = 0.15;
-      postPlayTimer -= dt;
-      if (postPlayTimer <= 0) {
-        postPlayMode = 'RUN_TO_BACK';
-        commishFieldCallText = '';
-      }
-    } else if (postPlayMode === 'RUN_TO_BACK') {
-      // Return to 75% speed as the scoring player reaches the back of the end zone
-      targetScale = 0.75;
-    } else if (postPlayMode === 'NON_SCORING_SETTLED') {
-      // Ball & players settled; automatic Commish whistle text-only banner counts down before Grizz's update
-      targetScale = 1.0;
-      postPlayTimer -= dt;
-      if (postPlayTimer <= 0 && pendingGdtvUpdate) {
-        const { headline, detail } = pendingGdtvUpdate;
-        pendingGdtvUpdate = null;
-        showGdtvPostPlayCard(headline, detail);
-        return;
-      }
-    } else if (!encounterResolved) {
+    if (!encounterResolved) {
       if (sepYards <= TUNING.SLOW_025_YARDS) {
         targetScale = 0.025;
       } else if (sepYards <= TUNING.SLOW_15_YARDS) {
@@ -7381,17 +7272,10 @@ function updateSimulation(dt) {
 
     let nextOffX = offRig.torso.position.x;
     let nextDefX = defRig.torso.position.x;
-    const backEndzoneX = TUNING.RIGHT_ENDZONE_END_X - 24;
 
     if (!offRig.ragdolled) {
-      if (postPlayMode === 'RUN_TO_BACK' && offRig.torso.position.x >= backEndzoneX) {
-        nextOffX = backEndzoneX;
-        poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, 0, simDt, 'CELEBRATE');
-      } else {
-        nextOffX = Math.max(offRig.torso.position.x, offRig.torso.position.x + offRunSpd * simDt);
-        if (postPlayMode === 'RUN_TO_BACK' && nextOffX > backEndzoneX) nextOffX = backEndzoneX;
-        poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, simDt);
-      }
+      nextOffX = Math.max(offRig.torso.position.x, offRig.torso.position.x + offRunSpd * simDt);
+      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, simDt);
     }
 
     if (!defRig.ragdolled) {
@@ -7417,8 +7301,7 @@ function updateSimulation(dt) {
     Engine.update(engine, Math.min(dt * 1000, 16.66));
 
     if (!offRig.ragdolled) {
-      const reachedEnd = postPlayMode === 'RUN_TO_BACK' && nextOffX >= backEndzoneX;
-      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, reachedEnd ? 0 : offRunSpd, 0, reachedEnd ? 'CELEBRATE' : null);
+      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, 0);
     }
     if (!defRig.ragdolled) {
       poseUprightAthlete(defRig, nextDefX, TUNING.GROUND_Y, 0.15, defRunSpd, 0);
@@ -7435,19 +7318,22 @@ function updateSimulation(dt) {
       }
     }
 
-    // 1. Touchdown Trigger (Crossing Defense Goal Line)
     if (!playScored && football.heldByOffense && !offRig.ragdolled) {
       if (offRig.torso.position.x >= TUNING.PLAY_FIELD_END_X) {
+        playScored = true;
         scores.off += 7;
-        startScoringSequence(
-          'TOUCHDOWN, +7 POINTS',
+        StadiumAudio.playCrowdCheerFanfare();
+        declarePlayResult(
           `TOUCHDOWN ${GDFFL_TEAMS[offTeamIdx].name}! (+7 PTS)`,
-          'Outpowered & out-aimed the defender — trucked straight into the endzone!'
+          'Outpowered & out-aimed the defender — trucked straight into the endzone!',
+          {
+            signal: 'TOUCHDOWN, +7 POINTS',
+            teamLine: `${GDFFL_TEAMS[offTeamIdx].name.toUpperCase()} CROSSES THE GOAL LINE!`
+          }
         );
       }
     }
 
-    // 2. Two-Way Fumble Field Goal Triggers (Ball passes through either goalpost upright above crossbar)
     if (!playScored && football.fumbled) {
       const bx = football.body.position.x;
       const by = football.body.position.y;
@@ -7460,11 +7346,16 @@ function updateSimulation(dt) {
         by < crossbarY - 3 &&
         by > uprightTopY - 80
       ) {
+        playScored = true;
         scores.def += 3;
-        startScoringSequence(
-          'FIELD GOAL, +3 POINTS',
+        StadiumAudio.playCrowdCheerFanfare();
+        declarePlayResult(
           `FUMBLE FIELD GOAL! ${GDFFL_TEAMS[defTeamIdx].name} (+3 PTS)`,
-          'Bone-crushing hit popped the football straight back through the uprights!'
+          'Bone-crushing hit popped the football straight back through the uprights!',
+          {
+            signal: 'FIELD GOAL, +3 POINTS',
+            teamLine: `LOOSE FUMBLE THROUGH THE UPRIGHTS FOR ${GDFFL_TEAMS[defTeamIdx].name.toUpperCase()}!`
+          }
         );
       }
 
@@ -7475,50 +7366,26 @@ function updateSimulation(dt) {
         by < crossbarY - 3 &&
         by > uprightTopY - 80
       ) {
+        playScored = true;
         scores.off += 3;
-        startScoringSequence(
-          'FIELD GOAL, +3 POINTS',
+        StadiumAudio.playCrowdCheerFanfare();
+        declarePlayResult(
           `FUMBLE FIELD GOAL! ${GDFFL_TEAMS[offTeamIdx].name} (+3 PTS)`,
-          'What a bounce! The fumbled pigskin rocketed forward right through the uprights for three!'
+          'What a bounce! The fumbled pigskin rocketed forward right through the uprights for three!',
+          {
+            signal: 'FIELD GOAL, +3 POINTS',
+            teamLine: `LOOSE FUMBLE THROUGH THE UPRIGHTS FOR ${GDFFL_TEAMS[offTeamIdx].name.toUpperCase()}!`
+          }
         );
       }
     }
 
-    // 3. Scoring Play Follow-Through Completion -> Once player reaches back of endzone & players settle, show Grizz Hacksaw
-    if (playScored && postPlayMode === 'RUN_TO_BACK' && pendingGdtvUpdate) {
-      const defSpd = defRig.ragdolled ? Math.hypot(defRig.torso.velocity.x, defRig.torso.velocity.y) : 0;
-      const ballSpd = football.fumbled ? Math.hypot(football.body.velocity.x, football.body.velocity.y) : 0;
-      const playerAtBack =
-        (football.heldByOffense && !offRig.ragdolled && offRig.torso.position.x >= backEndzoneX - 2) ||
-        (football.fumbled && (ballSpd < 0.55 || football.body.position.x < 40 || football.body.position.x > 2520));
-
-      if (playerAtBack && defSpd < 0.65) {
-        playSettleTimer += dt;
-        if (playSettleTimer >= 0.45) {
-          const { headline, detail } = pendingGdtvUpdate;
-          pendingGdtvUpdate = null;
-          showGdtvPostPlayCard(headline, detail);
-          return;
-        }
-      } else {
-        playSettleTimer = 0;
-      }
-    }
-
-    // 4. Non-Scoring Play Settlement -> Stay locked on ball until rest & players settle, then Commish whistle text-only -> Grizz Hacksaw
-    if (encounterResolved && !playScored && postPlayMode === 'NONE' && football.fumbled) {
+    if (encounterResolved && !playScored && football.fumbled) {
       const ballSpd = Math.hypot(football.body.velocity.x, football.body.velocity.y);
-      const offSpd = offRig.ragdolled ? Math.hypot(offRig.torso.velocity.x, offRig.torso.velocity.y) : 0;
-      const defSpd = defRig.ragdolled ? Math.hypot(defRig.torso.velocity.x, defRig.torso.velocity.y) : 0;
       const offReachedEnd = !offRig.ragdolled && offRig.torso.position.x >= TUNING.PLAY_FIELD_END_X;
-
-      if (
-        (ballSpd < 0.42 && offSpd < 0.55 && defSpd < 0.55 && (offRig.ragdolled || offReachedEnd)) ||
-        football.body.position.x < 40 ||
-        football.body.position.x > 2520
-      ) {
+      if ((ballSpd < 0.45 && (offRig.ragdolled || offReachedEnd)) || football.body.position.x < 40 || football.body.position.x > 2520) {
         playSettleTimer += dt;
-        if (playSettleTimer > 0.70) {
+        if (playSettleTimer > 0.85) {
           const headline =
             encounterOutcome === 'BREAK_TACKLE_FUMBLE'
               ? 'BROKE TACKLE, BUT FUMBLED! NO SCORE'
@@ -7527,7 +7394,7 @@ function updateSimulation(dt) {
             encounterOutcome === 'BREAK_TACKLE_FUMBLE'
               ? 'Outpowered the defender, but missed ball-security accuracy and coughed it up!'
               : 'Outpowered & out-aimed — crushed on impact and lost the football!';
-          startNonScoringWhistleSequence(headline, detail);
+          declarePlayResult(headline, detail);
         }
       } else {
         playSettleTimer = 0;
@@ -7637,13 +7504,8 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
 
   const offT = GDFFL_TEAMS[offTeamIdx];
   const defT = GDFFL_TEAMS[defTeamIdx];
-  const isCrowdWild =
-    gamePhase === 'LIVE_PLAY' ||
-    gamePhase === 'PLAY_OVER' ||
-    gamePhase === 'END_GAME_CUTSCENE' ||
-    (gamePhase === 'INTRO_CUTSCENE' && introStage >= 3);
+  const isCrowdWild = gamePhase === 'LIVE_PLAY' || gamePhase === 'PLAY_OVER' || (gamePhase === 'INTRO_CUTSCENE' && introStage >= 3);
 
-  // PARALLAX LAYER 0: Shortened Night Sky, Stars, Moon & GDFFL Blimp
   px(g, 0, 0, w, h * 0.16, '#040812');
   px(g, 0, h * 0.16, w, h * 0.16, '#091326');
   px(g, 0, h * 0.32, w, h * 0.18, '#10203d');
@@ -7674,7 +7536,6 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
   g.textAlign = 'center';
   g.fillText('GDFFL LIVE', blimpX + 42, blimpY + 11);
 
-  // PARALLAX LAYER 1: Distant city skyline
   const horizonY = (TUNING.GROUND_Y - 240 - camObj.y * 0.25) * 0.55 + cy * 0.36;
   for (let i = -2; i < 24; i++) {
     const bx = i * 95 - (camOffsetX * 0.18) % 95;
@@ -7691,7 +7552,6 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
     }
   }
 
-  // PARALLAX LAYER 2: Floodlight towers & Jumbotron
   const lightBaseY = (TUNING.GROUND_Y - 190 - camObj.y * 0.45) * 0.70 + cy * 0.24;
   for (let i = 0; i < 7; i++) {
     const lx = 180 + i * 410 - camOffsetX * 0.34;
@@ -7738,7 +7598,6 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
     g.fillText('GDFFL BOWL', jbX, jbY + 33);
   }
 
-  // PARALLAX LAYER 3: Shortened Stadium Grandstands
   const standTopY = (TUNING.GROUND_Y - 210 - camObj.y) * z + cy;
   const midDeckY = (TUNING.GROUND_Y - 115 - camObj.y) * z + cy;
   const wallBottomY = (TUNING.GROUND_Y - 14 - camObj.y) * z + cy;
@@ -7859,7 +7718,6 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
     }
   }
 
-  // PARALLAX LAYER 4: Turf, Endzones & Sideline Mascots
   const turfTopY = (TUNING.GROUND_Y - 14 - camObj.y) * z + cy;
   px(g, 0, turfTopY, w, h - turfTopY + 40, '#1e6b34');
 
@@ -7893,31 +7751,17 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
   px(g, ezL0, turfTopY + 54 * z, ezR1 - ezL0, Math.max(2, 4 * z), '#ffffff');
 
   const mascotGroundY = (TUNING.GROUND_Y - 12 - camObj.y) * z + cy;
-  const fieldStandingY = (TUNING.GROUND_Y - camObj.y) * z + cy;
-
-  // During End-of-Game Act 1, move the winning team's mascot onto midfield next to the winning player
-  if (gamePhase === 'END_GAME_CUTSCENE' && endGameStage === 1 && endGameWinnerInfo) {
-    if (endGameWinnerInfo.isTie) {
-      drawSidelineMascot(g, midFieldScrX - 54 * z, fieldStandingY, z, offT, nowSec, true);
-      drawSidelineMascot(g, midFieldScrX + 54 * z, fieldStandingY, z, defT, nowSec + 0.4, true);
-    } else if (endGameWinnerInfo.winSide === 'OFF') {
-      drawSidelineMascot(g, midFieldScrX + 26 * z, fieldStandingY, z, offT, nowSec, true);
-    } else {
-      drawSidelineMascot(g, midFieldScrX - 26 * z, fieldStandingY, z, defT, nowSec, true);
-    }
-  } else {
-    const leftMascotX = (TUNING.LEFT_ENDZONE_X + 68 - camObj.x) * z + cx;
-    const rightMascotX = (TUNING.RIGHT_ENDZONE_END_X - 68 - camObj.x) * z + cx;
-    if (leftMascotX > -80 && leftMascotX < w + 80) {
-      drawSidelineMascot(g, leftMascotX, mascotGroundY, z, offT, nowSec, isCrowdWild);
-    }
-    if (rightMascotX > -80 && rightMascotX < w + 80) {
-      drawSidelineMascot(g, rightMascotX, mascotGroundY, z, defT, nowSec + 0.5, isCrowdWild);
-    }
+  const leftMascotX = (TUNING.LEFT_ENDZONE_X + 68 - camObj.x) * z + cx;
+  const rightMascotX = (TUNING.RIGHT_ENDZONE_END_X - 68 - camObj.x) * z + cx;
+  if (leftMascotX > -80 && leftMascotX < w + 80) {
+    drawSidelineMascot(g, leftMascotX, mascotGroundY, z, offT, nowSec, isCrowdWild);
+  }
+  if (rightMascotX > -80 && rightMascotX < w + 80) {
+    drawSidelineMascot(g, rightMascotX, mascotGroundY, z, defT, nowSec + 0.5, isCrowdWild);
   }
 
-  // Intro Cutscene Special Midfield Cast
   if (gamePhase === 'INTRO_CUTSCENE') {
+    const fieldStandingY = (TUNING.GROUND_Y - camObj.y) * z + cy;
     if (introStage === 3) {
       drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, true, 0);
     } else if (introStage === 4) {
@@ -7927,17 +7771,10 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
       const easeWalk = 1 - Math.pow(1 - exitProg, 2);
       const refWorldX = 1280 + 26 * (1 - easeWalk);
       const refScrX = (refWorldX - camObj.x) * z + cx;
-      drawCommishMidfield(g, refScrX, fieldStandingY, z, nowSec, exitProg < 0.98, false, 'NORMAL');
+      drawCommishMidfield(g, refScrX, fieldStandingY, z, nowSec, exitProg < 0.98, false);
     } else if (introStage === 5 || introStage === 6) {
-      drawCommishMidfield(g, midFieldScrX, fieldStandingY, z, nowSec, false, true, 'NORMAL');
+      drawCommishMidfield(g, midFieldScrX, fieldStandingY, z, nowSec, false, true);
     }
-  }
-
-  // On-Field Commish Giving Classic Raised-Arms TD/FG Signal During Scoring Plays
-  if (gamePhase === 'LIVE_PLAY' && (postPlayMode === 'SCORING_SIGNAL' || postPlayMode === 'RUN_TO_BACK')) {
-    const commishWorldX = Math.min(TUNING.RIGHT_ENDZONE_END_X - 24, Math.max(TUNING.LEFT_ENDZONE_X + 24, (football.body.position.x + 36)));
-    const commishScrX = (commishWorldX - camObj.x) * z + cx;
-    drawCommishMidfield(g, commishScrX, fieldStandingY - 6 * z, z, nowSec, false, false, 'TD_SIGNAL');
   }
 
   drawGoalpost(g, TUNING.LEFT_UPRIGHT_X, 1, camObj, z, cx, cy);
@@ -7945,7 +7782,7 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
 
   drawFootballAthlete(g, offRig, camObj, z, cx, cy);
   drawFootballAthlete(g, defRig, camObj, z, cx, cy);
-  if (gamePhase !== 'INTRO_CUTSCENE' && gamePhase !== 'END_GAME_CUTSCENE') {
+  if (gamePhase !== 'INTRO_CUTSCENE') {
     drawPigskinFootball(g, camObj, z, cx, cy);
   }
 
@@ -8140,6 +7977,7 @@ function renderFrame(nowMs, dt) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  if (vw <= 0 || vh <= 0) return;
 
   if (canvas.width !== Math.floor(vw * dpr) || canvas.height !== Math.floor(vh * dpr)) {
     canvas.width = Math.floor(vw * dpr);
@@ -8161,21 +7999,11 @@ function renderFrame(nowMs, dt) {
   sCtx.save();
   sCtx.translate(shX / PIXEL_SCALE, shY / PIXEL_SCALE);
   drawProStadiumWorld(sCtx, pw, ph, activeCam, nowMs, true);
-
-  if (gamePhase === 'LIVE_PLAY') {
-    drawInGameCommishTextBanner(sCtx, pw, ph, nowMs * 0.001);
-  }
-
   if (gamePhase === 'INTRO_CUTSCENE') {
     if (introStage <= 2) {
       drawPressBoxDeskScene(sCtx, pw, ph, nowMs * 0.001);
     }
     drawBroadcastCutsceneOverlay(sCtx, pw, ph, nowMs * 0.001);
-  } else if (gamePhase === 'END_GAME_CUTSCENE') {
-    if (endGameStage === 2) {
-      drawPressBoxDeskScene(sCtx, pw, ph, nowMs * 0.001);
-    }
-    drawEndGameCutsceneOverlay(sCtx, pw, ph, nowMs * 0.001);
   }
   sCtx.restore();
 
@@ -8212,9 +8040,6 @@ canvas.addEventListener('pointerdown', (e) => {
   if (gamePhase === 'INTRO_CUTSCENE') {
     e.preventDefault();
     advanceIntroCutsceneByInput();
-  } else if (gamePhase === 'END_GAME_CUTSCENE') {
-    e.preventDefault();
-    advanceEndGameCutsceneByInput();
   }
 });
 
@@ -8237,6 +8062,10 @@ document.getElementById('meterShell').addEventListener('pointerdown', (e) => {
 document.getElementById('btnPlayAgain').addEventListener('click', () => {
   StadiumAudio.playTapBlip(1);
   advanceAfterPlay();
+});
+
+document.getElementById('btnCommishAck').addEventListener('click', () => {
+  acknowledgeCommishScoringCall();
 });
 
 document.getElementById('btnMatchup').addEventListener('click', () => {
@@ -8399,13 +8228,6 @@ window.addEventListener('keydown', (e) => {
     } else if (e.code === 'Space' || e.key === 'Enter' || k === 'a' || k === 'x') {
       e.preventDefault();
       if (!e.repeat) advanceIntroCutsceneByInput();
-    }
-    return;
-  }
-  if (gamePhase === 'END_GAME_CUTSCENE') {
-    if (e.code === 'Space' || e.key === 'Enter' || k === 'a' || k === 'x') {
-      e.preventDefault();
-      if (!e.repeat) advanceEndGameCutsceneByInput();
     }
     return;
   }
