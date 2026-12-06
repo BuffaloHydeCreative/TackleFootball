@@ -1061,60 +1061,6 @@
     padding: 0 12px 10px;
   }
 
-  /* Official Commish Scoring Ruling Pop-Up Card (Appears before GDtv Update on Scoring Plays) */
-  .commish-call-overlay {
-    position: fixed;
-    top: 46%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(92vw, 440px);
-    background: rgba(8, 22, 16, 0.97);
-    border: 3px solid #5ce6b8;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.94), inset 0 0 0 2px #1b4332;
-    padding: 0;
-    z-index: 28;
-    text-align: left;
-    display: none;
-    pointer-events: auto;
-    overflow: hidden;
-  }
-
-  .commish-call-overlay.show {
-    display: block;
-  }
-
-  .commish-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(90deg, #1b4332 0%, #0d1f17 70%, #07120d 100%);
-    border-bottom: 2px solid #5ce6b8;
-    padding: 5px 10px;
-  }
-
-  .commish-card-badge {
-    font-family: 'Press Start 2P', "Courier New", monospace;
-    font-size: 8px;
-    color: #ffd166;
-    letter-spacing: 0.6px;
-    text-shadow: 1px 1px 0 #000000;
-  }
-
-  .commish-call-signal {
-    font-family: 'Press Start 2P', "Courier New", monospace;
-    font-size: clamp(11px, 3.2vw, 14px);
-    color: #ffffff;
-    line-height: 1.4;
-    margin-bottom: 4px;
-    text-shadow: 2px 2px 0 #000000;
-  }
-
-  .commish-call-sub {
-    font-size: 11px;
-    color: #b7e4c7;
-    line-height: 1.3;
-  }
-
   /* =========================================================================
      90S TEAL & PURPLE SOUND / TRACK CONTROL DECK UI
      ========================================================================= */
@@ -1476,11 +1422,11 @@
     </div>
   </div>
 
-  <!-- GDtv Grizz Hacksaw Play Outcome Broadcast Card -->
+  <!-- GDtv Grizz Hacksaw Play-by-Play Outcome Broadcast Card (Appears once ball & players settle) -->
   <div id="resultOverlay" class="result-banner-overlay">
     <div class="gdtv-card-header">
       <span class="gdtv-card-badge">GDtv • <span>GRIZZ HACKSAW</span></span>
-      <span style="font-size:8px;color:#7be8ff;font-weight:bold;">LIVE DESK</span>
+      <span style="font-size:8px;color:#7be8ff;font-weight:bold;">PLAY-BY-PLAY</span>
     </div>
     <div class="gdtv-card-body">
       <canvas id="resultGrizzCanvas" class="gdtv-grizz-portrait" width="48" height="48"></canvas>
@@ -1491,24 +1437,6 @@
     </div>
     <div class="gdtv-card-footer">
       <button id="btnPlayAgain" class="primary-modal-btn" type="button" style="font-size:11px;padding:8px 14px;width:100%;">NEXT POSSESSION (SWAP) [TAP]</button>
-    </div>
-  </div>
-
-  <!-- Official Commish Scoring Signal Pop-Up (Shown first on all scoring plays) -->
-  <div id="commishScoreOverlay" class="commish-call-overlay">
-    <div class="commish-card-header">
-      <span class="commish-card-badge">COMMISH • OFFICIAL RULING</span>
-      <span style="font-size:8px;color:#5ce6b8;font-weight:bold;">ON FIELD</span>
-    </div>
-    <div class="gdtv-card-body">
-      <canvas id="commishScoreCanvas" class="gdtv-grizz-portrait" style="border-color:#5ce6b8;background:#0d281c;" width="48" height="48"></canvas>
-      <div class="gdtv-copy-col">
-        <div id="commishSignalText" class="commish-call-signal">TOUCHDOWN, +7 POINTS</div>
-        <div id="commishTeamText" class="commish-call-sub">SIGNAL GOOD!</div>
-      </div>
-    </div>
-    <div class="gdtv-card-footer">
-      <button id="btnCommishAck" class="primary-modal-btn" type="button" style="font-size:11px;padding:8px 14px;width:100%;">CONTINUE TO GDtv UPDATE [TAP]</button>
     </div>
   </div>
 
@@ -1874,16 +1802,13 @@ const TUNING = {
   SLOW_33_YARDS: 16.0,
   SLOW_15_YARDS: 7.5,
   SLOW_025_YARDS: 2.6,
-  POST_MOMENT_HOLD_33_SEC: 2.0
+  POST_MOMENT_HOLD_33_SEC: 1.6,
+  COMMISH_SCORE_SIGNAL_SEC: 2.0,
+  COMMISH_NONSCORE_CALL_SEC: 2.1
 };
 
 // ============================================================================
 // MODULE 1: "URSUS FUNK POP" — STRICTLY SEPARATED MUSICAL SEQUENCE DATA
-// 8-Bar Seamless Loop (128 16th-note steps @ 118 BPM w/ 90s New Jack Swing)
-// Progression:
-//   Bars 1–4: G Dorian / Streetball Broadcast Groove (Gm9 -> C13 -> EbMaj9 -> D7#9)
-//   Bars 5–7: Climbing Funk Tension Riffs (Cm9 -> Dm9/EbMaj9 -> F9sus4/F#dim7)
-//   Bar 8:    90s Sports-Broadcast Unison Breaks + Gated Tom/Slap-Bass Turnaround Fill
 // ============================================================================
 const URSUS_FUNK_POP_SCORE = (() => {
   const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -1895,7 +1820,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
     }
   }
 
-  // Chord Voicing Dictionary (Jazzy 7th, 9th, 13th & Altered 90s Hip-Hop/Funk Stabs)
   const CHORDS = {
     Gm9:    ['Bb3', 'D4', 'F4', 'A4'],
     C13:    ['Bb3', 'D4', 'E4', 'A4'],
@@ -1907,7 +1831,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
     Fsdim7: ['F#3', 'C4', 'Eb4', 'A4']
   };
 
-  // Helper to build 128-step sparse arrays cleanly by bar (0..7) and step (0..15)
   function createTrack(barDefinitions) {
     const steps = new Array(128).fill(null);
     for (let b = 0; b < 8; b++) {
@@ -1919,10 +1842,7 @@ const URSUS_FUNK_POP_SCORE = (() => {
     return steps;
   }
 
-  // CH1: Lead Synth (Saw/Pulse Brass & Funky Syncopated Hooks)
-  // { s: stepInBar(0..15), n: noteName, len: 16thSteps, slide: bool, vib: bool }
   const lead = createTrack([
-    // Bar 1 (Gm9): Swaggering 90s Hornets/Raptors brass hook
     [
       { s: 0, n: 'G4', len: 2, slide: true },
       { s: 3, n: 'Bb4', len: 2 },
@@ -1932,7 +1852,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 13, n: 'C5', len: 1 },
       { s: 14, n: 'Bb4', len: 2 }
     ],
-    // Bar 2 (C13): Dorian funk answer lick with E5 natural color tone
     [
       { s: 2, n: 'A4', len: 2 },
       { s: 4, n: 'C5', len: 2 },
@@ -1942,7 +1861,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 14, n: 'F5', len: 1 },
       { s: 15, n: 'D5', len: 1 }
     ],
-    // Bar 3 (EbMaj9): DKC-inspired atmospheric syncopated echo hook
     [
       { s: 0, n: 'F5', len: 3, vib: true },
       { s: 4, n: 'D5', len: 2 },
@@ -1951,7 +1869,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'F5', len: 2 },
       { s: 14, n: 'D5', len: 2 }
     ],
-    // Bar 4 (D7#9): Streetball #9 attitude stabs resolving to G minor
     [
       { s: 0, n: 'F5', len: 2, slide: true },
       { s: 3, n: 'F5', len: 2 },
@@ -1960,7 +1877,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 10, n: 'Bb4', len: 2 },
       { s: 12, n: 'A4', len: 3, vib: true }
     ],
-    // Bar 5 (Cm9): Climbing tension riff Part 1
     [
       { s: 0, n: 'C5', len: 2, slide: true },
       { s: 3, n: 'Eb5', len: 2 },
@@ -1969,7 +1885,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 13, n: 'F5', len: 1 },
       { s: 14, n: 'G5', len: 2 }
     ],
-    // Bar 6 (Dm9 -> EbMaj9): Climbing funk sequence Part 2
     [
       { s: 0, n: 'A5', len: 3, slide: true, vib: true },
       { s: 4, n: 'F5', len: 2 },
@@ -1978,7 +1893,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'G5', len: 2 },
       { s: 14, n: 'F5', len: 2 }
     ],
-    // Bar 7 (F9sus4 -> F#dim7): Peak EA Sports broadcast fanfare climb
     [
       { s: 0, n: 'C5', len: 2 },
       { s: 2, n: 'F5', len: 2 },
@@ -1987,7 +1901,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 10, n: 'A5', len: 2 },
       { s: 12, n: 'C6', len: 4, slide: true, vib: true }
     ],
-    // Bar 8: Unison broadcast stop-time hits + brass climb leaving Beat 4 open for "HII-YAH!" vocal shout
     [
       { s: 0, n: 'G5', len: 2, slide: true },
       { s: 3, n: 'G5', len: 2, slide: true },
@@ -1997,10 +1910,7 @@ const URSUS_FUNK_POP_SCORE = (() => {
     ]
   ]);
 
-  // CH2: Slap-Bass Channel (Syncopated Thumb Slaps + Octave Pops + Staccato Ghosts)
-  // { s: stepInBar, n: noteName, len: 16thSteps, style: 'slap'|'pop'|'ghost' }
   const bass = createTrack([
-    // Bar 1 (Gm9)
     [
       { s: 0, n: 'G2', len: 2, style: 'slap' },
       { s: 2, n: 'G3', len: 1, style: 'pop' },
@@ -2012,7 +1922,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 14, n: 'C3', len: 1, style: 'slap' },
       { s: 15, n: 'D3', len: 1, style: 'pop' }
     ],
-    // Bar 2 (C13)
     [
       { s: 0, n: 'C2', len: 2, style: 'slap' },
       { s: 2, n: 'C3', len: 1, style: 'pop' },
@@ -2022,9 +1931,8 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 11, n: 'G2', len: 1, style: 'ghost' },
       { s: 12, n: 'C3', len: 2, style: 'pop' },
       { s: 14, n: 'D2', len: 1, style: 'slap' },
-      { s: 15, n: 'D#2', len: 1, style: 'slap' }
-    ].map((ev) => (ev.n === 'D#2' ? { ...ev, n: 'Eb2' } : ev)),
-    // Bar 3 (EbMaj9)
+      { s: 15, n: 'Eb2', len: 1, style: 'slap' }
+    ],
     [
       { s: 0, n: 'Eb2', len: 2, style: 'slap' },
       { s: 2, n: 'Eb3', len: 1, style: 'pop' },
@@ -2036,7 +1944,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 14, n: 'G2', len: 1, style: 'slap' },
       { s: 15, n: 'G3', len: 1, style: 'pop' }
     ],
-    // Bar 4 (D7#9)
     [
       { s: 0, n: 'D2', len: 2, style: 'slap' },
       { s: 3, n: 'D3', len: 2, style: 'pop' },
@@ -2046,7 +1953,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'F#2', len: 2, style: 'slap' },
       { s: 14, n: 'A2', len: 2, style: 'pop' }
     ],
-    // Bar 5 (Cm9)
     [
       { s: 0, n: 'C2', len: 2, style: 'slap' },
       { s: 2, n: 'C3', len: 1, style: 'pop' },
@@ -2057,7 +1963,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'C2', len: 2, style: 'slap' },
       { s: 14, n: 'C#2', len: 2, style: 'slap' }
     ],
-    // Bar 6 (Dm9 -> EbMaj9)
     [
       { s: 0, n: 'D2', len: 2, style: 'slap' },
       { s: 2, n: 'D3', len: 1, style: 'pop' },
@@ -2068,7 +1973,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'Bb2', len: 2, style: 'slap' },
       { s: 14, n: 'Eb3', len: 2, style: 'pop' }
     ],
-    // Bar 7 (F9sus4 -> F#dim7)
     [
       { s: 0, n: 'F2', len: 2, style: 'slap' },
       { s: 2, n: 'F3', len: 1, style: 'pop' },
@@ -2079,7 +1983,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, n: 'F#2', len: 2, style: 'slap' },
       { s: 14, n: 'F#3', len: 2, style: 'pop' }
     ],
-    // Bar 8: Stop-time punches + blistering 90s slap-bass turnaround fill into G2!
     [
       { s: 0, n: 'G2', len: 2, style: 'slap' },
       { s: 3, n: 'G2', len: 2, style: 'slap' },
@@ -2094,31 +1997,25 @@ const URSUS_FUNK_POP_SCORE = (() => {
     ]
   ]);
 
-  // CH3: Chord/Stab Channel (Off-Beat 9th/13th Jazzy Hip-Hop Funk Stabs)
-  // { s: stepInBar, chord: chordKey, len: 16thSteps }
   const chords = createTrack([
-    // Bar 1 (Gm9)
     [
       { s: 2, chord: 'Gm9', len: 2 },
       { s: 6, chord: 'Gm9', len: 1 },
       { s: 11, chord: 'Gm9', len: 2 },
       { s: 14, chord: 'Gm9', len: 1 }
     ],
-    // Bar 2 (C13)
     [
       { s: 2, chord: 'C13', len: 2 },
       { s: 6, chord: 'C13', len: 2 },
       { s: 10, chord: 'C13', len: 1 },
       { s: 13, chord: 'C13', len: 2 }
     ],
-    // Bar 3 (EbMaj9)
     [
       { s: 2, chord: 'EbMaj9', len: 2 },
       { s: 6, chord: 'EbMaj9', len: 1 },
       { s: 11, chord: 'EbMaj9', len: 2 },
       { s: 14, chord: 'EbMaj9', len: 1 }
     ],
-    // Bar 4 (D7#9)
     [
       { s: 0, chord: 'D7s9', len: 2 },
       { s: 3, chord: 'D7s9', len: 2 },
@@ -2126,21 +2023,18 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 10, chord: 'D7s9', len: 2 },
       { s: 12, chord: 'D7s9', len: 3 }
     ],
-    // Bar 5 (Cm9)
     [
       { s: 2, chord: 'Cm9', len: 2 },
       { s: 6, chord: 'Cm9', len: 1 },
       { s: 10, chord: 'Cm9', len: 2 },
       { s: 14, chord: 'Cm9', len: 2 }
     ],
-    // Bar 6 (Dm9 -> EbMaj9)
     [
       { s: 2, chord: 'Dm9', len: 2 },
       { s: 6, chord: 'Dm9', len: 2 },
       { s: 10, chord: 'EbMaj9', len: 2 },
       { s: 14, chord: 'EbMaj9', len: 2 }
     ],
-    // Bar 7 (F9sus4 -> F#dim7)
     [
       { s: 0, chord: 'F9sus4', len: 2 },
       { s: 3, chord: 'F9sus4', len: 2 },
@@ -2149,7 +2043,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
       { s: 12, chord: 'Fsdim7', len: 2 },
       { s: 14, chord: 'Fsdim7', len: 2 }
     ],
-    // Bar 8 (Unison Gm9 Broadcast Stabs + Fill Space)
     [
       { s: 0, chord: 'Gm9', len: 2 },
       { s: 3, chord: 'Gm9', len: 2 },
@@ -2157,8 +2050,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
     ]
   ]);
 
-  // CH4: Percussion Channel (New Jack Swing Kick, 90s Gated Snare, Tight Hats & Broadcast Toms)
-  // Standard Funk Groove Template for Bars 1–7, plus Special Broadcast Fill for Bar 8
   const stdGrooveA = [
     { s: 0, hits: ['K', 'H'] },
     { s: 2, hits: ['H'] },
@@ -2212,10 +2103,8 @@ const URSUS_FUNK_POP_SCORE = (() => {
     bar8BroadcastFill
   ]);
 
-  // CH5: 16-Bit Funky's Flights Style Vocal Shout ("HII-YAH!" / "HUH!") on Bar 8 Turnaround
   const vocals = createTrack([
     [], [], [], [], [], [], [],
-    // Bar 8 Beat 4 (Steps 12..15): Iconic "Hii-YAH!" funk shout launching back into Bar 1!
     [
       { s: 12, shout: 'HIIYAH', len: 4 }
     ]
@@ -2225,7 +2114,7 @@ const URSUS_FUNK_POP_SCORE = (() => {
     TITLE: 'Ursus Funk Pop',
     ID: 'ursusFunkPop',
     BPM: 118,
-    SWING_RATIO: 0.17, // Authentic 90s New Jack Swing shuffle on 16th notes
+    SWING_RATIO: 0.17,
     TOTAL_STEPS: 128,
     FREQ_TABLE,
     CHORDS,
@@ -2235,11 +2124,6 @@ const URSUS_FUNK_POP_SCORE = (() => {
 
 // ============================================================================
 // MODULE 1B: "GRIDIRON JOCK JAM" — STADIUM PUMP-UP ANTHEM SEQUENCE DATA
-// 8-Bar High-Energy Seamless Loop (128 16th-note steps @ 130 BPM, 0.0 Swing)
-// Inspired by 2 Unlimited's "Get Ready for This" & 90s Arena Jock Jams Organ/Rave
-//   Bars 1–4: Iconic syncopated rave synth-jab hook + 4-on-the-floor + octave techno-bass
-//   Bars 5–6: Shifted root progression (C -> D) for heightened pre-kickoff arena tension
-//   Bars 7–8: Rapid-fire 16th-note snare roll build-up + dramatic synth pitch-drop turnaround
 // ============================================================================
 const GRIDIRON_JOCK_JAM_SCORE = (() => {
   const FREQ_TABLE = URSUS_FUNK_POP_SCORE.FREQ_TABLE;
@@ -2265,9 +2149,7 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     return steps;
   }
 
-  // Helper to generate relentless 16th-note pumping root-octave techno-bass bars
   function octavePumpBar(pairs) {
-    // pairs: array of [startStep, endStepInclusive, lowNote, highNote]
     const evs = [];
     for (const [s0, s1, lo, hi] of pairs) {
       for (let s = s0; s <= s1; s++) {
@@ -2277,10 +2159,7 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     return evs;
   }
 
-  // CH1: Iconic Rave Synth Jab Lead (Aggressive staccato syncopated arena stabs)
-  // { s, n, len, accent: bool, pitchDrop: bool }
   const raveLead = createTrack([
-    // Bar 1 (Em): Unmistakable syncopated stadium rave-jab hook
     [
       { s: 0,  n: 'E4', len: 2, accent: true },
       { s: 3,  n: 'E4', len: 2, accent: true },
@@ -2290,7 +2169,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 14, n: 'E4', len: 1 },
       { s: 15, n: 'D4', len: 1 }
     ],
-    // Bar 2 (Em -> D): High B4 answer stab
     [
       { s: 0,  n: 'E4', len: 2, accent: true },
       { s: 3,  n: 'E4', len: 2, accent: true },
@@ -2300,7 +2178,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 12, n: 'E4', len: 2 },
       { s: 14, n: 'D4', len: 2 }
     ],
-    // Bar 3 (C -> D): Driving arena chant variation
     [
       { s: 0,  n: 'E4', len: 2, accent: true },
       { s: 3,  n: 'E4', len: 2, accent: true },
@@ -2310,7 +2187,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 14, n: 'A4', len: 1 },
       { s: 15, n: 'G4', len: 1 }
     ],
-    // Bar 4 (Em -> Bm): Fist-pumping stadium turnaround phrase
     [
       { s: 0,  n: 'B4', len: 3, accent: true },
       { s: 4,  n: 'A4', len: 2 },
@@ -2319,7 +2195,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 12, n: 'D4', len: 2 },
       { s: 14, n: 'B3', len: 2, accent: true }
     ],
-    // Bar 5 (Shifted up to C Major / A Minor arena lift): Heightened stadium tension
     [
       { s: 0,  n: 'G4', len: 2, accent: true },
       { s: 3,  n: 'G4', len: 2, accent: true },
@@ -2329,7 +2204,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 14, n: 'G4', len: 1 },
       { s: 15, n: 'A4', len: 1 }
     ],
-    // Bar 6 (Shifted up to D Major): Climbing higher into the rafters
     [
       { s: 0,  n: 'A4', len: 2, accent: true },
       { s: 3,  n: 'A4', len: 2, accent: true },
@@ -2338,7 +2212,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 11, n: 'D5', len: 2 },
       { s: 14, n: 'B4', len: 2, accent: true }
     ],
-    // Bar 7 (B7 Dominant Rave Riser): Staccato chromatic tension climb over 16th snare roll
     [
       { s: 0,  n: 'B4', len: 2, accent: true },
       { s: 2,  n: 'B4', len: 1 },
@@ -2349,7 +2222,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
       { s: 12, n: 'Eb5', len: 2, accent: true },
       { s: 14, n: 'Eb5', len: 2, accent: true }
     ],
-    // Bar 8 (Peak Rave Stabs + Dramatic Octave Synth Pitch-Drop slamming into Bar 1!)
     [
       { s: 0,  n: 'E5',  len: 2, accent: true },
       { s: 2,  n: 'E5',  len: 2, accent: true },
@@ -2361,7 +2233,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     ]
   ]);
 
-  // CH2: Driving 16th-Note Octave-Jumping Techno-Bass (Root-Octave-Root-Octave nonstop)
   const technoBass = createTrack([
     octavePumpBar([[0, 15, 'E2', 'E3']]),
     octavePumpBar([[0, 11, 'E2', 'E3'], [12, 15, 'D2', 'D3']]),
@@ -2370,7 +2241,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     octavePumpBar([[0, 15, 'C2', 'C3']]),
     octavePumpBar([[0, 15, 'D2', 'D3']]),
     octavePumpBar([[0, 7, 'B1', 'B2'], [8, 15, 'B2', 'B3']]),
-    // Bar 8: High-tension octave pump + sub-drop dive + unison launch stabs
     [
       { s: 0, n: 'B2', len: 1 }, { s: 1, n: 'B3', len: 1 },
       { s: 2, n: 'B2', len: 1 }, { s: 3, n: 'B3', len: 1 },
@@ -2382,27 +2252,18 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     ]
   ]);
 
-  // CH3: Stadium Organ / Brass Accent Channel (Sustained Power Swells & Jock-Jam Rally Hits)
   const stadiumOrgan = createTrack([
-    // Bar 1
     [{ s: 0, chord: 'Em_PWR', len: 4 }],
-    // Bar 2: Call-and-response stadium organ hits
     [{ s: 12, chord: 'D_PWR', len: 4 }],
-    // Bar 3
     [{ s: 0, chord: 'C_PWR', len: 6 }, { s: 8, chord: 'D_PWR', len: 6 }],
-    // Bar 4: Classic 3-hit arena rally ("LET'S - GO - TEAM!")
     [
       { s: 10, chord: 'Em_HIGH', len: 2 },
       { s: 12, chord: 'D_PWR',   len: 2 },
       { s: 14, chord: 'Bm_PWR',  len: 2 }
     ],
-    // Bar 5: Sustained power-chord swell on C
     [{ s: 0, chord: 'C_PWR', len: 8 }, { s: 8, chord: 'C_PWR', len: 6 }],
-    // Bar 6: Sustained power-chord swell on D
     [{ s: 0, chord: 'D_PWR', len: 8 }, { s: 8, chord: 'D_PWR', len: 6 }],
-    // Bar 7: Stadium Organ Tension Swell (Bsus4 -> B7)
     [{ s: 0, chord: 'B_SUS', len: 8 }, { s: 8, chord: 'B7_STAD', len: 8 }],
-    // Bar 8: Staccato Rave Organ Hits + Turnaround Blast
     [
       { s: 0,  chord: 'Em_HIGH', len: 2 },
       { s: 2,  chord: 'Em_HIGH', len: 2 },
@@ -2413,7 +2274,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     ]
   ]);
 
-  // CH4: Arena Percussion (Four-on-the-Floor Kick, Gated Clap/Snare, Off-Beat Open Hats & Bar 7-8 Snare Roll)
   function makeArenaDrumBar(withCrash = false) {
     return [
       { s: 0,  hits: withCrash ? ['K_ARENA', 'CRASH'] : ['K_ARENA', 'C_HAT'] },
@@ -2428,7 +2288,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     ];
   }
 
-  // Bar 7: Rising 16th-note stadium snare roll over four-on-the-floor kick
   const bar7SnareRoll = [];
   for (let s = 0; s < 16; s++) {
     const hits = ['S_ROLL'];
@@ -2437,7 +2296,6 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     bar7SnareRoll.push({ s, hits, rollVel: 0.30 + (s / 15) * 0.42 });
   }
 
-  // Bar 8: Blistering peak 16th snare roll (steps 0..7) + Pitch-drop Crash Slam (step 8) + Arena Turnaround
   const bar8Turnaround = [
     { s: 0,  hits: ['K_ARENA', 'S_ROLL'], rollVel: 0.76 },
     { s: 1,  hits: ['S_ROLL'], rollVel: 0.80 },
@@ -2469,7 +2327,7 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
     TITLE: 'Gridiron Jock Jam',
     ID: 'stadiumAnthem',
     BPM: 130,
-    SWING_RATIO: 0.0, // Straight, relentless Eurodance / Arena-Techno pulse
+    SWING_RATIO: 0.0,
     TOTAL_STEPS: 128,
     FREQ_TABLE,
     ORGAN_CHORDS,
@@ -2479,14 +2337,11 @@ const GRIDIRON_JOCK_JAM_SCORE = (() => {
 
 // ============================================================================
 // MODULE 2: "URSUS AUDIO ENGINE" — UI-FREE, ZERO-DEPENDENCY 16-BIT CHIPTUNE ENGINE
-// Supports Seamless Track Switching, Stop & Smooth FadeOut with Zero Audio Overlap:
-//   - Track 1 ('ursusFunkPop'): 118 BPM 90s New Jack Swing / Streetball Funk Pop
-//   - Track 2 ('stadiumAnthem'): 130 BPM 90s Jock Jams / Eurodance Stadium Pump-Up Anthem
 // ============================================================================
 const UrsusAudioEngine = (() => {
   const VOLUME_LEVELS = {
-    FULL: 0.26,       // Balanced Menu / Load-In volume
-    BACKGROUND: 0.14  // Lowered On-Field Gameplay & Split-Screen Cutscene backing volume
+    FULL: 0.26,
+    BACKGROUND: 0.14
   };
 
   const TRACK_REGISTRY = {
@@ -2567,7 +2422,6 @@ const UrsusAudioEngine = (() => {
     dryBus.gain.value = 0.92;
     dryBus.connect(musicBus);
 
-    // Tempo-synced 3/16th stereo/slapback echo bus
     const base16th = 60 / activeScore.BPM / 4;
     delayNode = ctx.createDelay(1.0);
     delayNode.delayTime.value = base16th * 3;
@@ -2588,9 +2442,6 @@ const UrsusAudioEngine = (() => {
     return ctx;
   }
 
-  // --------------------------------------------------------------------------
-  // TRACK 1 VOICES ("URSUS FUNK POP")
-  // --------------------------------------------------------------------------
   function triggerLead(ev, t0, stepDur) {
     const freq = URSUS_FUNK_POP_SCORE.FREQ_TABLE[ev.n];
     if (!freq || !ctx) return;
@@ -2959,10 +2810,6 @@ const UrsusAudioEngine = (() => {
     vibLfo.stop(t0 + totalDur + 0.03);
   }
 
-  // --------------------------------------------------------------------------
-  // TRACK 2 VOICES ("GRIDIRON JOCK JAM" — 90S ARENA RAVE / STADIUM PUMP-UP)
-  // --------------------------------------------------------------------------
-  // JOCK JAM VOICE 1: Iconic Synth Jab Lead (Detuned Dual-Sawtooth + Hard Square + Pitch Punch)
   function triggerRaveSynthJab(ev, t0, stepDur) {
     const freq = GRIDIRON_JOCK_JAM_SCORE.FREQ_TABLE[ev.n];
     if (!freq || !ctx) return;
@@ -2979,7 +2826,6 @@ const UrsusAudioEngine = (() => {
     sawR.detune.value = 13;
     hardSq.detune.value = 2;
 
-    // Aggressive upper pitch-envelope punch on attack (or dramatic rave dive on Bar 8 turnaround)
     for (const osc of [sawL, sawR, hardSq]) {
       if (isDrop) {
         osc.frequency.setValueAtTime(freq * 1.04, t0);
@@ -2991,7 +2837,6 @@ const UrsusAudioEngine = (() => {
       }
     }
 
-    // Hard square sub-octave / unison bite
     const sqMix = ctx.createGain();
     sqMix.gain.value = 0.65;
 
@@ -3028,7 +2873,6 @@ const UrsusAudioEngine = (() => {
     hardSq.stop(t0 + dur + 0.025);
   }
 
-  // JOCK JAM VOICE 2: Driving 16th-Note Octave Techno-Bass (Square + Triangle Sub)
   function triggerTechnoOctaveBass(ev, t0, stepDur) {
     const freq = GRIDIRON_JOCK_JAM_SCORE.FREQ_TABLE[ev.n];
     if (!freq || !ctx) return;
@@ -3078,7 +2922,6 @@ const UrsusAudioEngine = (() => {
     triSub.stop(t0 + dur + 0.02);
   }
 
-  // JOCK JAM VOICE 3: Stadium Organ / Brass Accent Channel (Pulse/Sawtooth Power Swells + Vibrato)
   function triggerStadiumOrgan(ev, t0, stepDur) {
     const notes = GRIDIRON_JOCK_JAM_SCORE.ORGAN_CHORDS[ev.chord];
     if (!notes || !ctx) return;
@@ -3133,7 +2976,6 @@ const UrsusAudioEngine = (() => {
     lfo.stop(t0 + dur + 0.02);
   }
 
-  // JOCK JAM VOICE 4: Arena Percussion (Four-on-the-Floor Kick, Gated Clap/Snare, Off-Beat Open Hats & Roll)
   function triggerArenaDrumHit(code, t0, rollVel = 0.8) {
     if (!ctx || !pinkNoiseBuf) return;
 
@@ -3171,7 +3013,6 @@ const UrsusAudioEngine = (() => {
       const isRoll = code === 'S_ROLL';
       const vel = isRoll ? rollVel : 1.0;
 
-      // Snare body punch
       const body = ctx.createOscillator();
       body.type = 'triangle';
       body.frequency.setValueAtTime(245, t0);
@@ -3184,7 +3025,6 @@ const UrsusAudioEngine = (() => {
       body.start(t0);
       body.stop(t0 + 0.09);
 
-      // Gated-reverb arena clap/snare noise burst (double-strike micro-flam on full claps)
       const nSrc = ctx.createBufferSource();
       nSrc.buffer = pinkNoiseBuf;
       const bp = ctx.createBiquadFilter();
@@ -3250,9 +3090,6 @@ const UrsusAudioEngine = (() => {
     }
   }
 
-  // --------------------------------------------------------------------------
-  // UNIFIED SEQUENCER & CLEAN TRACK-SWITCH / FADE-OUT TRANSPORT
-  // --------------------------------------------------------------------------
   function getStepDuration(stepIndex) {
     const base16th = 60 / activeScore.BPM / 4;
     const sw = activeScore.SWING_RATIO || 0;
@@ -3340,7 +3177,6 @@ const UrsusAudioEngine = (() => {
     const sharedCtx = options.sharedCtx || null;
     const volMode = options.volMode || currentVolMode;
 
-    // Cleanly stop previous sequencer loop & reset step counter without overlap or leaks
     stop();
 
     attachOrCreateContext(sharedCtx);
@@ -3376,7 +3212,6 @@ const UrsusAudioEngine = (() => {
     }, Math.ceil(durSec * 1000) + 30);
   }
 
-  // Legacy-compatible wrappers so existing calls continue seamlessly
   function startTrack(volMode = 'FULL', resetToStart = false, sharedCtx = null) {
     if (resetToStart || !isPlaying) {
       playTrack(activeTrackKey, { volMode, sharedCtx });
@@ -3427,7 +3262,6 @@ const UrsusAudioEngine = (() => {
   };
 })();
 
-// Backward-compatible alias
 const UrsusFunkEngine = UrsusAudioEngine;
 
 // ============================================================================
@@ -3440,7 +3274,7 @@ const StadiumAudio = (() => {
   let masterGain = null;
   let crowdGain = null;
   let crowdCheerGain = null;
-  let crowdMode = 'MENU'; // 'MENU' (subtle) vs 'BROADCAST_GAME' (roaring live stadium cheering)
+  let crowdMode = 'MENU';
   let crowdChantTimer = null;
   let noiseBuf = null;
 
@@ -3477,7 +3311,6 @@ const StadiumAudio = (() => {
     masterGain.gain.value = muted ? 0 : 0.52;
     masterGain.connect(audioCtx.destination);
 
-    // Layer 1: Warm Low-Mid Stadium Bowl Roar (520 Hz)
     const roarSrc = audioCtx.createBufferSource();
     roarSrc.buffer = noiseBuf;
     roarSrc.loop = true;
@@ -3488,7 +3321,6 @@ const StadiumAudio = (() => {
     crowdGain = audioCtx.createGain();
     crowdGain.gain.value = CROWD_LEVELS[crowdMode].roar;
 
-    // Subtle organic wave LFO so the stadium crowd breathes and swells naturally
     const swellLfo = audioCtx.createOscillator();
     const swellDepth = audioCtx.createGain();
     swellLfo.frequency.value = 0.28;
@@ -3502,7 +3334,6 @@ const StadiumAudio = (() => {
     crowdGain.connect(masterGain);
     roarSrc.start();
 
-    // Layer 2: Upper-Mid Stadium Cheering, Clapping & Excitement Shimmer (1480 Hz)
     const cheerSrc = audioCtx.createBufferSource();
     cheerSrc.buffer = noiseBuf;
     cheerSrc.loop = true;
@@ -3518,21 +3349,18 @@ const StadiumAudio = (() => {
     crowdCheerGain.connect(masterGain);
     cheerSrc.start();
 
-    // Periodic live stadium crowd swells & distant fan whistles during Broadcast & Gameplay
     crowdChantTimer = setInterval(() => {
       if (!initialized || !audioCtx || muted || crowdMode !== 'BROADCAST_GAME') return;
       const now = audioCtx.currentTime;
       crowdCheerGain.gain.cancelScheduledValues(now);
       crowdCheerGain.gain.setTargetAtTime(0.165, now, 0.35);
       crowdCheerGain.gain.setTargetAtTime(CROWD_LEVELS.BROADCAST_GAME.cheer, now + 1.1, 0.65);
-      // Occasional distant stadium fan whistle in the stands
       if (Math.random() < 0.42) {
         const wf = 2150 + Math.random() * 520;
         playTone('sine', wf, wf * 0.92, 0.22, 0.028, 0.15);
       }
     }, 3200);
 
-    // Share AudioContext with UrsusFunkEngine so single tap unlocks both engines
     UrsusFunkEngine.unlockAudio(audioCtx);
     UrsusFunkEngine.setMuted(muted);
   }
@@ -3605,7 +3433,6 @@ const StadiumAudio = (() => {
 
   function playBroadcastJingle() {
     ensureStarted();
-    // Classic 90s sports network brass fanfare
     const jingle = [
       { f: 261.63, d: 0.16, t: 0.00 },
       { f: 329.63, d: 0.16, t: 0.16 },
@@ -3620,28 +3447,23 @@ const StadiumAudio = (() => {
     }
   }
 
-  // 16-Bit Orchestra Triple-Note Jab, Triple-Note Jab Sports Broadcast Sounder
   function playBroadcastOrchestraHitSounder() {
     ensureStarted();
     if (!audioCtx || muted) return;
 
     const triggerOrchJab = (rootFreq, delaySec, durSec, accent = false) => {
       const vol = accent ? 0.17 : 0.13;
-      // Layered SNES Fairlight-style Orchestra Hit (Root + 5th + Octave Saw/Square Brass & Strings)
       playTone('sawtooth', rootFreq * 1.02, rootFreq, durSec, vol, delaySec);
       playTone('sawtooth', rootFreq * 1.498, rootFreq * 1.498, durSec, vol * 0.82, delaySec);
       playTone('square', rootFreq * 2.0, rootFreq * 2.0, durSec * 0.85, vol * 0.58, delaySec);
       playTone('triangle', rootFreq * 0.5, rootFreq * 0.48, durSec, vol * 1.15, delaySec);
-      // Crisp orchestral timpani/snare transient punch
       playNoise(1650, 1.3, Math.min(0.14, durSec), accent ? 0.24 : 0.16, delaySec);
     };
 
-    // Triple-Note Jab 1: D4 - D4 - G4!
     triggerOrchJab(293.66, 0.00, 0.11, false);
     triggerOrchJab(293.66, 0.14, 0.11, false);
     triggerOrchJab(392.00, 0.28, 0.28, true);
 
-    // Triple-Note Jab 2: F4 - F4 - Bb4! (Initiating Grizz Hacksaw's Broadcast)
     triggerOrchJab(349.23, 0.74, 0.11, false);
     triggerOrchJab(349.23, 0.88, 0.11, false);
     triggerOrchJab(466.16, 1.02, 0.44, true);
@@ -3649,21 +3471,19 @@ const StadiumAudio = (() => {
 
   function playNationalAnthem() {
     ensureStarted();
-    // Stately 16-bit Baritone + Brass "O Canada"-inspired anthem phrase (~5.4s)
-    // Melody contour: G3 - Bb3 - Bb3 - Eb3 | F3 - G3 - Ab3 - Bb3 - C4 - F3 | G3 - A3 - Bb3 - C4 - D4 - D4 - C4 - Bb3
     const anthemNotes = [
-      { f: 196.00, d: 0.44, t: 0.05 }, // G3  ("O")
-      { f: 233.08, d: 0.62, t: 0.52 }, // Bb3 ("Ca-")
-      { f: 233.08, d: 0.28, t: 1.18 }, // Bb3 ("-na-")
-      { f: 155.56, d: 0.72, t: 1.50 }, // Eb3 ("-da!")
-      { f: 174.61, d: 0.30, t: 2.28 }, // F3  ("Our")
-      { f: 196.00, d: 0.30, t: 2.60 }, // G3  ("home")
-      { f: 207.65, d: 0.30, t: 2.92 }, // Ab3 ("and")
-      { f: 233.08, d: 0.30, t: 3.24 }, // Bb3 ("na-")
-      { f: 261.63, d: 0.44, t: 3.56 }, // C4  ("-tive")
-      { f: 174.61, d: 0.75, t: 4.04 }, // F3  ("land!")
-      { f: 233.08, d: 0.34, t: 4.84 }, // Bb3 (Final cadence)
-      { f: 311.13, d: 0.75, t: 5.20 }  // Eb4 (Grand tonic resolution)
+      { f: 196.00, d: 0.44, t: 0.05 },
+      { f: 233.08, d: 0.62, t: 0.52 },
+      { f: 233.08, d: 0.28, t: 1.18 },
+      { f: 155.56, d: 0.72, t: 1.50 },
+      { f: 174.61, d: 0.30, t: 2.28 },
+      { f: 196.00, d: 0.30, t: 2.60 },
+      { f: 207.65, d: 0.30, t: 2.92 },
+      { f: 233.08, d: 0.30, t: 3.24 },
+      { f: 261.63, d: 0.44, t: 3.56 },
+      { f: 174.61, d: 0.75, t: 4.04 },
+      { f: 233.08, d: 0.34, t: 4.84 },
+      { f: 311.13, d: 0.75, t: 5.20 }
     ];
     for (const n of anthemNotes) {
       playTone('sawtooth', n.f, n.f * 1.006, n.d, 0.15, n.t);
@@ -5259,7 +5079,6 @@ function drawPreviewCardMascot(g, cx, groundY, team) {
   }
 }
 
-// Clean Uniform & Mascot Showcase Card (Cosmetic Rating Stats Removed)
 function renderTeamPreviewCard(canvasId, teamIdx) {
   const c = document.getElementById(canvasId);
   if (!c) return;
@@ -5282,7 +5101,6 @@ function renderTeamPreviewCard(canvasId, teamIdx) {
   px(g, Math.floor(w * 0.50), h - 16, 2, 16, 'rgba(255,255,255,0.55)');
   px(g, Math.floor(w * 0.75), h - 16, 2, 16, 'rgba(255,255,255,0.45)');
 
-  // Centered 16-bit Player Uniform Kit & Team Mascot side-by-side
   const ux = Math.floor(w * 0.34);
   const uy = Math.max(10, h - 78);
   px(g, ux - 9, uy, 18, 16, '#090d16');
@@ -5320,7 +5138,7 @@ function renderTeamPreviewCard(canvasId, teamIdx) {
 }
 
 // ============================================================================
-// GAME STATE, 2 POSSESSIONS EACH (4 QUARTERS) & 90S BROADCAST INTRO CUTSCENE
+// GAME STATE, 2 POSSESSIONS EACH (4 QUARTERS), IN-GAME COMMISH & CUTSCENES
 // ============================================================================
 const engine = Engine.create();
 engine.gravity.y = TUNING.GRAVITY_Y;
@@ -5339,16 +5157,7 @@ const MAX_QUARTERS = 4;
 let matchComplete = false;
 let menuCursorIdx = 0;
 
-// 90s Broadcast Intro Cutscene State (Input-Cleared Dialogue + Timed Anthem)
-// Stages:
-// 0: Fade-in from black to Press Box Desk
-// 1: Press Box GDtv Desk - Grizz Hacksaw Matchup Intro (Tap-cleared)
-// 2: Press Box GDtv Desk - Grizz Hacksaw Team Colors & Mascots Commentary (Tap-cleared)
-// 3: Center Field - Baritone Maestro sings timed "O Canada"-inspired anthem (No text box)
-// 4: Center Field - Maestro exits to sideline bench while Commish & Players walk to midfield
-// 5: Midfield Zoom - Commish Rule 1: Clean tackles / Home first / 2 possessions (Tap-cleared)
-// 6: Midfield Zoom - Commish Rule 2: Fumbled ball through uprights = FG (Tap-cleared)
-// 7: Split-Screen Goal-Line Swipe - Grizz Hacksaw "Helmets are on..." (Tap-cleared)
+// 90s Broadcast Intro Cutscene State
 let introStage = 0;
 let introStageElapsed = 0;
 let introAnthemPlayed = false;
@@ -5358,7 +5167,19 @@ let introLastTypeChars = 0;
 const ANTHEM_SING_DURATION_SEC = 5.95;
 const MAESTRO_EXIT_DURATION_SEC = 2.60;
 
-// Shared Title Track Starter/Restarter (Used on initial GDFFL Splash tap & when returning to Team Menu)
+// End-of-Game Cutscene State (Act 1: Midfield Champion & Mascot -> Act 2: GDtv Press Box Final Score)
+let endGameStage = 0;
+let endGameStageElapsed = 0;
+let endGameLastTypeChars = 0;
+let endGameWinnerInfo = null;
+
+// Post-Play Automatic Commish Callout & Endzone Follow-Through State
+// Modes: 'NONE' | 'SCORING_SIGNAL' | 'RUN_TO_BACK' | 'NON_SCORING_SETTLED'
+let postPlayMode = 'NONE';
+let postPlayTimer = 0;
+let commishFieldCallText = '';
+let pendingGdtvUpdate = null;
+
 function startTitleThemeFromBeginning() {
   StadiumAudio.ensureStarted();
   StadiumAudio.setCrowdMode('MENU');
@@ -5464,7 +5285,6 @@ function adjustSnesMenuRow(rowIdx, dir) {
 
 function startBroadcastIntroCutscene() {
   StadiumAudio.ensureStarted();
-  // Stop menu track on Kickoff, swell live stadium crowd cheering, & fire Orchestra Triple-Note Jab x2 Sounder!
   UrsusAudioEngine.stop();
   StadiumAudio.setCrowdMode('BROADCAST_GAME');
   StadiumAudio.playBroadcastOrchestraHitSounder();
@@ -5478,7 +5298,6 @@ function startBroadcastIntroCutscene() {
   syncSnesMatchupMenuUI();
   updateScorebugUI();
 
-  // Hide HUD and fade to black cleanly from Team Select
   document.getElementById('setupModal').classList.remove('open');
   document.getElementById('bottomMeterDock').classList.add('hidden');
   document.getElementById('topHudWrapper').classList.add('hud-hidden');
@@ -5494,7 +5313,6 @@ function startBroadcastIntroCutscene() {
   introWhistlePlayed = false;
   introLastTypeChars = 0;
 
-  // Position players off-screen beyond their respective endzones so they walk in on cue
   if (offRig && defRig) {
     offRig.ragdolled = false;
     defRig.ragdolled = false;
@@ -5509,7 +5327,6 @@ function advanceIntroCutsceneByInput() {
   if (gamePhase !== 'INTRO_CUTSCENE') return;
   StadiumAudio.ensureStarted();
 
-  // Only advance on tap-cleared dialogue stages (1, 2, 5, 6, 7)
   if (introStage === 1) {
     StadiumAudio.playTapBlip(1);
     introStage = 2;
@@ -5530,7 +5347,6 @@ function advanceIntroCutsceneByInput() {
     introStage = 7;
     introStageElapsed = 0;
     introLastTypeChars = 0;
-    // Trigger "Gridiron Jock Jam" ('stadiumAnthem') at background mix on the close-up goal-line hype cutscene!
     UrsusAudioEngine.playTrack('stadiumAnthem', {
       volMode: 'BACKGROUND',
       sharedCtx: StadiumAudio.getAudioContext()
@@ -5549,7 +5365,6 @@ function finishBroadcastIntroCutscene() {
   document.getElementById('topHudWrapper').classList.remove('hud-hidden');
   StadiumAudio.setCrowdMode('BROADCAST_GAME');
   StadiumAudio.playWhistle();
-  // Ensure stadium hype soundtrack is pumping at background volume entering kickoff gameplay
   if (UrsusAudioEngine.isPlaying()) {
     UrsusAudioEngine.setVolumeMode('BACKGROUND');
   } else {
@@ -5728,7 +5543,6 @@ function dismissSplashToMenu() {
   if (gamePhase !== 'SPLASH') return;
   StadiumAudio.ensureStarted();
   StadiumAudio.playStartChime();
-  // Start "Ursus Funk Pop" Main Title Theme immediately as player taps from GDFFL load-in logo
   startTitleThemeFromBeginning();
   gamePhase = 'SETUP';
   menuCursorIdx = 0;
@@ -5761,7 +5575,6 @@ let postMomentHoldTimer = 0;
 let playSettleTimer = 0;
 let playScored = false;
 let impactFlashFrames = 0;
-let pendingGdtvUpdate = null;
 
 let offRig = null;
 let defRig = null;
@@ -5772,7 +5585,7 @@ let stadiumSigns = [];
 let stadiumStars = [];
 let shakeAmount = 0;
 
-// Smooth Camera State — Shortened Background so Turf & Bottom Power Bar Sit Flush
+// Smooth Camera State — Always Follows the Football During Live Action & Post-Collision
 const activeCam = {
   x: 1280,
   y: TUNING.GROUND_Y - 95,
@@ -5790,7 +5603,6 @@ function getFullFieldWideCam(viewW, viewH) {
   const zoom = Math.min(Math.max(viewW / spanX, minMobileZoom), 0.96);
   return {
     x: isPortrait ? TUNING.OFF_GOAL_LINE_X + 240 : (leftBound + rightBound) * 0.5,
-    // Position ground line lower in frame so turf sits flush above the bottom power bar without wasted sky
     y: TUNING.GROUND_Y - (viewH * (isPortrait ? 0.16 : 0.22)) / zoom,
     zoom
   };
@@ -5805,23 +5617,31 @@ function updateDynamicCamera(viewW, viewH, dt) {
 
   if (gamePhase === 'INTRO_CUTSCENE') {
     if (introStage <= 2) {
-      // Press Box backdrop: scaled faint live stadium wide view
       targetZoom = isPortrait ? Math.max(0.46, viewW / 1380) : Math.max(0.50, viewW / 1950);
       targetX = 1280 + Math.sin(introStageElapsed * 0.35) * 90;
       targetY = TUNING.GROUND_Y - (viewH * 0.30) / targetZoom;
     } else if (introStage >= 3 && introStage <= 6) {
-      // Midfield zoomed framing centered on the 50-yard line (Anthem, Maestro Exit, Commish & Handshake)
       targetZoom = isPortrait ? Math.min(1.18, Math.max(0.84, viewW / 440)) : Math.min(1.26, Math.max(0.92, viewW / 860));
       targetX = 1280;
       targetY = TUNING.GROUND_Y - (viewH * 0.21) / targetZoom;
     } else {
-      // Split-screen goal-line stage
       targetZoom = wideCam.zoom;
       targetX = 1280;
       targetY = TUNING.GROUND_Y - (viewH * 0.18) / targetZoom;
     }
+  } else if (gamePhase === 'END_GAME_CUTSCENE') {
+    if (endGameStage === 1) {
+      // Midfield Champion & Mascot Celebration zoom
+      targetZoom = isPortrait ? Math.min(1.26, Math.max(0.90, viewW / 410)) : Math.min(1.36, Math.max(0.98, viewW / 820));
+      targetX = 1280;
+      targetY = TUNING.GROUND_Y - (viewH * 0.21) / targetZoom;
+    } else {
+      // Press Box Final Score Desk backdrop
+      targetZoom = isPortrait ? Math.max(0.46, viewW / 1380) : Math.max(0.50, viewW / 1950);
+      targetX = 1280 + Math.sin(endGameStageElapsed * 0.35) * 80;
+      targetY = TUNING.GROUND_Y - (viewH * 0.30) / targetZoom;
+    }
   } else if ((gamePhase === 'OFF_INPUT' || gamePhase === 'DEF_INPUT') && offRig && defRig) {
-    // Flush mobile framing: keep the field turf & active player anchored cleanly right above the power bar
     const focusRig = gamePhase === 'OFF_INPUT' ? offRig : defRig;
     if (isPortrait) {
       targetZoom = Math.min(1.28, Math.max(0.82, viewW / 490));
@@ -5834,6 +5654,7 @@ function updateDynamicCamera(viewW, viewH, dt) {
     const offX = offRig.torso.position.x;
     const defX = defRig.torso.position.x;
     const ballX = football && football.body ? football.body.position.x : offX;
+    const ballY = football && football.body ? football.body.position.y : TUNING.GROUND_Y - 30;
 
     if (gamePhase === 'PRE_SNAP') {
       targetX = isPortrait ? offX + 105 : (offX * 0.65 + defX * 0.35);
@@ -5843,37 +5664,39 @@ function updateDynamicCamera(viewW, viewH, dt) {
       targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.17 : 0.22)) / targetZoom;
     } else if (gamePhase === 'LIVE_PLAY') {
       if (!encounterResolved) {
-        const gap = Math.max(40, Math.abs(defX - offX));
-        const midX = (offX + defX) * 0.5;
+        // Pre-collision: follow the ball carrier while smoothly bringing the incoming defender into frame
+        const gap = Math.max(40, Math.abs(defX - ballX));
+        const midX = (ballX + defX) * 0.5;
         if (isPortrait) {
-          const closeBlend = Math.max(0, Math.min(1, 1 - (gap - 60) / 900));
-          targetX = offX * (1 - closeBlend * 0.5) + midX * (closeBlend * 0.5) + (1 - closeBlend) * 85;
-          targetZoom = Math.min(1.55, Math.max(0.84, viewW / (520 - closeBlend * 150)));
+          const closeBlend = Math.max(0, Math.min(1, 1 - (gap - 60) / 860));
+          targetX = ballX * (1 - closeBlend * 0.45) + midX * (closeBlend * 0.45) + (1 - closeBlend) * 75;
+          targetZoom = Math.min(1.55, Math.max(0.86, viewW / (510 - closeBlend * 145)));
         } else {
-          const desiredSpan = Math.max(540, Math.min(1750, gap + 460));
-          targetZoom = Math.min(1.65, Math.max(wideCam.zoom * 1.12, viewW / desiredSpan));
-          targetX = midX;
+          const desiredSpan = Math.max(540, Math.min(1720, gap + 440));
+          targetZoom = Math.min(1.65, Math.max(wideCam.zoom * 1.14, viewW / desiredSpan));
+          targetX = ballX * 0.62 + midX * 0.38;
         }
         targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.18 : 0.22)) / targetZoom;
       } else {
-        const focusX = football.fumbled ? (ballX * 0.75 + offX * 0.25) : offX;
+        // Post-collision: strictly locked on the football regardless of outcome (touchdown run, forward fumble, or backward fumble)
+        targetX = ballX;
+        const airborneLift = Math.max(0, (TUNING.GROUND_Y - 25) - ballY) * 0.38;
         targetZoom = isPortrait
-          ? Math.min(1.42, Math.max(0.86, viewW / 450))
-          : Math.min(1.48, Math.max(wideCam.zoom * 1.18, viewW / 960));
-        targetX = focusX;
-        targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.19 : 0.23)) / targetZoom;
+          ? Math.min(1.46, Math.max(0.92, viewW / 430))
+          : Math.min(1.52, Math.max(wideCam.zoom * 1.24, viewW / 920));
+        targetY = (TUNING.GROUND_Y - airborneLift) - (viewH * (isPortrait ? 0.19 : 0.23)) / targetZoom;
       }
     } else if (gamePhase === 'PLAY_OVER') {
-      const focusX = football.fumbled ? ballX : offX;
+      // Stay centered on the settled football while Grizz Hacksaw gives his play-by-play update
+      targetX = ballX;
       targetZoom = isPortrait
-        ? Math.min(1.25, Math.max(0.84, viewW / 490))
-        : Math.min(1.32, Math.max(wideCam.zoom * 1.12, viewW / 1150));
-      targetX = focusX;
+        ? Math.min(1.30, Math.max(0.88, viewW / 470))
+        : Math.min(1.36, Math.max(wideCam.zoom * 1.16, viewW / 1100));
       targetY = TUNING.GROUND_Y - (viewH * (isPortrait ? 0.19 : 0.23)) / targetZoom;
     }
   }
 
-  const blend = Math.min(1, dt * 6.5);
+  const blend = Math.min(1, dt * 7.5);
   activeCam.x += (targetX - activeCam.x) * blend;
   activeCam.y += (targetY - activeCam.y) * blend;
   activeCam.zoom += (targetZoom - activeCam.zoom) * blend;
@@ -6051,28 +5874,39 @@ function poseUprightAthlete(rig, targetX, groundY, crouchFrac = 0, runSpeedPxSec
   const armScale = runSpeedPxSec < 130 ? 0.55 : 1.0;
   const armPumpL = stride * 10.5 * armScale;
   const armPumpR = -stride * 10.5 * armScale;
-  Body.setPosition(rig.armL, {
-    x: tx + armPumpL + rig.facing * 2,
-    y: ty - 1 - Math.abs(stride) * 2.5 * armScale
-  });
-  Body.setAngle(rig.armL, -stride * 0.95 * armScale + lean);
-  Body.setVelocity(rig.armL, { x: 0, y: 0 });
 
-  if (customArmSwing !== null) {
-    // Extended handshake arm during midfield captains meeting
-    Body.setPosition(rig.armR, {
-      x: tx + rig.facing * 12,
-      y: ty - 3
-    });
-    Body.setAngle(rig.armR, -rig.facing * 1.15);
+  if (customArmSwing === 'CELEBRATE') {
+    // Both arms raised straight overhead in victory
+    Body.setPosition(rig.armL, { x: tx - 9, y: ty - 16 });
+    Body.setAngle(rig.armL, Math.PI - 0.12);
+    Body.setVelocity(rig.armL, { x: 0, y: 0 });
+
+    Body.setPosition(rig.armR, { x: tx + 9, y: ty - 16 });
+    Body.setAngle(rig.armR, Math.PI + 0.12);
     Body.setVelocity(rig.armR, { x: 0, y: 0 });
   } else {
-    Body.setPosition(rig.armR, {
-      x: tx + armPumpR + rig.facing * 2,
+    Body.setPosition(rig.armL, {
+      x: tx + armPumpL + rig.facing * 2,
       y: ty - 1 - Math.abs(stride) * 2.5 * armScale
     });
-    Body.setAngle(rig.armR, stride * 0.95 * armScale + lean);
-    Body.setVelocity(rig.armR, { x: 0, y: 0 });
+    Body.setAngle(rig.armL, -stride * 0.95 * armScale + lean);
+    Body.setVelocity(rig.armL, { x: 0, y: 0 });
+
+    if (customArmSwing !== null) {
+      Body.setPosition(rig.armR, {
+        x: tx + rig.facing * 12,
+        y: ty - 3
+      });
+      Body.setAngle(rig.armR, -rig.facing * 1.15);
+      Body.setVelocity(rig.armR, { x: 0, y: 0 });
+    } else {
+      Body.setPosition(rig.armR, {
+        x: tx + armPumpR + rig.facing * 2,
+        y: ty - 1 - Math.abs(stride) * 2.5 * armScale
+      });
+      Body.setAngle(rig.armR, stride * 0.95 * armScale + lean);
+      Body.setVelocity(rig.armR, { x: 0, y: 0 });
+    }
   }
 
   const legScale = runSpeedPxSec < 130 ? 0.55 : 1.0;
@@ -6113,10 +5947,13 @@ function setupNewDown() {
   simTimeScale = 1.0;
   engine.timing.timeScale = 1.0;
 
+  postPlayMode = 'NONE';
+  postPlayTimer = 0;
+  commishFieldCallText = '';
+  pendingGdtvUpdate = null;
+
   document.getElementById('subHudBar').classList.remove('pip-active');
   document.getElementById('resultOverlay').classList.remove('show');
-  document.getElementById('commishScoreOverlay').classList.remove('show');
-  pendingGdtvUpdate = null;
   document.getElementById('hudSimSpeed').textContent = '100%';
   document.getElementById('hudQuarter').textContent = `${currentQuarter} / ${MAX_QUARTERS}`;
 
@@ -6316,8 +6153,8 @@ function updateMeterVisuals() {
 function handlePrimaryTap() {
   StadiumAudio.ensureStarted();
 
-  if (gamePhase === 'COMMISH_CALL') {
-    acknowledgeCommishScoringCall();
+  if (gamePhase === 'END_GAME_CUTSCENE') {
+    advanceEndGameCutsceneByInput();
     return;
   }
 
@@ -6434,7 +6271,6 @@ function resolveHeadOnTackle() {
     Body.setStatic(football.body, false);
     football.body.collisionFilter.group = 0;
 
-    // Loose ball can bounce/fly either backward toward Defense's uprights OR forward toward Offense's uprights
     const kickForward = (offA >= 0.42) || (Math.random() < 0.48);
     if (kickForward) {
       const forwardBoost = offP * 0.55 + offA * 0.45;
@@ -6474,7 +6310,6 @@ function resolveHeadOnTackle() {
   Body.setStatic(football.body, false);
   football.body.collisionFilter.group = 0;
 
-  // Hard collision can also squirt the loose ball forward toward Offense's target uprights on glancing hits
   const squirtForward = (offA > defA + 0.14 && offP > defP * 0.86);
   if (squirtForward) {
     const distToRightPost = Math.max(200, TUNING.RIGHT_UPRIGHT_X - football.body.position.x);
@@ -6510,12 +6345,49 @@ function spawnTurfSpray(x, y, count) {
   }
 }
 
+// ============================================================================
+// POST-PLAY SEQUENCING:
+//  - Scoring Play: 15% Slow-Mo w/ Commish TD Arm Signal & Text-Only Banner ->
+//                  75% Speed to Back of Endzone -> Settle -> Grizz Hacksaw GDtv
+//  - Non-Scoring:  Lock on Ball Until Rest -> Commish *blows whistle* Text-Only ->
+//                  Settle -> Grizz Hacksaw GDtv
+// ============================================================================
+function startScoringSequence(signalBannerText, headline, detail) {
+  if (playScored || postPlayMode !== 'NONE') return;
+  playScored = true;
+  postPlayMode = 'SCORING_SIGNAL';
+  postPlayTimer = TUNING.COMMISH_SCORE_SIGNAL_SEC;
+  commishFieldCallText = signalBannerText;
+  pendingGdtvUpdate = { headline, detail };
+  simTimeScale = 0.15;
+  engine.timing.timeScale = 0.15;
+  document.getElementById('hudPhase').textContent = 'SCORE!';
+  document.getElementById('subHudBar').classList.remove('pip-active');
+  StadiumAudio.playCrowdCheerFanfare();
+  updateScorebugUI();
+}
+
+function startNonScoringWhistleSequence(headline, detail) {
+  if (playScored || postPlayMode !== 'NONE') return;
+  postPlayMode = 'NON_SCORING_SETTLED';
+  postPlayTimer = TUNING.COMMISH_NONSCORE_CALL_SEC;
+  const nextDefTeamName = GDFFL_TEAMS[defTeamIdx].name;
+  commishFieldCallText =
+    currentQuarter >= MAX_QUARTERS
+      ? '*blows whistle* "End of Game"'
+      : `*blows whistle* "End of Quarter, ${nextDefTeamName} gets the ball"`;
+  pendingGdtvUpdate = { headline, detail };
+  document.getElementById('hudPhase').textContent = 'WHISTLE';
+  document.getElementById('subHudBar').classList.remove('pip-active');
+  StadiumAudio.playWhistle();
+}
+
 function showGdtvPostPlayCard(headline, detail) {
   gamePhase = 'PLAY_OVER';
+  postPlayMode = 'NONE';
   simTimeScale = 1.0;
   engine.timing.timeScale = 1.0;
 
-  // Render Grizz Hacksaw 16-bit portrait in the GDtv post-play card
   const grizzCardCanvas = document.getElementById('resultGrizzCanvas');
   if (grizzCardCanvas) {
     const gc = grizzCardCanvas.getContext('2d');
@@ -6527,8 +6399,6 @@ function showGdtvPostPlayCard(headline, detail) {
   const btnPlayAgain = document.getElementById('btnPlayAgain');
   if (currentQuarter >= MAX_QUARTERS) {
     matchComplete = true;
-    // Smoothly fade out the active soundtrack at the end of the 4-possession game
-    UrsusAudioEngine.fadeOut(1.2);
     const offName = GDFFL_TEAMS[offTeamIdx].name;
     const defName = GDFFL_TEAMS[defTeamIdx].name;
     let finalSummary = '';
@@ -6542,7 +6412,7 @@ function showGdtvPostPlayCard(headline, detail) {
     document.getElementById('hudPhase').textContent = 'FINAL';
     document.getElementById('resultHeadline').textContent = `${headline} • ${finalSummary}`;
     document.getElementById('resultDetail').textContent = `Grizz Hacksaw: "${detail}"`;
-    btnPlayAgain.textContent = 'NEW MATCH [TAP]';
+    btnPlayAgain.textContent = 'POST-GAME PRESENTATION [TAP]';
   } else {
     matchComplete = false;
     document.getElementById('hudPhase').textContent = `END POSS ${currentQuarter}`;
@@ -6555,67 +6425,14 @@ function showGdtvPostPlayCard(headline, detail) {
   updateScorebugUI();
 }
 
-function acknowledgeCommishScoringCall() {
-  if (gamePhase !== 'COMMISH_CALL') return;
-  StadiumAudio.playTapBlip(1);
-  document.getElementById('commishScoreOverlay').classList.remove('show');
-  if (pendingGdtvUpdate) {
-    const { headline, detail } = pendingGdtvUpdate;
-    pendingGdtvUpdate = null;
-    showGdtvPostPlayCard(headline, detail);
-  }
-}
-
-function declarePlayResult(headline, detail, scoringCall = null) {
-  if (gamePhase === 'PLAY_OVER' || gamePhase === 'COMMISH_CALL') return;
-  simTimeScale = 1.0;
-  engine.timing.timeScale = 1.0;
-  StadiumAudio.playWhistle();
-  updateScorebugUI();
-
-  // On all scoring plays, display the Commish official scoring signal popup first
-  if (scoringCall) {
-    gamePhase = 'COMMISH_CALL';
-    pendingGdtvUpdate = { headline, detail };
-    document.getElementById('hudPhase').textContent = 'OFFICIAL CALL';
-
-    const commishCanvas = document.getElementById('commishScoreCanvas');
-    if (commishCanvas) {
-      const cc = commishCanvas.getContext('2d');
-      cc.imageSmoothingEnabled = false;
-      cc.clearRect(0, 0, commishCanvas.width, commishCanvas.height);
-      drawCommentatorPortrait(cc, 0, 0, commishCanvas.width, 'COMMISH', performance.now() * 0.001);
-    }
-
-    document.getElementById('commishSignalText').textContent = scoringCall.signal;
-    document.getElementById('commishTeamText').textContent = scoringCall.teamLine;
-    document.getElementById('commishScoreOverlay').classList.add('show');
-    return;
-  }
-
-  showGdtvPostPlayCard(headline, detail);
-}
-
 function advanceAfterPlay() {
   if (matchComplete || currentQuarter >= MAX_QUARTERS) {
-    currentQuarter = 1;
-    matchComplete = false;
-    scores = { off: 0, def: 0 };
-    offTeamIdx = teamAIdx;
-    defTeamIdx = teamBIdx;
-    humanSide = 'OFF';
-    syncSnesMatchupMenuUI();
     document.getElementById('resultOverlay').classList.remove('show');
-    document.getElementById('setupModal').classList.add('open');
-    gamePhase = 'SETUP';
-    updateScorebugUI();
-    // Restart "Ursus Funk Pop" from Bar 1 using the exact same title-track starter as initial load-in
-    startTitleThemeFromBeginning();
+    startEndGameCutscene();
     return;
   }
 
   currentQuarter += 1;
-  // Trigger "Gridiron Jock Jam" pump-up anthem automatically if entering the 4th/Final Possession!
   if (currentQuarter === MAX_QUARTERS && UrsusAudioEngine.getStatus().trackId !== 'stadiumAnthem') {
     UrsusAudioEngine.playTrack('stadiumAnthem', {
       volMode: 'BACKGROUND',
@@ -6627,6 +6444,149 @@ function advanceAfterPlay() {
 }
 
 // ============================================================================
+// END-OF-GAME TWO-ACT CUTSCENE:
+//   Act 1: Winning Team Player & Mascot Celebrating at Midfield
+//   Act 2: Cut Back to GDtv Press Box Desk with Grizz Hacksaw Final Score Update
+// ============================================================================
+function startEndGameCutscene() {
+  gamePhase = 'END_GAME_CUTSCENE';
+  endGameStage = 1;
+  endGameStageElapsed = 0;
+  endGameLastTypeChars = 0;
+
+  document.getElementById('bottomMeterDock').classList.add('hidden');
+  document.getElementById('subHudBar').classList.remove('pip-active');
+  document.getElementById('topHudWrapper').classList.add('hud-hidden');
+
+  const offT = GDFFL_TEAMS[offTeamIdx];
+  const defT = GDFFL_TEAMS[defTeamIdx];
+  const isTie = scores.off === scores.def;
+  const offWon = scores.off > scores.def;
+
+  endGameWinnerInfo = {
+    isTie,
+    winSide: isTie ? 'TIE' : (offWon ? 'OFF' : 'DEF'),
+    winTeam: isTie ? offT : (offWon ? offT : defT),
+    loseTeam: isTie ? defT : (offWon ? defT : offT),
+    winScore: isTie ? scores.off : (offWon ? scores.off : scores.def),
+    loseScore: isTie ? scores.def : (offWon ? scores.def : scores.off),
+    offT,
+    defT,
+    offScore: scores.off,
+    defScore: scores.def
+  };
+
+  // Position winning player (or both players if tied) upright and celebrating at midfield (x = 1280)
+  if (offRig && defRig) {
+    offRig.ragdolled = false;
+    defRig.ragdolled = false;
+    if (isTie) {
+      poseUprightAthlete(offRig, 1280 - 24, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
+      poseUprightAthlete(defRig, 1280 + 24, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
+    } else if (offWon) {
+      poseUprightAthlete(offRig, 1280 - 18, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
+      poseUprightAthlete(defRig, TUNING.RIGHT_ENDZONE_END_X + 120, TUNING.GROUND_Y, 0, 0, 0.016);
+    } else {
+      poseUprightAthlete(defRig, 1280 + 18, TUNING.GROUND_Y, 0, 0, 0.016, 'CELEBRATE');
+      poseUprightAthlete(offRig, TUNING.LEFT_ENDZONE_X - 120, TUNING.GROUND_Y, 0, 0, 0.016);
+    }
+  }
+
+  // Spawn celebratory confetti burst over midfield
+  for (let i = 0; i < 48; i++) {
+    particles.push({
+      x: 1280 + (Math.random() - 0.5) * 140,
+      y: TUNING.GROUND_Y - 70 - Math.random() * 60,
+      vx: (Math.random() - 0.5) * 5.2,
+      vy: -2.0 - Math.random() * 4.5,
+      sz: 3 + (i % 3),
+      col: i % 3 === 0 ? '#ffd166' : (i % 3 === 1 ? '#7be8ff' : '#ff6b6b'),
+      life: 90 + Math.random() * 60
+    });
+  }
+
+  StadiumAudio.playCrowdCheerFanfare();
+  if (!UrsusAudioEngine.isPlaying()) {
+    UrsusAudioEngine.playTrack('stadiumAnthem', {
+      volMode: 'BACKGROUND',
+      sharedCtx: StadiumAudio.getAudioContext()
+    });
+  }
+}
+
+function advanceEndGameCutsceneByInput() {
+  if (gamePhase !== 'END_GAME_CUTSCENE') return;
+  StadiumAudio.ensureStarted();
+
+  if (endGameStage === 1) {
+    StadiumAudio.playTapBlip(1);
+    StadiumAudio.playBroadcastOrchestraHitSounder();
+    endGameStage = 2;
+    endGameStageElapsed = 0;
+    endGameLastTypeChars = 0;
+  } else if (endGameStage === 2) {
+    StadiumAudio.playTapBlip(2);
+    finishEndGameCutsceneToMenu();
+  }
+}
+
+function finishEndGameCutsceneToMenu() {
+  currentQuarter = 1;
+  matchComplete = false;
+  scores = { off: 0, def: 0 };
+  offTeamIdx = teamAIdx;
+  defTeamIdx = teamBIdx;
+  humanSide = 'OFF';
+  syncSnesMatchupMenuUI();
+  updateScorebugUI();
+
+  document.getElementById('topHudWrapper').classList.remove('hud-hidden');
+  document.getElementById('resultOverlay').classList.remove('show');
+  document.getElementById('setupModal').classList.add('open');
+  gamePhase = 'SETUP';
+  startTitleThemeFromBeginning();
+}
+
+function updateEndGameCutscene(dt, nowSec) {
+  endGameStageElapsed += dt;
+
+  if (endGameStage === 1 && endGameWinnerInfo) {
+    // Keep winning player & mascot celebrating at midfield with continuous confetti
+    const hop = Math.abs(Math.sin(nowSec * 7.5)) * 6;
+    if (endGameWinnerInfo.isTie) {
+      poseUprightAthlete(offRig, 1280 - 24, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
+      poseUprightAthlete(defRig, 1280 + 24, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
+    } else if (endGameWinnerInfo.winSide === 'OFF') {
+      poseUprightAthlete(offRig, 1280 - 18, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
+    } else {
+      poseUprightAthlete(defRig, 1280 + 18, TUNING.GROUND_Y - hop, 0, 0, dt, 'CELEBRATE');
+    }
+
+    if (Math.random() < 0.35) {
+      const wt = endGameWinnerInfo.winTeam;
+      particles.push({
+        x: 1280 + (Math.random() - 0.5) * 180,
+        y: TUNING.GROUND_Y - 110,
+        vx: (Math.random() - 0.5) * 2.6,
+        vy: -1.2 - Math.random() * 2.2,
+        sz: 3,
+        col: Math.random() < 0.5 ? wt.primary : (wt.secondary || '#ffd166'),
+        life: 65
+      });
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.vy += 0.14;
+    pt.life -= 1;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+}
+
+// ============================================================================
 // 90S TV BROADCAST INTRO CUTSCENE UPDATE & 16-BIT PIXEL ART RENDERERS
 // ============================================================================
 function updateIntroCutscene(dt) {
@@ -6634,7 +6594,6 @@ function updateIntroCutscene(dt) {
   const curtain = document.getElementById('fadeCurtain');
 
   if (introStage === 0) {
-    // Fade from black into Press Box Desk
     if (introStageElapsed >= 0.65) {
       curtain.classList.remove('fade-solid');
       introStage = 1;
@@ -6649,7 +6608,6 @@ function updateIntroCutscene(dt) {
   }
 
   if (introStage === 1 || introStage === 2) {
-    // Press Box Commentary Desk — waiting for user tap to advance
     if (offRig && defRig) {
       poseUprightAthlete(offRig, TUNING.LEFT_ENDZONE_X - 40, TUNING.GROUND_Y, 0, 0, dt);
       poseUprightAthlete(defRig, TUNING.RIGHT_ENDZONE_END_X + 40, TUNING.GROUND_Y, 0, 0, dt);
@@ -6658,7 +6616,6 @@ function updateIntroCutscene(dt) {
   }
 
   if (introStage === 3) {
-    // Timed "O Canada"-inspired Anthem on Center-Field Soapbox (No Text Box)
     if (!introAnthemPlayed) {
       introAnthemPlayed = true;
       StadiumAudio.playNationalAnthem();
@@ -6671,8 +6628,6 @@ function updateIntroCutscene(dt) {
   }
 
   if (introStage === 4) {
-    // Baritone Maestro steps off soapbox & walks back to sideline bench,
-    // timed simultaneously with Commish walking up from midfield bench AND both players entering from endzones!
     const walkT = Math.min(1, introStageElapsed / MAESTRO_EXIT_DURATION_SEC);
     const easeWalk = 1 - Math.pow(1 - walkT, 2);
 
@@ -6699,7 +6654,6 @@ function updateIntroCutscene(dt) {
   }
 
   if (introStage === 5 || introStage === 6) {
-    // Midfield zoomed framing: Commish & Captains handshaking while tap-cleared rules display
     if (offRig && defRig) {
       poseUprightAthlete(offRig, 1280 - 34, TUNING.GROUND_Y, 0, 0, dt, 1);
       poseUprightAthlete(defRig, 1280 + 34, TUNING.GROUND_Y, 0, 0, dt, 1);
@@ -6708,7 +6662,6 @@ function updateIntroCutscene(dt) {
   }
 
   if (introStage === 7) {
-    // Split-screen goal-line ready shot — cleared by user tap
     if (!introWhistlePlayed) {
       introWhistlePlayed = true;
       StadiumAudio.playWhistle();
@@ -6720,11 +6673,9 @@ function updateIntroCutscene(dt) {
   }
 }
 
-// 16-Bit Pixel-Art Baritone Maestro on Soapbox Platform (plus walking exit off platform)
 function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exitProgress = 0) {
   const s = Math.max(1, 1.35 * z);
 
-  // Soapbox stays at center field during singing & steps off, fading/clearing once Maestro reaches sideline
   if (exitProgress < 0.75) {
     px(g, midX - 22 * s, groundY - 12 * s, 44 * s, 12 * s, '#090d16');
     px(g, midX - 20 * s, groundY - 10 * s, 40 * s, 9 * s, '#9c6644');
@@ -6733,7 +6684,6 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
     px(g, midX + 12 * s, groundY - 8 * s, 2 * s, 7 * s, '#7f4f24');
   }
 
-  // Calculate Maestro position: on top of soapbox while singing, stepping down & walking toward sideline bench
   const stepDownFrac = Math.min(1, exitProgress / 0.18);
   const walkBackFrac = Math.max(0, (exitProgress - 0.18) / 0.82);
   const bx = midX + walkBackFrac * 240 * z;
@@ -6742,24 +6692,20 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
   const topBoxY = groundY - (12 * (1 - stepDownFrac)) * s - walkBob;
   const chestSwell = isSinging ? Math.abs(Math.sin(nowSec * 6.5)) * 1.5 * s : 0;
 
-  // Tuxedo Trousers & Patent Shoes
   px(g, bx - 7 * s + stride * 4 * s, topBoxY - 14 * s, 6 * s, 14 * s, '#090d16');
   px(g, bx + 1 * s - stride * 4 * s, topBoxY - 14 * s, 6 * s, 14 * s, '#090d16');
   px(g, bx - 9 * s + stride * 4 * s, topBoxY - 3 * s, 7 * s, 3 * s, '#ffffff');
   px(g, bx + 2 * s - stride * 4 * s, topBoxY - 3 * s, 7 * s, 3 * s, '#ffffff');
 
-  // Broad Baritone Tuxedo Torso & White Shirt/Bowtie
   px(g, bx - 11 * s - chestSwell * 0.5, topBoxY - 32 * s, 22 * s + chestSwell, 19 * s, '#090d16');
   px(g, bx - 10 * s - chestSwell * 0.5, topBoxY - 31 * s, 20 * s + chestSwell, 17 * s, '#1c2536');
   px(g, bx - 4 * s, topBoxY - 30 * s, 8 * s, 13 * s, '#ffffff');
-  px(g, bx - 3 * s, topBoxY - 29 * s, 6 * s, 2 * s, '#c92a2a'); // Red bowtie
+  px(g, bx - 3 * s, topBoxY - 29 * s, 6 * s, 2 * s, '#c92a2a');
 
-  // Dramatic Opera Arms while singing, relaxed swing while walking back to sideline
   const armRaise = isSinging ? Math.sin(nowSec * 4.2) * 3 * s : stride * 3 * s;
   px(g, bx - 15 * s, topBoxY - 29 * s - armRaise, 4 * s, 12 * s, '#1c2536');
   px(g, bx + 11 * s, topBoxY - 29 * s + armRaise, 4 * s, 12 * s, '#1c2536');
 
-  // Baritone Head, Pompadour Hair & Singing Mouth
   const hy = topBoxY - 42 * s;
   px(g, bx - 8 * s, hy - 7 * s, 16 * s, 15 * s, '#090d16');
   px(g, bx - 7 * s, hy - 6 * s, 14 * s, 13 * s, '#f1c27d');
@@ -6769,7 +6715,6 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
   const mouthOpen = isSinging ? (Math.sin(nowSec * 9.0) > -0.2 ? 4 * s : 2 * s) : 1.5 * s;
   px(g, bx - 3 * s, hy + 2 * s, 6 * s, mouthOpen, '#660708');
 
-  // Vintage Chrome Stand Microphone (remains on soapbox while singing)
   if (exitProgress < 0.75) {
     const micX = midX + 16 * s;
     const standBaseY = groundY - 12 * s;
@@ -6778,7 +6723,6 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
     px(g, micX - 3 * s, standBaseY - 41 * s, 6 * s, 6 * s, '#ffd166');
   }
 
-  // Floating 16-Bit Musical Notes & Maple Leaf Sparkles during "O Canada"-inspired Anthem
   if (isSinging) {
     for (let i = 0; i < 4; i++) {
       const phase = (nowSec * 1.1 + i * 0.45) % 1.0;
@@ -6792,35 +6736,47 @@ function drawBaritoneMaestroSoapbox(g, midX, groundY, z, nowSec, isSinging, exit
   }
 }
 
-// 16-Bit "Commish" Walking Up from Midfield Bench (Ref outfit, titled COMMISH)
-function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking) {
+// 16-Bit "Commish" (Supports normal stance, walking, talking, and classic raised-arms TD/FG signal)
+function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking, armSignalMode = 'NORMAL') {
   const s = Math.max(1, 1.32 * z);
   const stride = isWalking ? Math.sin(nowSec * 8.0) : 0;
   const bob = isWalking ? Math.abs(Math.cos(nowSec * 8.0)) * 2 * s : 0;
   const ry = groundY - bob;
 
-  // Shadow
   px(g, refX - 9 * s, groundY - 2 * s, 18 * s, 4 * s, 'rgba(0,0,0,0.45)');
 
-  // Black Trousers & White Stripe
   px(g, refX - 6 * s + stride * 4 * s, ry - 14 * s, 5 * s, 14 * s, '#090d16');
   px(g, refX + 1 * s - stride * 4 * s, ry - 14 * s, 5 * s, 14 * s, '#090d16');
   px(g, refX - 4 * s + stride * 4 * s, ry - 13 * s, 1 * s, 12 * s, '#ffffff');
   px(g, refX + 3 * s - stride * 4 * s, ry - 13 * s, 1 * s, 12 * s, '#ffffff');
 
-  // Black & White Striped Shirt
   px(g, refX - 10 * s, ry - 32 * s, 20 * s, 19 * s, '#090d16');
   px(g, refX - 9 * s, ry - 31 * s, 18 * s, 17 * s, '#ffffff');
   for (let sx = -7; sx <= 7; sx += 4) {
     px(g, refX + sx * s, ry - 31 * s, 2 * s, 17 * s, '#090d16');
   }
 
-  // Arms (Gesturing rules when speaking)
-  const gesture = isTalking ? Math.sin(nowSec * 8) * 3 * s : 0;
-  px(g, refX - 13 * s, ry - 29 * s - gesture, 3 * s, 11 * s, '#ffffff');
-  px(g, refX + 10 * s, ry - 29 * s + gesture, 3 * s, 11 * s, '#ffffff');
+  // Arms: Classic Touchdown / Field Goal both-arms raised straight overhead signal
+  if (armSignalMode === 'TD_SIGNAL') {
+    const pulseLift = Math.sin(nowSec * 12) * 1.2 * s;
+    // Left arm straight up
+    px(g, refX - 14 * s, ry - 48 * s + pulseLift, 4 * s, 18 * s, '#090d16');
+    px(g, refX - 13 * s, ry - 47 * s + pulseLift, 3 * s, 16 * s, '#ffffff');
+    px(g, refX - 13 * s, ry - 44 * s + pulseLift, 3 * s, 2 * s, '#090d16');
+    px(g, refX - 13 * s, ry - 38 * s + pulseLift, 3 * s, 2 * s, '#090d16');
+    px(g, refX - 13 * s, ry - 51 * s + pulseLift, 3 * s, 4 * s, '#e0ac69');
+    // Right arm straight up
+    px(g, refX + 10 * s, ry - 48 * s + pulseLift, 4 * s, 18 * s, '#090d16');
+    px(g, refX + 10 * s, ry - 47 * s + pulseLift, 3 * s, 16 * s, '#ffffff');
+    px(g, refX + 10 * s, ry - 44 * s + pulseLift, 3 * s, 2 * s, '#090d16');
+    px(g, refX + 10 * s, ry - 38 * s + pulseLift, 3 * s, 2 * s, '#090d16');
+    px(g, refX + 10 * s, ry - 51 * s + pulseLift, 3 * s, 4 * s, '#e0ac69');
+  } else {
+    const gesture = isTalking ? Math.sin(nowSec * 8) * 3 * s : 0;
+    px(g, refX - 13 * s, ry - 29 * s - gesture, 3 * s, 11 * s, '#ffffff');
+    px(g, refX + 10 * s, ry - 29 * s + gesture, 3 * s, 11 * s, '#ffffff');
+  }
 
-  // Head, Authoritative Mustache & White Cap
   const hy = ry - 41 * s;
   px(g, refX - 7 * s, hy - 6 * s, 14 * s, 13 * s, '#090d16');
   px(g, refX - 6 * s, hy - 5 * s, 12 * s, 11 * s, '#e0ac69');
@@ -6831,21 +6787,17 @@ function drawCommishMidfield(g, refX, groundY, z, nowSec, isWalking, isTalking) 
   px(g, refX - 9 * s, hy - 6 * s, 18 * s, 2 * s, '#090d16');
 }
 
-// 16-Bit GDtv Press Box Colour Commentary Desk Interior (Grizz Hacksaw facing viewers)
 function drawPressBoxDeskScene(g, w, h, nowSec) {
-  // Dim/atmospheric tint over the live stadium seen through the Press Box panoramic window
   g.fillStyle = 'rgba(6, 12, 24, 0.42)';
   g.fillRect(0, 0, w, h);
 
   const deskTopY = Math.floor(h * 0.56);
 
-  // Press Box Ceiling Header & Window Frame Mullions
   px(g, 0, 0, w, 34, '#090f1d');
   px(g, 0, 32, w, 3, '#4e80b8');
   px(g, 0, 34, 14, deskTopY - 34, '#0d1729');
   px(g, w - 14, 34, 14, deskTopY - 34, '#0d1729');
 
-  // Subtle reflection glare lines on press box glass
   g.save();
   g.strokeStyle = 'rgba(123, 232, 255, 0.12)';
   g.lineWidth = 3;
@@ -6857,54 +6809,44 @@ function drawPressBoxDeskScene(g, w, h, nowSec) {
   g.stroke();
   g.restore();
 
-  // Grizz Hacksaw Sitting Behind the Desk Facing the Viewers at Home
   const gx = Math.floor(w * 0.5);
   const gy = deskTopY + 4;
   const s = Math.max(2, Math.min(4, Math.floor(Math.min(w, h) / 115)));
   const talkBob = Math.sin(nowSec * 14) > 0 ? 1 : 0;
 
-  // Broadcast Chair High Back
   px(g, gx - 16 * s, gy - 32 * s, 32 * s, 32 * s, '#090d16');
   px(g, gx - 14 * s, gy - 30 * s, 28 * s, 30 * s, '#1e293b');
   px(g, gx - 14 * s, gy - 30 * s, 28 * s, 3 * s, '#ffd166');
 
-  // Grizz Broad Shoulders, GDtv Crimson Blazer, White Shirt & Gold Tie
   px(g, gx - 19 * s, gy - 16 * s, 38 * s, 18 * s, '#090d16');
   px(g, gx - 18 * s, gy - 15 * s, 36 * s, 17 * s, '#c92a2a');
   px(g, gx - 6 * s, gy - 15 * s, 12 * s, 17 * s, '#ffffff');
   px(g, gx - 2 * s, gy - 13 * s, 4 * s, 14 * s, '#ffd166');
 
-  // Grizz Head, Silver-Fox Hair, Broadcast Headset & Aviator Shades
   const hy = gy - 28 * s;
   px(g, gx - 10 * s, hy - 2 * s, 20 * s, 15 * s, '#090d16');
   px(g, gx - 9 * s, hy - 1 * s, 18 * s, 13 * s, '#f1c27d');
-  px(g, gx - 10 * s, hy - 5 * s, 20 * s, 5 * s, '#6c757d'); // Hair
-  // Headset + Boom Mic
+  px(g, gx - 10 * s, hy - 5 * s, 20 * s, 5 * s, '#6c757d');
   px(g, gx - 12 * s, hy, 3 * s, 8 * s, '#ffd166');
   px(g, gx + 9 * s, hy, 3 * s, 8 * s, '#ffd166');
   px(g, gx + 3 * s, hy + 8 * s, 8 * s, 2 * s, '#adb5bd');
-  // Aviator Sunglasses
   px(g, gx - 7 * s, hy + 2 * s, 6 * s, 4 * s, '#090d16');
   px(g, gx + 1 * s, hy + 2 * s, 6 * s, 4 * s, '#090d16');
   px(g, gx - 6 * s, hy + 2 * s, 3 * s, 1.5 * s, '#7be8ff');
   px(g, gx + 2 * s, hy + 2 * s, 3 * s, 1.5 * s, '#7be8ff');
-  // Mustache & Animated Mouth
   px(g, gx - 5 * s, hy + 7 * s, 10 * s, 2 * s, '#343a40');
   px(g, gx - 3 * s, hy + 9 * s, 6 * s, (1.5 + talkBob) * s, '#660708');
 
-  // Foreground GDtv Broadcast Desk
   px(g, 0, deskTopY, w, h - deskTopY, '#080e1a');
   px(g, 0, deskTopY, w, 6, '#7be8ff');
   px(g, 0, deskTopY + 6, w, 4, '#ffd166');
   px(g, 0, deskTopY + 10, w, 26, '#14213d');
 
-  // Desk Microphones & Stat Tablet
   px(g, gx - 24 * s, deskTopY - 8 * s, 3 * s, 9 * s, '#adb5bd');
   px(g, gx - 25 * s, deskTopY - 11 * s, 5 * s, 4 * s, '#ffd166');
   px(g, gx + 21 * s, deskTopY - 8 * s, 3 * s, 9 * s, '#adb5bd');
   px(g, gx + 20 * s, deskTopY - 11 * s, 5 * s, 4 * s, '#ffd166');
 
-  // Center Desk Front Emblem: GDFFL Crest Logo + GDtv Badge
   const crestCanvas = GDFFLCrestEngine.getOffscreenCrestCanvas();
   const logoH = Math.min(48, Math.floor((h - deskTopY) * 0.42));
   const logoW = Math.floor(logoH * (384 / 368));
@@ -6931,7 +6873,6 @@ function drawPressBoxDeskScene(g, w, h, nowSec) {
   g.fillText('GDtv', badgeX + 33, badgeY + 15);
 }
 
-// 16-Bit Portrait Drawer for Broadcast Chyrons (Grizz Hacksaw & Commish)
 function drawCommentatorPortrait(g, x, y, size, speakerType, nowSec) {
   const s = Math.max(2, Math.floor(size / 24));
   px(g, x, y, size, size, '#0b192e');
@@ -6971,7 +6912,6 @@ function drawCommentatorPortrait(g, x, y, size, speakerType, nowSec) {
   }
 }
 
-// Wrap pixel text cleanly inside the 90s GDtv Broadcast Lower-Third Chyron
 function drawWrappedBroadcastText(g, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
@@ -6990,7 +6930,6 @@ function drawWrappedBroadcastText(g, text, x, y, maxWidth, lineHeight) {
   g.fillText(line.trim(), x, curY);
 }
 
-// Goal-Line Split-Screen Swipe with Close-Up Players Ready for Kickoff
 function drawDramaticSplitScreenSwipe(g, w, h, actProgress, nowSec) {
   const swipeEase = Math.min(1, actProgress / 0.35);
   const easeOut = 1 - Math.pow(1 - swipeEase, 3);
@@ -7001,7 +6940,6 @@ function drawDramaticSplitScreenSwipe(g, w, h, actProgress, nowSec) {
   const leftOffset = Math.floor((1 - easeOut) * -halfW);
   const rightOffset = Math.floor((1 - easeOut) * halfW);
 
-  // Left Half: Home Offense Close-Up on Goal Line
   g.save();
   g.beginPath();
   g.rect(leftOffset, 0, halfW, h);
@@ -7027,7 +6965,6 @@ function drawDramaticSplitScreenSwipe(g, w, h, actProgress, nowSec) {
   px(g, lx - 2 * sc, ly - 5 * sc, 5 * sc, 3 * sc, '#ffffff');
   g.restore();
 
-  // Right Half: Away Defense Close-Up on Goal Line
   g.save();
   g.beginPath();
   g.rect(halfW + rightOffset, 0, halfW, h);
@@ -7067,7 +7004,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   const offT = GDFFL_TEAMS[offTeamIdx];
   const defT = GDFFL_TEAMS[defTeamIdx];
 
-  // Top-Left 90s "GDtv SPORTS LIVE" Bug
   px(g, 10, 10, 128, 22, '#090d16');
   px(g, 11, 11, 126, 20, '#14213d');
   px(g, 11, 11, 44, 20, '#c92a2a');
@@ -7078,7 +7014,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   g.fillStyle = '#ffd166';
   g.fillText('SPORTS LIVE', 60, 24);
 
-  // Stage 3 & Stage 4: Timed Anthem & Maestro Exit (No text box)
   if (introStage === 3 || introStage === 4) {
     return;
   }
@@ -7110,7 +7045,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
     fullQuote = `Helmets are on and teams are lined up!`;
   }
 
-  // Typewriter reveal for broadcast caption
   const charsToShow = Math.min(fullQuote.length, Math.floor(introStageElapsed * 42) + 8);
   if (charsToShow > introLastTypeChars && (charsToShow % 3 === 0)) {
     StadiumAudio.playTypewriterTick();
@@ -7118,7 +7052,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   introLastTypeChars = charsToShow;
   const visibleQuote = fullQuote.slice(0, charsToShow);
 
-  // Classic 90s Broadcast Lower-Third Chyron Box (Cleared by User Input)
   const boxW = Math.min(w - 16, 540);
   const boxH = 74;
   const boxX = Math.floor((w - boxW) * 0.5);
@@ -7133,7 +7066,6 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   drawCommentatorPortrait(g, boxX + 7, boxY + 8, portSz, speaker, nowSec);
   const textStartX = boxX + portSz + 15;
 
-  // Speaker Nameplate Bar
   const nameBarW = boxW - (textStartX - boxX) - 8;
   px(g, textStartX, boxY + 7, nameBarW, 14, speaker === 'COMMISH' ? '#1b4332' : '#9b1c1c');
   g.fillStyle = '#ffd166';
@@ -7141,18 +7073,155 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   g.textAlign = 'left';
   g.fillText(speakerTitle, textStartX + 5, boxY + 17);
 
-  // Broadcast Dialogue Text
   g.fillStyle = '#ffffff';
   g.font = 'bold 10px "Courier New", monospace';
   drawWrappedBroadcastText(g, visibleQuote, textStartX + 2, boxY + 31, nameBarW - 4, 12);
 
-  // Blinking "*Tap for next" prompt in the bottom-right corner of the text box
   if (Math.sin(nowSec * 6.5) > -0.35) {
     g.fillStyle = '#ffd166';
     g.font = 'bold 8px "Courier New", monospace';
     g.textAlign = 'right';
     g.fillText('*Tap for next', boxX + boxW - 10, boxY + boxH - 6);
   }
+}
+
+// ============================================================================
+// END-OF-GAME CUTSCENE OVERLAYS (MIDFIELD CHAMPION BANNER & PRESS BOX FINAL)
+// ============================================================================
+function drawEndGameCutsceneOverlay(g, w, h, nowSec) {
+  if (!endGameWinnerInfo) return;
+
+  px(g, 10, 10, 134, 22, '#090d16');
+  px(g, 11, 11, 132, 20, '#14213d');
+  px(g, 11, 11, 44, 20, '#c92a2a');
+  g.fillStyle = '#ffffff';
+  g.font = 'bold 9px "Courier New", monospace';
+  g.textAlign = 'left';
+  g.fillText('GDtv', 18, 24);
+  g.fillStyle = '#ffd166';
+  g.fillText('FINAL WRAP', 60, 24);
+
+  if (endGameStage === 1) {
+    // Act 1: Midfield Champion & Mascot Celebration Banner
+    const winT = endGameWinnerInfo.winTeam;
+    const bannerW = Math.min(w - 20, 480);
+    const bannerH = 56;
+    const bannerX = Math.floor((w - bannerW) * 0.5);
+    const bannerY = h - bannerH - 14;
+
+    px(g, bannerX - 2, bannerY - 2, bannerW + 4, bannerH + 4, '#090d16');
+    px(g, bannerX, bannerY, bannerW, bannerH, 'rgba(10, 17, 30, 0.94)');
+    px(g, bannerX, bannerY, bannerW, 3, '#ffd166');
+    px(g, bannerX, bannerY + bannerH - 2, bannerW, 2, winT.secondary || '#7be8ff');
+
+    g.textAlign = 'center';
+    g.fillStyle = '#ffd166';
+    g.font = 'bold 12px "Courier New", monospace';
+    const titleStr = endGameWinnerInfo.isTie
+      ? `GDFFL CO-CHAMPIONS • TIE GAME ${endGameWinnerInfo.offScore}-${endGameWinnerInfo.defScore}!`
+      : `GDFFL CHAMPIONS: ${winT.name.toUpperCase()}!`;
+    g.fillText(titleStr, w * 0.5, bannerY + 22);
+
+    g.fillStyle = '#ffffff';
+    g.font = 'bold 10px "Courier New", monospace';
+    const subStr = endGameWinnerInfo.isTie
+      ? `${endGameWinnerInfo.offT.name} & ${endGameWinnerInfo.defT.name} celebrate at midfield!`
+      : `Final Score: ${winT.name} ${endGameWinnerInfo.winScore} - ${endGameWinnerInfo.loseTeam.name} ${endGameWinnerInfo.loseScore}`;
+    g.fillText(subStr, w * 0.5, bannerY + 38);
+
+    if (Math.sin(nowSec * 6.5) > -0.35) {
+      g.fillStyle = '#5ce6b8';
+      g.font = 'bold 8px "Courier New", monospace';
+      g.fillText('*Tap for GDtv Press Box Final Score', w * 0.5, bannerY + 51);
+    }
+    return;
+  }
+
+  if (endGameStage === 2) {
+    // Act 2: Back in the GDtv Press Box with Grizz Hacksaw's Final Score Update
+    const info = endGameWinnerInfo;
+    const fullQuote = info.isTie
+      ? `What a battle at GrizDen Stadium! ${info.offT.name} and ${info.defT.name} finish deadlocked at ${info.offScore}-${info.defScore}! Thanks for watching GDFFL on GDtv!`
+      : `That's the final horn! ${info.winTeam.name} takes the victory over ${info.loseTeam.name} by a final score of ${info.winScore} to ${info.loseScore}! What a show on GDtv!`;
+
+    const charsToShow = Math.min(fullQuote.length, Math.floor(endGameStageElapsed * 44) + 10);
+    if (charsToShow > endGameLastTypeChars && (charsToShow % 3 === 0)) {
+      StadiumAudio.playTypewriterTick();
+    }
+    endGameLastTypeChars = charsToShow;
+    const visibleQuote = fullQuote.slice(0, charsToShow);
+
+    const boxW = Math.min(w - 16, 540);
+    const boxH = 78;
+    const boxX = Math.floor((w - boxW) * 0.5);
+    const boxY = h - boxH - 10;
+
+    px(g, boxX - 2, boxY - 2, boxW + 4, boxH + 4, '#090d16');
+    px(g, boxX, boxY, boxW, boxH, 'rgba(10, 17, 30, 0.96)');
+    px(g, boxX, boxY, boxW, 3, '#ffd166');
+    px(g, boxX, boxY + boxH - 2, boxW, 2, '#7be8ff');
+
+    const portSz = 58;
+    drawCommentatorPortrait(g, boxX + 7, boxY + 9, portSz, 'GRIZZ', nowSec);
+    const textStartX = boxX + portSz + 15;
+    const nameBarW = boxW - (textStartX - boxX) - 8;
+
+    px(g, textStartX, boxY + 7, nameBarW, 14, '#9b1c1c');
+    g.fillStyle = '#ffd166';
+    g.font = 'bold 9px "Courier New", monospace';
+    g.textAlign = 'left';
+    g.fillText('GRIZZ HACKSAW • FINAL SCORE UPDATE', textStartX + 5, boxY + 17);
+
+    g.fillStyle = '#ffffff';
+    g.font = 'bold 10px "Courier New", monospace';
+    drawWrappedBroadcastText(g, visibleQuote, textStartX + 2, boxY + 31, nameBarW - 4, 12);
+
+    if (Math.sin(nowSec * 6.5) > -0.35) {
+      g.fillStyle = '#ffd166';
+      g.font = 'bold 8px "Courier New", monospace';
+      g.textAlign = 'right';
+      g.fillText('*Tap to return to Team Select', boxX + boxW - 10, boxY + boxH - 6);
+    }
+  }
+}
+
+// ============================================================================
+// TEXT-ONLY IN-GAME COMMISH SIGNAL / WHISTLE CALLOUT OVERLAY
+// ============================================================================
+function drawInGameCommishTextBanner(g, w, h, nowSec) {
+  if (postPlayMode !== 'SCORING_SIGNAL' && postPlayMode !== 'NON_SCORING_SETTLED') return;
+  if (!commishFieldCallText) return;
+
+  const isScore = postPlayMode === 'SCORING_SIGNAL';
+  const pulse = Math.sin(nowSec * 14) > 0;
+  const topY = Math.min(115, Math.floor(h * 0.22));
+
+  g.save();
+  g.textAlign = 'center';
+  const fontSize = isScore ? Math.max(15, Math.min(24, Math.floor(w * 0.042))) : Math.max(12, Math.min(18, Math.floor(w * 0.032)));
+  g.font = `bold ${fontSize}px "Press Start 2P", "Courier New", monospace`;
+
+  const lines = commishFieldCallText.length > 34
+    ? (() => {
+        const words = commishFieldCallText.split(' ');
+        const mid = Math.ceil(words.length / 2);
+        return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+      })()
+    : [commishFieldCallText];
+
+  lines.forEach((ln, idx) => {
+    const ly = topY + idx * (fontSize + 8);
+    // Crisp 16-bit pixel drop-outline for pure text-only readability over the field
+    g.fillStyle = '#050912';
+    for (let ox = -2; ox <= 2; ox++) {
+      for (let oy = -2; oy <= 2; oy++) {
+        g.fillText(ln, w * 0.5 + ox, ly + oy);
+      }
+    }
+    g.fillStyle = isScore ? (pulse ? '#ffd166' : '#ffffff') : '#7be8ff';
+    g.fillText(ln, w * 0.5, ly);
+  });
+  g.restore();
 }
 
 // ============================================================================
@@ -7166,6 +7235,11 @@ function updateSimulation(dt) {
 
   if (gamePhase === 'INTRO_CUTSCENE') {
     updateIntroCutscene(dt);
+    return;
+  }
+
+  if (gamePhase === 'END_GAME_CUTSCENE') {
+    updateEndGameCutscene(dt, performance.now() * 0.001);
     return;
   }
 
@@ -7244,7 +7318,28 @@ function updateSimulation(dt) {
 
     let targetScale = 1.0;
 
-    if (!encounterResolved) {
+    if (postPlayMode === 'SCORING_SIGNAL') {
+      // Slow to 15% while automatic-timed text-only "Scoring type, +Points" & Commish TD arm signal appear
+      targetScale = 0.15;
+      postPlayTimer -= dt;
+      if (postPlayTimer <= 0) {
+        postPlayMode = 'RUN_TO_BACK';
+        commishFieldCallText = '';
+      }
+    } else if (postPlayMode === 'RUN_TO_BACK') {
+      // Return to 75% speed as the scoring player reaches the back of the end zone
+      targetScale = 0.75;
+    } else if (postPlayMode === 'NON_SCORING_SETTLED') {
+      // Ball & players settled; automatic Commish whistle text-only banner counts down before Grizz's update
+      targetScale = 1.0;
+      postPlayTimer -= dt;
+      if (postPlayTimer <= 0 && pendingGdtvUpdate) {
+        const { headline, detail } = pendingGdtvUpdate;
+        pendingGdtvUpdate = null;
+        showGdtvPostPlayCard(headline, detail);
+        return;
+      }
+    } else if (!encounterResolved) {
       if (sepYards <= TUNING.SLOW_025_YARDS) {
         targetScale = 0.025;
       } else if (sepYards <= TUNING.SLOW_15_YARDS) {
@@ -7286,10 +7381,17 @@ function updateSimulation(dt) {
 
     let nextOffX = offRig.torso.position.x;
     let nextDefX = defRig.torso.position.x;
+    const backEndzoneX = TUNING.RIGHT_ENDZONE_END_X - 24;
 
     if (!offRig.ragdolled) {
-      nextOffX = Math.max(offRig.torso.position.x, offRig.torso.position.x + offRunSpd * simDt);
-      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, simDt);
+      if (postPlayMode === 'RUN_TO_BACK' && offRig.torso.position.x >= backEndzoneX) {
+        nextOffX = backEndzoneX;
+        poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, 0, simDt, 'CELEBRATE');
+      } else {
+        nextOffX = Math.max(offRig.torso.position.x, offRig.torso.position.x + offRunSpd * simDt);
+        if (postPlayMode === 'RUN_TO_BACK' && nextOffX > backEndzoneX) nextOffX = backEndzoneX;
+        poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, simDt);
+      }
     }
 
     if (!defRig.ragdolled) {
@@ -7315,7 +7417,8 @@ function updateSimulation(dt) {
     Engine.update(engine, Math.min(dt * 1000, 16.66));
 
     if (!offRig.ragdolled) {
-      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, offRunSpd, 0);
+      const reachedEnd = postPlayMode === 'RUN_TO_BACK' && nextOffX >= backEndzoneX;
+      poseUprightAthlete(offRig, nextOffX, TUNING.GROUND_Y, 0, reachedEnd ? 0 : offRunSpd, 0, reachedEnd ? 'CELEBRATE' : null);
     }
     if (!defRig.ragdolled) {
       poseUprightAthlete(defRig, nextDefX, TUNING.GROUND_Y, 0.15, defRunSpd, 0);
@@ -7332,49 +7435,39 @@ function updateSimulation(dt) {
       }
     }
 
+    // 1. Touchdown Trigger (Crossing Defense Goal Line)
     if (!playScored && football.heldByOffense && !offRig.ragdolled) {
       if (offRig.torso.position.x >= TUNING.PLAY_FIELD_END_X) {
-        playScored = true;
         scores.off += 7;
-        StadiumAudio.playCrowdCheerFanfare();
-        declarePlayResult(
+        startScoringSequence(
+          'TOUCHDOWN, +7 POINTS',
           `TOUCHDOWN ${GDFFL_TEAMS[offTeamIdx].name}! (+7 PTS)`,
-          'Outpowered & out-aimed the defender — trucked straight into the endzone!',
-          {
-            signal: 'TOUCHDOWN, +7 POINTS',
-            teamLine: `${GDFFL_TEAMS[offTeamIdx].name.toUpperCase()} CROSSES THE GOAL LINE!`
-          }
+          'Outpowered & out-aimed the defender — trucked straight into the endzone!'
         );
       }
     }
 
+    // 2. Two-Way Fumble Field Goal Triggers (Ball passes through either goalpost upright above crossbar)
     if (!playScored && football.fumbled) {
       const bx = football.body.position.x;
       const by = football.body.position.y;
       const crossbarY = TUNING.GROUND_Y - TUNING.CROSSBAR_HEIGHT_PX;
       const uprightTopY = TUNING.GROUND_Y - TUNING.UPRIGHT_TOP_HEIGHT_PX;
 
-      // 1. Loose fumble flies backward through Left Uprights -> Defense Fumble Field Goal (+3 PTS)
       if (
         football.prevX >= TUNING.LEFT_UPRIGHT_X &&
         bx <= TUNING.LEFT_UPRIGHT_X &&
         by < crossbarY - 3 &&
         by > uprightTopY - 80
       ) {
-        playScored = true;
         scores.def += 3;
-        StadiumAudio.playCrowdCheerFanfare();
-        declarePlayResult(
+        startScoringSequence(
+          'FIELD GOAL, +3 POINTS',
           `FUMBLE FIELD GOAL! ${GDFFL_TEAMS[defTeamIdx].name} (+3 PTS)`,
-          'Bone-crushing hit popped the football straight back through the uprights!',
-          {
-            signal: 'FIELD GOAL, +3 POINTS',
-            teamLine: `LOOSE FUMBLE THROUGH THE UPRIGHTS FOR ${GDFFL_TEAMS[defTeamIdx].name.toUpperCase()}!`
-          }
+          'Bone-crushing hit popped the football straight back through the uprights!'
         );
       }
 
-      // 2. Loose fumble bounces/flies forward through Right Uprights -> Offense Fumble Field Goal (+3 PTS)
       if (
         !playScored &&
         football.prevX <= TUNING.RIGHT_UPRIGHT_X &&
@@ -7382,26 +7475,50 @@ function updateSimulation(dt) {
         by < crossbarY - 3 &&
         by > uprightTopY - 80
       ) {
-        playScored = true;
         scores.off += 3;
-        StadiumAudio.playCrowdCheerFanfare();
-        declarePlayResult(
+        startScoringSequence(
+          'FIELD GOAL, +3 POINTS',
           `FUMBLE FIELD GOAL! ${GDFFL_TEAMS[offTeamIdx].name} (+3 PTS)`,
-          'What a bounce! The fumbled pigskin rocketed forward right through the uprights for three!',
-          {
-            signal: 'FIELD GOAL, +3 POINTS',
-            teamLine: `LOOSE FUMBLE THROUGH THE UPRIGHTS FOR ${GDFFL_TEAMS[offTeamIdx].name.toUpperCase()}!`
-          }
+          'What a bounce! The fumbled pigskin rocketed forward right through the uprights for three!'
         );
       }
     }
 
-    if (encounterResolved && !playScored && football.fumbled) {
-      const ballSpd = Math.hypot(football.body.velocity.x, football.body.velocity.y);
-      const offReachedEnd = !offRig.ragdolled && offRig.torso.position.x >= TUNING.PLAY_FIELD_END_X;
-      if ((ballSpd < 0.45 && (offRig.ragdolled || offReachedEnd)) || football.body.position.x < 40 || football.body.position.x > 2520) {
+    // 3. Scoring Play Follow-Through Completion -> Once player reaches back of endzone & players settle, show Grizz Hacksaw
+    if (playScored && postPlayMode === 'RUN_TO_BACK' && pendingGdtvUpdate) {
+      const defSpd = defRig.ragdolled ? Math.hypot(defRig.torso.velocity.x, defRig.torso.velocity.y) : 0;
+      const ballSpd = football.fumbled ? Math.hypot(football.body.velocity.x, football.body.velocity.y) : 0;
+      const playerAtBack =
+        (football.heldByOffense && !offRig.ragdolled && offRig.torso.position.x >= backEndzoneX - 2) ||
+        (football.fumbled && (ballSpd < 0.55 || football.body.position.x < 40 || football.body.position.x > 2520));
+
+      if (playerAtBack && defSpd < 0.65) {
         playSettleTimer += dt;
-        if (playSettleTimer > 0.85) {
+        if (playSettleTimer >= 0.45) {
+          const { headline, detail } = pendingGdtvUpdate;
+          pendingGdtvUpdate = null;
+          showGdtvPostPlayCard(headline, detail);
+          return;
+        }
+      } else {
+        playSettleTimer = 0;
+      }
+    }
+
+    // 4. Non-Scoring Play Settlement -> Stay locked on ball until rest & players settle, then Commish whistle text-only -> Grizz Hacksaw
+    if (encounterResolved && !playScored && postPlayMode === 'NONE' && football.fumbled) {
+      const ballSpd = Math.hypot(football.body.velocity.x, football.body.velocity.y);
+      const offSpd = offRig.ragdolled ? Math.hypot(offRig.torso.velocity.x, offRig.torso.velocity.y) : 0;
+      const defSpd = defRig.ragdolled ? Math.hypot(defRig.torso.velocity.x, defRig.torso.velocity.y) : 0;
+      const offReachedEnd = !offRig.ragdolled && offRig.torso.position.x >= TUNING.PLAY_FIELD_END_X;
+
+      if (
+        (ballSpd < 0.42 && offSpd < 0.55 && defSpd < 0.55 && (offRig.ragdolled || offReachedEnd)) ||
+        football.body.position.x < 40 ||
+        football.body.position.x > 2520
+      ) {
+        playSettleTimer += dt;
+        if (playSettleTimer > 0.70) {
           const headline =
             encounterOutcome === 'BREAK_TACKLE_FUMBLE'
               ? 'BROKE TACKLE, BUT FUMBLED! NO SCORE'
@@ -7410,7 +7527,7 @@ function updateSimulation(dt) {
             encounterOutcome === 'BREAK_TACKLE_FUMBLE'
               ? 'Outpowered the defender, but missed ball-security accuracy and coughed it up!'
               : 'Outpowered & out-aimed — crushed on impact and lost the football!';
-          declarePlayResult(headline, detail);
+          startNonScoringWhistleSequence(headline, detail);
         }
       } else {
         playSettleTimer = 0;
@@ -7520,7 +7637,11 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
 
   const offT = GDFFL_TEAMS[offTeamIdx];
   const defT = GDFFL_TEAMS[defTeamIdx];
-  const isCrowdWild = gamePhase === 'LIVE_PLAY' || gamePhase === 'PLAY_OVER' || (gamePhase === 'INTRO_CUTSCENE' && introStage >= 3);
+  const isCrowdWild =
+    gamePhase === 'LIVE_PLAY' ||
+    gamePhase === 'PLAY_OVER' ||
+    gamePhase === 'END_GAME_CUTSCENE' ||
+    (gamePhase === 'INTRO_CUTSCENE' && introStage >= 3);
 
   // PARALLAX LAYER 0: Shortened Night Sky, Stars, Moon & GDFFL Blimp
   px(g, 0, 0, w, h * 0.16, '#040812');
@@ -7617,7 +7738,7 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
     g.fillText('GDFFL BOWL', jbX, jbY + 33);
   }
 
-  // PARALLAX LAYER 3: Shortened Stadium Grandstands (Sits cleanly above turf)
+  // PARALLAX LAYER 3: Shortened Stadium Grandstands
   const standTopY = (TUNING.GROUND_Y - 210 - camObj.y) * z + cy;
   const midDeckY = (TUNING.GROUND_Y - 115 - camObj.y) * z + cy;
   const wallBottomY = (TUNING.GROUND_Y - 14 - camObj.y) * z + cy;
@@ -7738,7 +7859,7 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
     }
   }
 
-  // PARALLAX LAYER 4: Turf, Endzones & Sideline Mascots (Flush above bottom meter)
+  // PARALLAX LAYER 4: Turf, Endzones & Sideline Mascots
   const turfTopY = (TUNING.GROUND_Y - 14 - camObj.y) * z + cy;
   px(g, 0, turfTopY, w, h - turfTopY + 40, '#1e6b34');
 
@@ -7772,32 +7893,51 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
   px(g, ezL0, turfTopY + 54 * z, ezR1 - ezL0, Math.max(2, 4 * z), '#ffffff');
 
   const mascotGroundY = (TUNING.GROUND_Y - 12 - camObj.y) * z + cy;
-  const leftMascotX = (TUNING.LEFT_ENDZONE_X + 68 - camObj.x) * z + cx;
-  const rightMascotX = (TUNING.RIGHT_ENDZONE_END_X - 68 - camObj.x) * z + cx;
-  if (leftMascotX > -80 && leftMascotX < w + 80) {
-    drawSidelineMascot(g, leftMascotX, mascotGroundY, z, offT, nowSec, isCrowdWild);
-  }
-  if (rightMascotX > -80 && rightMascotX < w + 80) {
-    drawSidelineMascot(g, rightMascotX, mascotGroundY, z, defT, nowSec + 0.5, isCrowdWild);
+  const fieldStandingY = (TUNING.GROUND_Y - camObj.y) * z + cy;
+
+  // During End-of-Game Act 1, move the winning team's mascot onto midfield next to the winning player
+  if (gamePhase === 'END_GAME_CUTSCENE' && endGameStage === 1 && endGameWinnerInfo) {
+    if (endGameWinnerInfo.isTie) {
+      drawSidelineMascot(g, midFieldScrX - 54 * z, fieldStandingY, z, offT, nowSec, true);
+      drawSidelineMascot(g, midFieldScrX + 54 * z, fieldStandingY, z, defT, nowSec + 0.4, true);
+    } else if (endGameWinnerInfo.winSide === 'OFF') {
+      drawSidelineMascot(g, midFieldScrX + 26 * z, fieldStandingY, z, offT, nowSec, true);
+    } else {
+      drawSidelineMascot(g, midFieldScrX - 26 * z, fieldStandingY, z, defT, nowSec, true);
+    }
+  } else {
+    const leftMascotX = (TUNING.LEFT_ENDZONE_X + 68 - camObj.x) * z + cx;
+    const rightMascotX = (TUNING.RIGHT_ENDZONE_END_X - 68 - camObj.x) * z + cx;
+    if (leftMascotX > -80 && leftMascotX < w + 80) {
+      drawSidelineMascot(g, leftMascotX, mascotGroundY, z, offT, nowSec, isCrowdWild);
+    }
+    if (rightMascotX > -80 && rightMascotX < w + 80) {
+      drawSidelineMascot(g, rightMascotX, mascotGroundY, z, defT, nowSec + 0.5, isCrowdWild);
+    }
   }
 
-  // Intro Cutscene Special Midfield Cast (Baritone Maestro in Stages 3-4, Commish walking from bench in Stages 4-6)
+  // Intro Cutscene Special Midfield Cast
   if (gamePhase === 'INTRO_CUTSCENE') {
-    const fieldStandingY = (TUNING.GROUND_Y - camObj.y) * z + cy;
     if (introStage === 3) {
       drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, true, 0);
     } else if (introStage === 4) {
       const exitProg = Math.min(1, introStageElapsed / MAESTRO_EXIT_DURATION_SEC);
       drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, false, exitProg);
 
-      // Commish walks up from midfield bench timed with players entering from endzones
       const easeWalk = 1 - Math.pow(1 - exitProg, 2);
       const refWorldX = 1280 + 26 * (1 - easeWalk);
       const refScrX = (refWorldX - camObj.x) * z + cx;
-      drawCommishMidfield(g, refScrX, fieldStandingY, z, nowSec, exitProg < 0.98, false);
+      drawCommishMidfield(g, refScrX, fieldStandingY, z, nowSec, exitProg < 0.98, false, 'NORMAL');
     } else if (introStage === 5 || introStage === 6) {
-      drawCommishMidfield(g, midFieldScrX, fieldStandingY, z, nowSec, false, true);
+      drawCommishMidfield(g, midFieldScrX, fieldStandingY, z, nowSec, false, true, 'NORMAL');
     }
+  }
+
+  // On-Field Commish Giving Classic Raised-Arms TD/FG Signal During Scoring Plays
+  if (gamePhase === 'LIVE_PLAY' && (postPlayMode === 'SCORING_SIGNAL' || postPlayMode === 'RUN_TO_BACK')) {
+    const commishWorldX = Math.min(TUNING.RIGHT_ENDZONE_END_X - 24, Math.max(TUNING.LEFT_ENDZONE_X + 24, (football.body.position.x + 36)));
+    const commishScrX = (commishWorldX - camObj.x) * z + cx;
+    drawCommishMidfield(g, commishScrX, fieldStandingY - 6 * z, z, nowSec, false, false, 'TD_SIGNAL');
   }
 
   drawGoalpost(g, TUNING.LEFT_UPRIGHT_X, 1, camObj, z, cx, cy);
@@ -7805,7 +7945,7 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
 
   drawFootballAthlete(g, offRig, camObj, z, cx, cy);
   drawFootballAthlete(g, defRig, camObj, z, cx, cy);
-  if (gamePhase !== 'INTRO_CUTSCENE') {
+  if (gamePhase !== 'INTRO_CUTSCENE' && gamePhase !== 'END_GAME_CUTSCENE') {
     drawPigskinFootball(g, camObj, z, cx, cy);
   }
 
@@ -8021,11 +8161,21 @@ function renderFrame(nowMs, dt) {
   sCtx.save();
   sCtx.translate(shX / PIXEL_SCALE, shY / PIXEL_SCALE);
   drawProStadiumWorld(sCtx, pw, ph, activeCam, nowMs, true);
+
+  if (gamePhase === 'LIVE_PLAY') {
+    drawInGameCommishTextBanner(sCtx, pw, ph, nowMs * 0.001);
+  }
+
   if (gamePhase === 'INTRO_CUTSCENE') {
     if (introStage <= 2) {
       drawPressBoxDeskScene(sCtx, pw, ph, nowMs * 0.001);
     }
     drawBroadcastCutsceneOverlay(sCtx, pw, ph, nowMs * 0.001);
+  } else if (gamePhase === 'END_GAME_CUTSCENE') {
+    if (endGameStage === 2) {
+      drawPressBoxDeskScene(sCtx, pw, ph, nowMs * 0.001);
+    }
+    drawEndGameCutsceneOverlay(sCtx, pw, ph, nowMs * 0.001);
   }
   sCtx.restore();
 
@@ -8062,6 +8212,9 @@ canvas.addEventListener('pointerdown', (e) => {
   if (gamePhase === 'INTRO_CUTSCENE') {
     e.preventDefault();
     advanceIntroCutsceneByInput();
+  } else if (gamePhase === 'END_GAME_CUTSCENE') {
+    e.preventDefault();
+    advanceEndGameCutsceneByInput();
   }
 });
 
@@ -8084,10 +8237,6 @@ document.getElementById('meterShell').addEventListener('pointerdown', (e) => {
 document.getElementById('btnPlayAgain').addEventListener('click', () => {
   StadiumAudio.playTapBlip(1);
   advanceAfterPlay();
-});
-
-document.getElementById('btnCommishAck').addEventListener('click', () => {
-  acknowledgeCommishScoringCall();
 });
 
 document.getElementById('btnMatchup').addEventListener('click', () => {
@@ -8250,6 +8399,13 @@ window.addEventListener('keydown', (e) => {
     } else if (e.code === 'Space' || e.key === 'Enter' || k === 'a' || k === 'x') {
       e.preventDefault();
       if (!e.repeat) advanceIntroCutsceneByInput();
+    }
+    return;
+  }
+  if (gamePhase === 'END_GAME_CUTSCENE') {
+    if (e.code === 'Space' || e.key === 'Enter' || k === 'a' || k === 'x') {
+      e.preventDefault();
+      if (!e.repeat) advanceEndGameCutsceneByInput();
     }
     return;
   }
