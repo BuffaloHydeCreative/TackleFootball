@@ -5451,21 +5451,21 @@ function advanceIntroCutsceneByInput() {
     introStage = 3;
     introStageElapsed = 0;
     introLastTypeChars = 0;
-  } else if (introStage === 5) {
+  } else if (introStage === 4) {
     StadiumAudio.playTapBlip(1);
-    introStage = 6;
+    introStage = 5;
     introStageElapsed = 0;
     introLastTypeChars = 0;
-  } else if (introStage === 6) {
+  } else if (introStage === 5) {
     StadiumAudio.playTapBlip(2);
-    introStage = 7;
+    introStage = 6;
     introStageElapsed = 0;
     introLastTypeChars = 0;
     UrsusAudioEngine.playTrack('stadiumAnthem', {
       volMode: 'BACKGROUND',
       sharedCtx: StadiumAudio.getAudioContext()
     });
-  } else if (introStage === 7) {
+  } else if (introStage === 6) {
     StadiumAudio.playTapBlip(2);
     finishBroadcastIntroCutscene();
   }
@@ -5752,7 +5752,7 @@ function updateDynamicCamera(viewW, viewH, dt) {
       targetZoom = isMobile ? wideCam.zoom : Math.max(0.50, viewW / 1950);
       targetX = 1280 + Math.sin(introStageElapsed * 0.35) * 90;
       targetY = isMobile ? wideCam.y : (TUNING.GROUND_Y - (viewH * 0.30) / targetZoom);
-    } else if (introStage >= 3 && introStage <= 6) {
+    } else if (introStage >= 3 && introStage <= 5) {
       targetZoom = isMobile ? wideCam.zoom : Math.min(1.26, Math.max(0.92, viewW / 860));
       targetX = 1280;
       targetY = isMobile ? wideCam.y : (TUNING.GROUND_Y - (viewH * 0.21) / targetZoom);
@@ -6767,48 +6767,27 @@ function updateIntroCutscene(dt) {
       introAnthemPlayed = true;
       StadiumAudio.playNationalAnthem();
     }
+    if (offRig && defRig) {
+      poseUprightAthlete(offRig, TUNING.LEFT_ENDZONE_X - 40, TUNING.GROUND_Y, 0, 0, dt);
+      poseUprightAthlete(defRig, TUNING.RIGHT_ENDZONE_END_X + 40, TUNING.GROUND_Y, 0, 0, dt);
+    }
     if (introStageElapsed >= ANTHEM_SING_DURATION_SEC) {
       introStage = 4;
-      introStageElapsed = 0;
-    }
-    return;
-  }
-
-  if (introStage === 4) {
-    const walkT = Math.min(1, introStageElapsed / MAESTRO_EXIT_DURATION_SEC);
-    const easeWalk = 1 - Math.pow(1 - walkT, 2);
-
-    const offStart = TUNING.LEFT_ENDZONE_X - 30;
-    const offTarget = 1280 - 34;
-    const defStart = TUNING.RIGHT_ENDZONE_END_X + 30;
-    const defTarget = 1280 + 34;
-
-    const curOffX = offStart + (offTarget - offStart) * easeWalk;
-    const curDefX = defStart + (defTarget - defStart) * easeWalk;
-    const isWalking = walkT < 0.99;
-
-    if (offRig && defRig) {
-      poseUprightAthlete(offRig, curOffX, TUNING.GROUND_Y, 0, isWalking ? 115 : 0, dt, !isWalking ? 1 : null);
-      poseUprightAthlete(defRig, curDefX, TUNING.GROUND_Y, 0, isWalking ? 115 : 0, dt, !isWalking ? 1 : null);
-    }
-
-    if (walkT >= 1.0) {
-      introStage = 5;
       introStageElapsed = 0;
       introLastTypeChars = 0;
     }
     return;
   }
 
-  if (introStage === 5 || introStage === 6) {
+  if (introStage === 4 || introStage === 5) {
     if (offRig && defRig) {
-      poseUprightAthlete(offRig, 1280 - 34, TUNING.GROUND_Y, 0, 0, dt, 1);
-      poseUprightAthlete(defRig, 1280 + 34, TUNING.GROUND_Y, 0, 0, dt, 1);
+      poseUprightAthlete(offRig, TUNING.LEFT_ENDZONE_X - 40, TUNING.GROUND_Y, 0, 0, dt);
+      poseUprightAthlete(defRig, TUNING.RIGHT_ENDZONE_END_X + 40, TUNING.GROUND_Y, 0, 0, dt);
     }
     return;
   }
 
-  if (introStage === 7) {
+  if (introStage === 6) {
     if (!introWhistlePlayed) {
       introWhistlePlayed = true;
       StadiumAudio.playWhistle();
@@ -7161,7 +7140,7 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
   g.fillStyle = '#ffd166';
   g.fillText('SPORTS LIVE', 60, 24);
 
-  if (introStage === 3 || introStage === 4) {
+  if (introStage === 3) {
     return;
   }
 
@@ -7177,15 +7156,15 @@ function drawBroadcastCutsceneOverlay(g, w, h, nowSec) {
     speaker = 'GRIZZ';
     speakerTitle = 'GRIZZ HACKSAW • GDtv COLOUR';
     fullQuote = `Love the ${offT.colorDesc} threads with that ${offT.mascotDesc} facing ${defT.name}'s ${defT.colorDesc} ${defT.mascotDesc}!`;
-  } else if (introStage === 5) {
+  } else if (introStage === 4) {
     speaker = 'COMMISH';
     speakerTitle = 'COMMISH';
     fullQuote = `Clean tackles only. Home Team goes first. 2 Possessions Each and then that's game.`;
-  } else if (introStage === 6) {
+  } else if (introStage === 5) {
     speaker = 'COMMISH';
     speakerTitle = 'COMMISH';
     fullQuote = `If a loose fumbled ball goes through the uprights, its a field goal.`;
-  } else if (introStage === 7) {
+  } else if (introStage === 6) {
     drawDramaticSplitScreenSwipe(g, w, h, introStageElapsed, nowSec);
     speaker = 'GRIZZ';
     speakerTitle = 'GRIZZ HACKSAW • GDtv COLOUR';
@@ -8075,16 +8054,17 @@ function drawProStadiumWorld(g, w, h, camObj, nowMs, includeParticles = true) {
   if (gamePhase === 'INTRO_CUTSCENE') {
     if (introStage === 3) {
       drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, true, 0);
-    } else if (introStage === 4) {
-      const exitProg = Math.min(1, introStageElapsed / MAESTRO_EXIT_DURATION_SEC);
-      drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, false, exitProg);
-
-      const easeWalk = 1 - Math.pow(1 - exitProg, 2);
-      const refWorldX = 1280 + 26 * (1 - easeWalk);
-      const refScrX = (refWorldX - camObj.x) * z + cx;
-      drawCommishMidfield(g, refScrX, fieldStandingY, z, nowSec, exitProg < 0.98, false, 'NORMAL');
-    } else if (introStage === 5 || introStage === 6) {
-      drawCommishMidfield(g, midFieldScrX, fieldStandingY, z, nowSec, false, true, 'NORMAL');
+    } else if (introStage === 4 || introStage === 5) {
+      const maestroExitProg = introStage === 4
+        ? Math.min(1, introStageElapsed / MAESTRO_EXIT_DURATION_SEC)
+        : 1;
+      if (maestroExitProg < 1) {
+        drawBaritoneMaestroSoapbox(g, midFieldScrX, fieldStandingY, z, nowSec, false, maestroExitProg);
+      }
+      const walkInFrac = introStage === 4 ? Math.min(1, introStageElapsed / 1.1) : 1;
+      const commishWorldX = 1280 + (1 - walkInFrac) * 52;
+      const commishScrX = (commishWorldX - camObj.x) * z + cx;
+      drawCommishMidfield(g, commishScrX, fieldStandingY, z, nowSec, walkInFrac < 0.98, walkInFrac >= 0.98, 'NORMAL');
     }
   }
 
